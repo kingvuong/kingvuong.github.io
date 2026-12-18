@@ -4,6 +4,7 @@ name: Fill in album info
 # from the site's Edit page), looks up any new records, and commits the results.
 on:
   push:
+    branches: [main]
     paths:
       - '_data/collection.csv'
       - 'assets/img/**'

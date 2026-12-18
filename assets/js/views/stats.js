@@ -98,9 +98,13 @@ export function mount(el, app) {
     svg.append('g').selectAll('text').data(y.ticks(4)).join('text').attr('x', ml - 6).attr('y', y).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => d);
     svg.append('path').datum(days).attr('fill', 'rgb(233 184 114 / 0.14)').attr('d', d3.area().curve(d3.curveStepAfter).x((d) => x(d.date)).y0(h - mb).y1((d) => y(d.total)));
     svg.append('path').datum(days).attr('fill', 'none').attr('stroke', ACCENT).attr('stroke-width', 2).attr('d', d3.line().curve(d3.curveStepAfter).x((d) => x(d.date)).y((d) => y(d.total)));
-    const big = days.filter((d) => d.recs.length >= 3).sort((a, b) => b.recs.length - a.recs.length).slice(0, 4);
+    // Label the biggest days, skipping any that would sit on top of another label
+    const big = [];
+    for (const d of days.filter((x) => x.recs.length >= 3).sort((a, b) => b.recs.length - a.recs.length)) {
+      if (big.length < 4 && big.every((o) => Math.abs(x(o.date) - x(d.date)) > 40)) big.push(d);
+    }
     svg.append('g').selectAll('circle').data(days.filter((d) => d.recs.length)).join('circle').attr('cx', (d) => x(d.date)).attr('cy', (d) => y(d.total)).attr('r', 4).attr('fill', ACCENT).attr('stroke', '#1e1915').attr('stroke-width', 2);
-    svg.append('g').selectAll('text').data(big.filter((d) => d !== days[0])).join('text').attr('x', (d) => x(d.date)).attr('y', (d) => y(d.total) - 10).attr('text-anchor', 'middle').text((d) => `+${d.recs.length}`);
+    svg.append('g').selectAll('text').data(big).join('text').attr('x', (d) => x(d.date)).attr('y', (d) => y(d.total) - 10).attr('text-anchor', 'middle').text((d) => `+${d.recs.length}`);
     const cross = svg.append('line').attr('stroke', 'rgb(255 255 255 / 0.3)').attr('y1', 10).attr('y2', h - mb).style('display', 'none');
     svg.append('rect').attr('x', ml).attr('y', 0).attr('width', w - ml).attr('height', h).attr('fill', 'transparent')
       .on('mousemove', (e) => {
