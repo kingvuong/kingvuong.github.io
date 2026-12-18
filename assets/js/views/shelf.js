@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three';
 import { SEVEN_INCH_CUBBIES, FAMILY, fmtDuration, artURL } from '../data.js';
 import { esc, playButton, wirePlayButtons, toast, icon, tintStyle, tintOf, setAmbient } from '../ui.js';
-import { play, onAudio, state as audioState } from '../audio.js';
+import { play, stop, onAudio, onProgress, state as audioState } from '../audio.js';
 import { pushOp, pendingOps } from '../github.js';
 
 // ---- real-world sizes in centimetres (KALLAX 147 x 77 x 39, underframe adds 17)
@@ -302,6 +302,8 @@ export async function createShelf(root, app) {
   buildRecords();
 
   // ------------------------------------------------------------ HTML overlay
+  // Soundbites play as records come out, unless that's been switched off.
+  let autoplay = localStorage.getItem('rc.autoplay') !== '0';
   const shelvedCount = model.records.filter((r) => /^[1-8]$/.test(r.location)).length;
   ui.innerHTML = `
     <div class="shelf-intro" data-intro>
@@ -311,17 +313,34 @@ export async function createShelf(root, app) {
     </div>
     <div class="shelf-hint" data-hint><span>Click a cubby</span><span>Drag to look around</span></div>
     <a class="btn small shelf-back" href="#/" data-back hidden>${icon('arrow-left', 16)}Whole shelf</a>
-    <div class="flip-card hide" data-card></div>
-    <div class="flip-controls" data-controls hidden>
-      <button class="icon-btn ghost" data-prev aria-label="Previous record">${icon('chevron-left', 20)}</button>
-      <input type="range" min="1" max="1" value="1" data-scrub aria-label="Position in cubby">
-      <span class="count" data-count></span>
-      <button class="icon-btn ghost" data-next aria-label="Next record">${icon('chevron-right', 20)}</button>
+    <label class="switch shelf-auto" data-auto-wrap hidden><input type="checkbox" data-auto ${autoplay ? 'checked' : ''}> Play as I flip</label>
+    <div class="flip-dock" data-dock>
+      <div class="flip-controls" data-controls hidden>
+        <button class="icon-btn ghost" data-prev aria-label="Previous record">${icon('chevron-left', 20)}</button>
+        <input type="range" min="1" max="1" value="1" data-scrub aria-label="Position in cubby">
+        <span class="count" data-count></span>
+        <button class="icon-btn ghost" data-next aria-label="Next record">${icon('chevron-right', 20)}</button>
+      </div>
+      <div class="flip-card hide" data-card>
+        <div class="fc-body" data-body></div>
+        <div class="fc-now" data-now hidden>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <button class="fc-now-text" data-now-open><b data-now-title></b><span data-now-sub></span></button>
+          <button class="icon-btn ghost fc-now-stop" data-now-stop aria-label="Stop">${icon('x', 16)}</button>
+          <div class="fc-progress"><span></span></div>
+        </div>
+      </div>
     </div>
     ${['1', '2', '3', '4', '5', '6', '7', '8'].map((n) => `<div class="shelf-label" data-label="${n}"></div>`).join('')}
     <div class="shelf-label hover-tip" data-hover></div>`;
   const $ = (s) => ui.querySelector(s);
   const card = $('[data-card]');
+  const cardBody = $('[data-body]');
+  // When the card grows or shrinks (a long title, the now-playing line coming
+  // and going), the record is framed again so the card never covers it.
+  new ResizeObserver(() => {
+    if (view.mode === 'flip' && innerWidth < 760) { flipCamera(); invalidate(); }
+  }).observe($('[data-dock]'));
   const offAudio = wirePlayButtons(card, { byId: { get: (id) => model.byId.get(id) } });
 
   // ------------------------------------------------------------ state
@@ -329,8 +348,9 @@ export async function createShelf(root, app) {
   const cam = { pos: new THREE.Vector3(0, 95, 300), target: new THREE.Vector3(0, 55, 0) };
   const want = { pos: cam.pos.clone(), target: cam.target.clone() };
   const orbit = { theta: 0, phi: 0.12, radius: 265 };
-  // Soundbites play as records come out, unless that's been switched off.
-  let autoplay = localStorage.getItem('rc.autoplay') !== '0';
+  // On phones the picture is shifted up so the record sits in the clear space
+  // between the top buttons and the card, instead of behind them.
+  const shift = { cur: 0, want: 0, applied: 0 };
   // Play a record's soundbite, switching from whatever else is playing. A record
   // that's already loaded is left alone, so coming back to it never pauses it.
   function autoPlay(rec) {
@@ -343,6 +363,7 @@ export async function createShelf(root, app) {
     const narrow = innerWidth < 760;
     const r = orbit.radius * (narrow ? 1.25 : 1);
     want.target.set(0, narrow ? 78 : 70, 0);
+    shift.want = 0;
     want.pos.set(
       want.target.x + r * Math.sin(orbit.theta) * Math.cos(orbit.phi),
       want.target.y + r * Math.sin(orbit.phi),
@@ -358,10 +379,34 @@ export async function createShelf(root, app) {
     const p = poppedPosition(view.cubby);
     const narrow = innerWidth < 760;
     const size = SEVEN_INCH_CUBBIES.has(view.cubby) ? SEVEN : LP;
-    const dist = (narrow ? 2.9 : 1.8) * size + 44;
-    want.target.set(p.x + (narrow ? 0 : size * 0.42), p.y + size / 2 - (narrow ? size * 0.72 : 0), p.z - 8);
+    if (narrow) return phoneFlipCamera(p, size);
+    shift.want = 0;
+    const dist = 1.8 * size + 44;
+    want.target.set(p.x + size * 0.42, p.y + size / 2, p.z - 8);
     want.pos.set(want.target.x - 12 + orbit.theta * 40, want.target.y + 14, want.target.z + dist);
   }
+
+  // Fit the whole record, sleeve and the vinyl sliding out of it, into the
+  // space no buttons or cards cover, and centre it there.
+  function phoneFlipCamera(p, size) {
+    const box = canvas.getBoundingClientRect();
+    const W = box.width || innerWidth, H = box.height || innerHeight;
+    const above = Math.max($('[data-back]').getBoundingClientRect().bottom, $('[data-auto-wrap]').getBoundingClientRect().bottom);
+    const below = $('[data-dock]').getBoundingClientRect().top;
+    const top = (above > box.top ? above : box.top + 110) - box.top + 14;
+    const bottom = (below > top ? below : box.bottom - 260) - box.top - 18;
+    const freeH = Math.max(140, bottom - top), freeW = W - 40;
+    const perUnit = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); // visible height per unit of distance
+    // sleeve plus vinyl: about 1.36 sleeves wide (the vinyl comes out to the right), one tall
+    const dist = Math.max((1.36 * size * H) / (perUnit * freeW), (1.08 * size * H) / (perUnit * freeH));
+    want.target.set(p.x + size * 0.16, p.y + size / 2, p.z);
+    want.pos.set(want.target.x - 8 + orbit.theta * 40, want.target.y + 10, want.target.z + dist);
+    shift.want = H / 2 - (top + bottom) / 2;
+  }
+
+  // Lets the page hide its own now-playing bar on phones while a record is out;
+  // the record card shows what's playing instead.
+  const flipClass = () => document.body.classList.toggle('shelf-flip', visible && view.mode === 'flip');
 
   function setOverview() {
     view.mode = 'overview';
@@ -371,10 +416,12 @@ export async function createShelf(root, app) {
     card.classList.add('hide');
     $('[data-controls]').hidden = true;
     $('[data-back]').hidden = true;
+    $('[data-auto-wrap]').hidden = true;
     $('[data-hint]').style.opacity = 1;
     $('[data-intro]').classList.remove('away');
     document.title = "Shelf · Kevin's Collection";
     setWash(null);
+    flipClass();
     invalidate();
   }
 
@@ -395,7 +442,9 @@ export async function createShelf(root, app) {
     $('[data-hint]').style.opacity = 0;
     $('[data-intro]').classList.add('away');
     $('[data-back]').hidden = false;
+    $('[data-auto-wrap]').hidden = false;
     $('[data-controls]').hidden = false;
+    flipClass();
     const scrub = $('[data-scrub]');
     scrub.max = list.length;
     select(view.index, true);
@@ -431,12 +480,12 @@ export async function createShelf(root, app) {
     const fam = FAMILY[rec.family];
     const artist = model.artistByName.get(rec.artist);
     const moving = /^\d$/.test(rec.location);
-    card.innerHTML = `
-      <div class="fc-pos"><span>Cubby ${esc(view.cubby)} · <b>${i + 1}</b> of ${n}</span>
-        <label class="switch"><input type="checkbox" data-auto ${autoplay ? 'checked' : ''}> Play as I flip</label></div>
-      <h2>${esc(rec.album)}</h2>
-      <a class="fc-artist" href="#/artist/${artist.id}">${esc(rec.artist)}</a>
-      <div class="fc-meta">${[rec.year, rec.tags[0] || (rec.tags.length ? fam.name : ''), fmtDuration(rec.durationSec)].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join('')}</div>
+    const meta = [rec.year, rec.tags[0] || (rec.tags.length ? fam.name : ''), fmtDuration(rec.durationSec)].filter(Boolean);
+    cardBody.innerHTML = `
+      <div class="fc-pos"><span>Cubby ${esc(view.cubby)} · <b>${i + 1}</b> of ${n}</span></div>
+      <h2><a href="#/record/${rec.id}">${esc(rec.album)}</a></h2>
+      <div class="fc-by"><a class="fc-artist" href="#/artist/${artist.id}">${esc(rec.artist)}</a><span class="fc-inline">${meta.map((x) => ` · ${esc(x)}`).join('')}</span></div>
+      <div class="fc-meta">${meta.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
       <div class="fc-actions">
         ${playButton(rec)}
         <a class="btn" href="#/record/${rec.id}">Details${icon('chevron-right', 16)}</a>
@@ -446,8 +495,28 @@ export async function createShelf(root, app) {
     card.setAttribute('style', tintStyle(rec));
     card.classList.remove('hide');
     card.dataset.rec = rec.id;
+    syncNow();
   }
-  card.addEventListener('change', (e) => {
+
+  // What's playing, inside the card (shown on phones instead of the page's bar)
+  const nowEl = $('[data-now]');
+  const nowBar = nowEl.querySelector('.fc-progress span');
+  let nowTrack = null;
+  function syncNow(s = audioState()) {
+    nowEl.hidden = !s.rec;
+    if (!s.rec) { nowTrack = null; return; }
+    if (s.track !== nowTrack) { nowTrack = s.track; nowBar.style.transform = 'scaleX(0)'; }
+    $('[data-now-title]').textContent = s.track?.t || s.rec.album;
+    $('[data-now-sub]').textContent = s.rec.id === card.dataset.rec ? '' : ` · ${s.rec.album}`;
+    nowEl.classList.toggle('playing', s.playing);
+    nowEl.classList.toggle('loading', s.loading);
+  }
+  const offNow = onAudio(syncNow);
+  const offNowProgress = onProgress((pct) => { nowBar.style.transform = `scaleX(${pct})`; });
+  $('[data-now-stop]').onclick = () => stop();
+  $('[data-now-open]').onclick = () => { const r = audioState().rec; if (r) app.go(`#/record/${r.id}`); };
+
+  ui.addEventListener('change', (e) => {
     if (e.target.matches('[data-auto]')) {
       autoplay = e.target.checked;
       localStorage.setItem('rc.autoplay', autoplay ? '1' : '0');
@@ -501,8 +570,9 @@ export async function createShelf(root, app) {
         orbit.phi = THREE.MathUtils.clamp(drag.phi + dy * 0.003, -0.05, 0.6);
         overviewCamera();
         invalidate();
-      } else if (e.pointerType !== 'mouse' || e.buttons) {
-        // swipe to flip: every 40px is one record
+      } else if (e.pointerType === 'mouse' && e.buttons) {
+        // dragging with a mouse thumbs through: every 40px is one record
+        // (a swipe on a touch screen moves one record, when the finger lifts)
         const step = Math.round(-dx / 40);
         if (drag.moved > 8 && step !== 0 && drag.index + step !== view.index) select(drag.index + step);
       }
@@ -516,6 +586,10 @@ export async function createShelf(root, app) {
   canvas.addEventListener('pointerup', (e) => {
     const d = drag;
     drag = null;
+    if (d && view.mode === 'flip' && e.pointerType !== 'mouse') {
+      const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy) * 1.2) { select(view.index + (dx < 0 ? 1 : -1)); return; }
+    }
     if (!d || d.moved > 6) return;
     const p = pick(e);
     if (!p) { if (view.mode === 'flip') app.go('#/'); return; }
@@ -530,6 +604,7 @@ export async function createShelf(root, app) {
     }
     if (p.cubby) { autoPlay(byCubby.get(p.cubby)?.[0]?.rec); app.go(`#/shelf/${p.cubby}`); }
   });
+  canvas.addEventListener('pointercancel', () => { drag = null; });
   canvas.addEventListener('pointerleave', () => { lastMove = null; setHover(null); });
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
@@ -598,6 +673,7 @@ export async function createShelf(root, app) {
       camera.aspect = w / h;
       camera.fov = w < 760 ? 48 : 38;
       camera.updateProjectionMatrix();
+      shift.applied = NaN;
     }
     if (view.mode === 'overview') overviewCamera(); else flipCamera();
     invalidate();
@@ -710,6 +786,10 @@ export async function createShelf(root, app) {
       cam.target.z = damp(cam.target.z, want.target.z, 5, dt);
       moving = true;
     }
+    if (shift.cur !== shift.want) {
+      shift.cur = Math.abs(shift.cur - shift.want) < 0.5 ? shift.want : damp(shift.cur, shift.want, 5, dt);
+      moving = true;
+    }
     if (!moving && !needsRender) {
       renderedLast = false;
       if (++idleFrames > 30) { cancelAnimationFrame(raf); raf = 0; idleFrames = 0; }
@@ -721,6 +801,11 @@ export async function createShelf(root, app) {
     needsRender = false;
     camera.position.copy(cam.pos);
     camera.lookAt(cam.target);
+    if (shift.applied !== shift.cur) {
+      if (shift.cur) camera.setViewOffset(lastW, lastH, 0, shift.cur, lastW, lastH);
+      else camera.clearViewOffset();
+      shift.applied = shift.cur;
+    }
 
     // cubby labels in the overview
     const showLabels = view.mode === 'overview';
@@ -779,10 +864,12 @@ export async function createShelf(root, app) {
         if (view.mode !== 'flip' || view.cubby !== loc || (id && byCubby.get(loc)?.[view.index]?.rec.id !== id)) setCubby(loc, id);
       } else if (view.mode !== 'overview') setOverview();
       else overviewCamera();
+      flipClass();
       invalidate();
     },
     hide() {
       visible = false;
+      flipClass();
       clearTimeout(urlTimer);
       cancelAnimationFrame(raf);
       raf = 0;
