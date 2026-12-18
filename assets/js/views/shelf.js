@@ -66,7 +66,7 @@ export async function createShelf(root, app) {
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
   // ------------------------------------------------------------ room
-  buildRoom(scene, maxAniso);
+  const wall = buildRoom(scene, maxAniso);
   const shelfGroup = buildKallax(maxAniso);
   scene.add(shelfGroup);
   const lampLight = buildLamp(scene);
@@ -86,18 +86,10 @@ export async function createShelf(root, app) {
   fill.position.set(200, 80, 160);
   scene.add(fill);
 
-  // The afterglow, in 3D: a soft wash of light on the wall behind the shelf,
-  // in the colour of whichever record is out. Changing it is just a colour lerp.
-  const washTex = canvasTexture(256, 256, (g, w, h) => {
-    const grd = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
-    grd.addColorStop(0, 'rgba(255,255,255,1)');
-    grd.addColorStop(0.35, 'rgba(255,255,255,0.4)');
-    grd.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = grd; g.fillRect(0, 0, w, h);
-  });
-  const wash = new THREE.Mesh(new THREE.PlaneGeometry(520, 330), new THREE.MeshBasicMaterial({ map: washTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-  wash.position.set(0, LEGS + H * 0.62, WALL_Z + 0.4);
-  scene.add(wash);
+  // The afterglow, in 3D: a soft glow on the wall behind the shelf, in the colour
+  // of whichever record is out. It's part of the wall itself (an emissive map), so
+  // there's no extra layer to draw or to flicker against the picture disc.
+  const glow = wall.material;
   const washTarget = new THREE.Color();
   const hslColor = (css, target, scale = 1) => {
     const m = /hsl\((\d+) (\d+)% (\d+)%\)/.exec(css);
@@ -106,8 +98,8 @@ export async function createShelf(root, app) {
     return target.multiplyScalar(scale);
   };
   const setWash = (rec) => { hslColor(tintOf(rec).vivid, washTarget, 0.3); invalidate(); };
-  hslColor(tintOf(null).vivid, wash.material.color, 0.3);
-  washTarget.copy(wash.material.color);
+  hslColor(tintOf(null).vivid, glow.emissive, 0.3);
+  washTarget.copy(glow.emissive);
 
   // ------------------------------------------------------------ records
   // Covers are decoded off the main thread (ImageBitmap) so flipping never stutters
@@ -282,11 +274,14 @@ export async function createShelf(root, app) {
     const g = new THREE.Group();
     const tex = recCover(rec);
     const face = new THREE.Mesh(new THREE.CircleGeometry(r, 64), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.25, metalness: 0.05 }));
-    face.position.z = 0.2; // just in front of the rim's cap, so the two don't flicker against each other
-    const rim = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.3, 64), new THREE.MeshStandardMaterial({ color: '#111', roughness: 0.4 }));
+    // The rim is an open tube with no front cap, so nothing sits in the same
+    // plane as the picture. Phones have less depth precision, and two surfaces
+    // that close flicker against each other there.
+    face.position.z = 0.15;
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.3, 64, 1, true), new THREE.MeshStandardMaterial({ color: '#111', roughness: 0.4 }));
     rim.rotation.x = Math.PI / 2;
-    const hole = new THREE.Mesh(new THREE.CircleGeometry(0.4, 16), new THREE.MeshBasicMaterial({ color: '#000' }));
-    hole.position.z = 0.22;
+    const hole = new THREE.Mesh(new THREE.CircleGeometry(0.4, 16), new THREE.MeshBasicMaterial({ color: '#000', polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 }));
+    hole.position.z = 0.4;
     g.add(rim, face, hole);
     g.position.set(4, LEGS + H + 36, WALL_Z + 0.6);
     g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.userData.wall = rec; } });
@@ -334,7 +329,14 @@ export async function createShelf(root, app) {
   const cam = { pos: new THREE.Vector3(0, 95, 300), target: new THREE.Vector3(0, 55, 0) };
   const want = { pos: cam.pos.clone(), target: cam.target.clone() };
   const orbit = { theta: 0, phi: 0.12, radius: 265 };
-  let autoplay = localStorage.getItem('rc.autoplay') === '1';
+  // Soundbites play as records come out, unless that's been switched off.
+  let autoplay = localStorage.getItem('rc.autoplay') !== '0';
+  // Play a record's soundbite, switching from whatever else is playing. A record
+  // that's already loaded is left alone, so coming back to it never pauses it.
+  function autoPlay(rec) {
+    if (!autoplay || !rec?.soundbite?.p || audioState().rec === rec) return;
+    play(rec);
+  }
   let urlTimer = 0;
 
   function overviewCamera() {
@@ -396,7 +398,7 @@ export async function createShelf(root, app) {
     $('[data-controls]').hidden = false;
     const scrub = $('[data-scrub]');
     scrub.max = list.length;
-    select(view.index, false);
+    select(view.index, true);
   }
 
   function select(i, fromUser = true) {
@@ -422,7 +424,7 @@ export async function createShelf(root, app) {
       setAmbient(it.rec); // the rest of the site picks up the colour too, once flipping pauses
     }, 250);
     document.title = `${it.rec.album} · Shelf`;
-    if (fromUser && autoplay && it.rec.soundbite) play(it.rec);
+    if (fromUser) autoPlay(it.rec);
   }
 
   function renderCard(rec, i, n) {
@@ -436,7 +438,7 @@ export async function createShelf(root, app) {
       <a class="fc-artist" href="#/artist/${artist.id}">${esc(rec.artist)}</a>
       <div class="fc-meta">${[rec.year, rec.tags[0] || (rec.tags.length ? fam.name : ''), fmtDuration(rec.durationSec)].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join('')}</div>
       <div class="fc-actions">
-        ${rec.soundbite?.p ? `${playButton(rec)}<div class="fc-sb"><b>Soundbite</b><span>${esc(rec.soundbite.t)}</span></div>` : ''}
+        ${playButton(rec)}
         <a class="btn" href="#/record/${rec.id}">Details${icon('chevron-right', 16)}</a>
       </div>
       ${moving ? `<div class="fc-move">Move to another cubby
@@ -450,7 +452,7 @@ export async function createShelf(root, app) {
       autoplay = e.target.checked;
       localStorage.setItem('rc.autoplay', autoplay ? '1' : '0');
       const rec = model.byId.get(card.dataset.rec);
-      if (autoplay && rec?.soundbite) play(rec);
+      if (autoplay) autoPlay(rec);
     }
   });
   card.addEventListener('click', (e) => {
@@ -463,7 +465,9 @@ export async function createShelf(root, app) {
 
   $('[data-prev]').onclick = () => select(view.index - 1);
   $('[data-next]').onclick = () => select(view.index + 1);
-  $('[data-scrub]').oninput = (e) => select(+e.target.value - 1);
+  // dragging the slider flips silently; the record it stops on plays when you let go
+  $('[data-scrub]').oninput = (e) => select(+e.target.value - 1, false);
+  $('[data-scrub]').onchange = () => autoPlay(byCubby.get(view.cubby)?.[view.index]?.rec);
 
   // ------------------------------------------------------------ input
   const ray = new THREE.Raycaster();
@@ -521,10 +525,10 @@ export async function createShelf(root, app) {
       if (view.mode === 'flip' && it.cubby === view.cubby) {
         if (it.index === view.index) app.go(`#/record/${it.rec.id}`);
         else select(it.index);
-      } else app.go(`#/shelf/${it.cubby}/${it.rec.id}`);
+      } else { autoPlay(it.rec); app.go(`#/shelf/${it.cubby}/${it.rec.id}`); }
       return;
     }
-    if (p.cubby) app.go(`#/shelf/${p.cubby}`);
+    if (p.cubby) { autoPlay(byCubby.get(p.cubby)?.[0]?.rec); app.go(`#/shelf/${p.cubby}`); }
   });
   canvas.addEventListener('pointerleave', () => { lastMove = null; setHover(null); });
   canvas.addEventListener('wheel', (e) => {
@@ -689,8 +693,8 @@ export async function createShelf(root, app) {
     // turntable spins with the preview
     if (audioState().playing) { turntable.platter.rotation.y -= dt * 3.49; moving = true; } // 33⅓ rpm
 
-    // wall wash fades toward the current record's colour
-    const wc = wash.material.color;
+    // wall glow fades toward the current record's colour
+    const wc = glow.emissive;
     if (Math.abs(wc.r - washTarget.r) + Math.abs(wc.g - washTarget.g) + Math.abs(wc.b - washTarget.b) > 0.004) {
       wc.lerp(washTarget, 1 - Math.exp(-3 * dt));
       moving = true;
@@ -883,7 +887,20 @@ function buildRoom(scene, aniso) {
     g.fillStyle = '#0f1a22'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 3000; i++) { g.fillStyle = `rgba(0,0,0,${r() * 0.06})`; g.fillRect(r() * w, r() * h, 2, 2); }
   }, aniso, [8, 4]);
-  const wall = new THREE.Mesh(new THREE.PlaneGeometry(900, 400), new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.95 }));
+  // a soft round glow behind the shelf, tinted at run time through the emissive colour
+  const glowTex = canvasTexture(256, 256, (g, w, h) => {
+    g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+    const grd = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    grd.addColorStop(0, '#fff');
+    grd.addColorStop(0.35, 'rgb(170,170,170)');
+    grd.addColorStop(1, '#000');
+    g.fillStyle = grd; g.fillRect(0, 0, w, h);
+  });
+  // place it over a 520 x 330 area centred just above the middle of the shelf (the wall is 900 x 400)
+  const gw = 520, gh = 330, gy = LEGS + H * 0.62;
+  glowTex.repeat.set(900 / gw, 400 / gh);
+  glowTex.offset.set(-((450 - gw / 2) / 900) * (900 / gw), -((gy - gh / 2) / 400) * (400 / gh));
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(900, 400), new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.95, emissiveMap: glowTex, emissive: '#000000' }));
   wall.position.set(0, 200, WALL_Z);
   wall.receiveShadow = true;
   scene.add(wall);
@@ -891,6 +908,7 @@ function buildRoom(scene, aniso) {
   skirting.position.set(0, 4, WALL_Z + 0.6);
   skirting.receiveShadow = true;
   scene.add(skirting);
+  return wall;
 }
 
 function buildKallax(aniso) {

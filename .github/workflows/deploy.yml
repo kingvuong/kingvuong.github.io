@@ -31,6 +31,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main # the latest main, including any album info just committed
+      - name: Version the files so browsers never mix old and new ones
+        run: node scripts/stamp.mjs
       - name: Leave out files the site doesn't need
         run: rm -rf node_modules scripts package.json package-lock.json data/enrich-log.txt .github
       - uses: actions/configure-pages@v5
