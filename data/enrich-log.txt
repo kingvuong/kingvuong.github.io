@@ -1,148 +1,15 @@
-mb      ✗ dropping "Classical Treasures: Beethoven 9th Symphony "Ode to Joy"" for Beethoven — Music Treasures of the World
-  mb 503, waiting 5s
-deezer  · Beethoven — Sonatas Pathetique Appassionata Moonlight Buchbinder
-deezer  · Beethoven — Music Treasures of the World
-deezer  ✗ dropping "Endless Ocean & River Sounds - 20 Songs with Background Sounds of Nature" by Captain Frank for Frank Ocean — Endless
-deezer  · Frank Ocean — Endless
-deezer  · Frank Sinatra — Love is a Kick
-deezer  ✗ dropping "Sinatra At The Sands" by Frank Sinatra for Frank Sinatra — This is Sinatra!
-deezer  · Frank Sinatra — This is Sinatra!
-  mb 503, waiting 10s
-deezer  · Japanese Breakfast — Spotify Singles
-itunes  · A Tribe Called Quest — Midnight Marauders
-deezer  · Japanese Breakfast — 2042 / Posing in Bondage
-deezer  · Japanese Breakfast — Bumper - pop songs 2020
-deezer  · Jay Som — Pirouette / O.K., Meet Me Underwater
-deezer  · Miley Cyrus — The Climb
-deezer  · Mitski — This is Where We Fall
-deezer  ✗ dropping "NEON GENESIS EVANGELION (Original Series Soundtrack)" by NEON GENESIS EVANGELION (OST) for Neon Genesis Evangelion — Evangelion Finally
-deezer  · Neon Genesis Evangelion — Evangelion Finally
-deezer  · Porter Robinson — Shepherdess / Lionhearted
-deezer  · Shaq — Strait Playin
-deezer  ✓ Sigur Rós — ( )
-deezer  · Sufjan Stevens — Exploding Whale / Fourth of July (PPD Remix)
-deezer  ✗ dropping "Modern Vampires of the City" by Vampire Weekend for Vampire Weekend — Vampire Weekend
-deezer  ✓ Vampire Weekend — Vampire Weekend
-itunes  · Beabadobee — Patched Up
-mb      · Beethoven — Music Treasures of the World
-  mb 503, waiting 5s
-itunes  · Beabadobee — Loveworm
+mb      · Carly Rae Jepsen — Emotion
   mb 503, waiting 5s
   mb 503, waiting 10s
-itunes  · Beabadobee — Space Cadet
   mb 503, waiting 15s
-itunes  · Beabadobee — Fake It Flowers
-itunes  ✗ dropping "Hey Jude (Jude Bellingham Fan Song) - Single" by Maxi Beats for Beatles — Hey Jude
-itunes  · Beatles — Hey Jude
+  mb 503, waiting 5s
+mb      ✓ Sigur Rós — ( )
+  mb 503, waiting 5s
+  mb 503, waiting 5s
+  mb 503, waiting 10s
+  mb 503, waiting 15s
   mb 503, waiting 20s
-itunes  · Beethoven — Sonatas Pathetique Appassionata Moonlight Buchbinder
-itunes  · Beethoven — Music Treasures of the World
-itunes  ✗ dropping "Ants From Up There" by Black Country, New Road for Black Country, New Road — For the First Time
-  ! mb failed: https://musicbrainz.org/ws/2/release-group/?query=artist%3A(Carly%20Rae%20Jepsen)&fmt=json&limit=100
-mb      ✗ dropping "The Ballad of the Witches’ Road (pop version)" for Japanese Breakfast — Bumper - pop songs 2020
-  mb 503, waiting 5s
-itunes  · Black Country, New Road — For the First Time
-itunes  ✗ dropping "Silent Alarm - Single" by After Party for Bloc Party — Silent Alarm
-  mb 503, waiting 10s
-itunes  · Bloc Party — Silent Alarm
-  mb 503, waiting 15s
-itunes  · Bon Iver — For Emma, Forever Ago
-  mb 503, waiting 5s
-itunes  · Brockhampton — Roadrunner
-  mb 503, waiting 5s
-itunes  · Charli XCX — Vroom Vroom
-  mb 503, waiting 10s
-itunes  · Charli XCX — Charli
-  mb 503, waiting 15s
-itunes  · Charli XCX — Crash
-mb      · Japanese Breakfast — Bumper - pop songs 2020
-itunes  · D'Angelo — Black Messiah
-mb      ✓ Mae — The Everglow
-  mb 503, waiting 5s
-mb      · Neon Genesis Evangelion — Evangelion Finally
-itunes  · Earl Sweatshirt — Doris
-  mb 503, waiting 5s
-  mb 503, waiting 5s
-itunes  · Earl Sweatshirt — I Don't Like Shit, I Don't Go Outside
-  mb 503, waiting 10s
-itunes  ✓ Father John Misty — Real Love Baby / Rejected Pop Song
-  mb 503, waiting 5s
-  mb 503, waiting 10s
-itunes  · Fiona Apple — Fetch the Bolt Cutters
-  mb 503, waiting 15s
-itunes  · FKA Twigs — LP1
-itunes  · FKA Twigs — Magdalene
-  mb error fetch failed
-itunes  · Frank Ocean — Blonde
-  ! mb failed: https://musicbrainz.org/ws/2/release-group/?query=artist%3A(Sigur%20R%C3%B3s)&fmt=json&limit=100
-  mb error fetch failed
-  mb error fetch failed
-itunes  · Frank Ocean — Endless
-itunes  ✗ dropping "Sinatra and Sextet: Live In Paris" by Frank Sinatra for Frank Sinatra — Love is a Kick
-  mb error fetch failed
-itunes  · Frank Sinatra — Love is a Kick
-itunes  ✗ dropping "Sinatra At the Sands" by Frank Sinatra for Frank Sinatra — This is Sinatra!
-itunes  · Frank Sinatra — This is Sinatra!
-  mb 503, waiting 20s
-itunes  ✓ Gorillaz — Gorillaz
-itunes  ✓ I the Mighty — Satori / Karma Never Sleeps
-  ! mb failed: https://musicbrainz.org/ws/2/release-group/?query=releasegroup%3A(How%20Strange)%20AND%20artist%3A(Soft%20Glas)&fmt=json&limit=15
-  mb error fetch failed
-  mb 503, waiting 10s
-itunes  · Japanese Breakfast — Psychopomp
-  mb 503, waiting 15s
-itunes  · Japanese Breakfast — Spotify Singles
-itunes  · Japanese Breakfast — 2042 / Posing in Bondage
-mb      ✓ The Smashing Pumpkins — Mellon Collie and the Infinite Sadness
-itunes  · Japanese Breakfast — Bumper - pop songs 2020
-itunes  ✓ Jay Som — Pirouette / O.K., Meet Me Underwater
-itunes  · Lorde — Pure Heroine
-itunes  · Miley Cyrus — The Climb
-itunes  · Mitski — Bury Me at Makeout Creek
-itunes  · Mitski — Be the Cowboy
-itunes  · Mitski — This is Where We Fall
-itunes  · Neon Genesis Evangelion — Evangelion Finally
-itunes  · No Vacation — Intermission
-itunes  ✗ dropping "The Last Goodbye: Remixes, No. 2 - EP" by ODESZA for Odesza — Light EP
-itunes  · Odesza — Light EP
-itunes  · Odesza — A Moment Apart
-itunes  · Pearl — Pearl (Original Motion Picture Soundtrack)
-itunes  · Phoebe Bridgers — Stranger in the Alps
-itunes  · Phoebe Bridgers — Punisher
-itunes  ✗ dropping "The Piper at the Gates of Dawn" by Pink Floyd for Pink Floyd — Dark Side of the Moon
-itunes  · Pink Floyd — Dark Side of the Moon
-itunes  · Porter Robinson — Shepherdess / Lionhearted
-itunes  · Queens of the Stone Age — …Like Clockwork
-itunes  · Radiohead — Hail to the Thief
-itunes  · Radiohead — OKNOTOK
-itunes  · Refused — The Shape of Punk to Come
-itunes  · Shaq — Strait Playin
-itunes  ✓ Sigur Rós — ( )
-itunes  · Skrillex — Quest For Fire
-itunes  · Slayer — Reign in Blood
-itunes  · Solange — A Seat at the Table
-itunes  · Stella Donnelly — Thrush Metal
-itunes  · Stella Donnelly — Beware of the Dogs
-itunes  · Sufjan Stevens — Age of Adz
-itunes  ✓ Sufjan Stevens — Exploding Whale / Fourth of July (PPD Remix)
-itunes  ✓ The Avalanches — Wildflower
-itunes  ✗ dropping "Who Goes There - Single" by The Smashing Pumpkins for The Smashing Pumpkins — Siamese Dream
-itunes  · The Smashing Pumpkins — Siamese Dream
-itunes  ✗ dropping "Machina / The Machines Of God (25th Anniversary Edition)" by The Smashing Pumpkins for The Smashing Pumpkins — Mellon Collie and the Infinite Sadness
-itunes  · The Smashing Pumpkins — Mellon Collie and the Infinite Sadness
-itunes  · The Smile — A Light for Attracting Attention
-itunes  ✗ dropping "Is This It? - Single" by THE STROK35 for The Strokes — Is This It (UK Cover)
-itunes  · The Strokes — Is This It (UK Cover)
-itunes  ✗ dropping "Is This It? - Single" by THE STROK35 for The Strokes — Is This It (US Cover)
-itunes  · The Strokes — Is This It (US Cover)
-itunes  · The Strokes — Room on Fire
-itunes  ✗ dropping "Sometimes the Blues Is Just a Passing Bird - EP" by The Tallest Man On Earth for The Tallest Man on Earth — Dark Bird is Home
-itunes  · The Tallest Man on Earth — Dark Bird is Home
-itunes  · Tyler the Creator — Flower Boy
-itunes  · Tyler the Creator — IGOR
-itunes  ✗ dropping "Modern Vampires of the City" by Vampire Weekend for Vampire Weekend — Vampire Weekend
-itunes  · Vampire Weekend — Vampire Weekend
-itunes  · Wilco — Yankee Hotel Foxtrot
+  ! mb failed: https://musicbrainz.org/ws/2/release-group/?query=releasegroup%3A(How%20Strange)&fmt=json&limit=25
 dzArtist · Beethoven
 mbArtist · Carly Rae Jepsen
 dzArtist · Miley Cyrus
@@ -153,7 +20,6 @@ wkArtist · Cheech and Chong
 wkArtist · Childish Gambino
 wkArtist · Chrome Sparks
 wkArtist · Earl Sweatshirt
-wkArtist ✓ Herb Albert and the Tijuana Brass
 wkArtist · I the Mighty
 wkArtist · Kero Kero Bonito
 wkArtist · Madvillain
@@ -169,14 +35,12 @@ wkArtist · Ta-Ku
 wkArtist · The Neighbourhood
 wkArtist · Vince Staples
 wiki    · Beabadobee — Patched Up
-wiki    ✓ Beatles — Hey Jude
 wiki    · Beethoven — Sonatas Pathetique Appassionata Moonlight Buchbinder
 wiki    · Beethoven — Music Treasures of the World
 wiki    · Chrome Sparks — Chrome Sparks
 wiki    · Father John Misty — Real Love Baby / Rejected Pop Song
 wiki    · Frank Ocean — Cayendo
 wiki    · Frank Ocean — Dear April
-wiki    ✓ Frank Ocean — Endless
 wiki    · Frank Sinatra — Love is a Kick
 wiki    · Frank Sinatra — This is Sinatra!
 wiki    · Jamie XX — idontknow
@@ -200,16 +64,13 @@ wiki    · Pearl — Pearl (Original Motion Picture Soundtrack)
 wiki    · Portrayal of Guilt — Suffering is a Gift
 wiki    · Portrayal of Guilt — The End of Man Will Bring Peace to this Earth
 wiki    · Shaq — Strait Playin
-wiki    ✓ Sigur Rós — ( )
 wiki    · Soft Glas — How Strange
 wiki    · St. Vincent — St. Vincent
 wiki    · Sufjan Stevens — Exploding Whale / Fourth of July (PPD Remix)
 wiki    · Ta-Ku — Songs to Break Up To
 wiki    · Ta-Ku — Songs to Make Up To
 wiki    · Ta-Ku — (m)edian
-wiki    ✓ The Strokes — Is This It (UK Cover)
-wiki    ✓ The Strokes — Is This It (US Cover)
 wiki    · Thom Yorke — Anima
 wiki    · Vivaldi — The Four Seasons
 
-Matched of 230: itunes 165, deezer 215, musicbrainz 224, wikipedia 192
+Matched of 230: itunes 165, deezer 215, musicbrainz 225, wikipedia 192

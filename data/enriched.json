@@ -9296,7 +9296,8 @@
    },
    "mb": {
     "none": true,
-    "checked": "2026-12-18"
+    "checked": "2026-12-18",
+    "v": 2
    },
    "wiki": {
     "title": "Emotion (Carly Rae Jepsen album)",
@@ -43018,8 +43019,45 @@
     "checked": "2026-12-18"
    },
    "mb": {
-    "none": true,
-    "checked": "2026-12-18"
+    "id": "950a650b-1e8d-3097-92af-9f7686bba4f1",
+    "title": "( )",
+    "type": "Album",
+    "secondary": [],
+    "firstRelease": "2002-10-23",
+    "genres": [
+     [
+      "post-rock",
+      9
+     ],
+     [
+      "ambient",
+      2
+     ]
+    ],
+    "tags": [
+     [
+      "post-rock",
+      9
+     ],
+     [
+      "ambient",
+      2
+     ],
+     [
+      "cccd",
+      1
+     ],
+     [
+      "iceland",
+      1
+     ]
+    ],
+    "artist": "Sigur Rós",
+    "artistIds": [
+     "f6f2326f-6b25-4170-b89d-e235b25508e8"
+    ],
+    "checked": "2026-12-18",
+    "v": 2
    },
    "wiki": {
     "title": "Bracket",
@@ -75324,5 +75362,5 @@
    }
   }
  },
- "generated": "2026-12-18T07:17:06.312Z"
+ "generated": "2026-12-18T07:58:25.741Z"
 }
