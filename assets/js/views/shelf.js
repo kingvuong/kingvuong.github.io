@@ -38,7 +38,8 @@ export async function createShelf(root, app) {
   ui.className = 'shelf-ui';
   root.appendChild(ui);
 
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  app.shelfRenderer = renderer; // for debugging in the console
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -81,7 +82,7 @@ export async function createShelf(root, app) {
   const texCache = new Map();
   const coverTex = (path) => {
     if (!texCache.has(path)) {
-      const tx = loader.load(artURL(path));
+      const tx = loader.load(artURL(path), () => { needsRender = true; });
       tx.colorSpace = THREE.SRGBColorSpace;
       tx.anisotropy = maxAniso;
       texCache.set(path, tx);
@@ -89,26 +90,89 @@ export async function createShelf(root, app) {
     return texCache.get(path);
   };
 
+  // Only draw when something changes: an idle shelf costs nothing.
+  let needsRender = true;
   let model = app.model;
   let recGroup = null;
+  let recInst = null;      // every record is one instance of a single box mesh
   let items = [];          // one per shelved record
   let byCubby = new Map(); // cubby -> items in shelf order
   let wallItem = null;
   const hitBoxes = [];
 
+  // One material for all records: the spine face (+z) shows its slot in the
+  // spine atlas, every other face is the record's own colour.
+  const recMat = new THREE.MeshStandardMaterial({ roughness: 0.72 });
+  recMat.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute vec4 aSpine;\nvarying float vSpine;')
+      .replace('#include <uv_vertex>', '#include <uv_vertex>\nvSpine = step(0.5, normal.z);\n#ifdef USE_MAP\nvMapUv = aSpine.xy + uv * aSpine.zw;\n#endif');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vSpine;')
+      .replace('#include <map_fragment>', '#ifdef USE_MAP\nif (vSpine > 0.5) diffuseColor *= texture2D(map, vMapUv);\n#endif')
+      .replace('#include <color_fragment>', '#if defined( USE_COLOR )\nif (vSpine < 0.5) diffuseColor.rgb *= vColor.rgb;\n#endif');
+  };
+  const unitBox = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
+
+  // Covers are only drawn for the record that's out (and the one going back in).
+  const discMat = new THREE.MeshStandardMaterial({ color: '#0b0b0b', roughness: 0.32, metalness: 0.1, map: grooveTexture() });
+  const overlays = [makeOverlay(), makeOverlay()];
+  function makeOverlay() {
+    const g = new THREE.Group();
+    const cover = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ roughness: 0.55 }));
+    cover.rotation.y = Math.PI / 2;
+    cover.castShadow = true;
+    const disc = new THREE.Group();
+    const vinyl = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.12, 64), discMat);
+    vinyl.rotation.z = Math.PI / 2;
+    const label = new THREE.Mesh(new THREE.CircleGeometry(0.48 * 0.34, 48), new THREE.MeshStandardMaterial({ roughness: 0.6 }));
+    label.position.x = 0.07;
+    label.rotation.y = Math.PI / 2;
+    disc.add(vinyl, label);
+    g.add(cover, disc);
+    g.visible = false;
+    scene.add(g);
+    return { g, cover, disc, vinyl, label, item: null };
+  }
+  function attachOverlay(o, item) {
+    o.item = item;
+    if (!item) { o.g.visible = false; return; }
+    const s = item.size;
+    o.cover.material.map = coverTex(item.rec.art);
+    o.cover.material.needsUpdate = true;
+    o.cover.scale.set(s, s, 1);
+    o.cover.position.set(item.th / 2 + 0.05, s / 2, 0);
+    o.vinyl.scale.set(s, 1, s);
+    o.label.scale.set(s, s, 1);
+    o.label.material.map = coverTex(item.rec.thumb || item.rec.art);
+    o.label.material.needsUpdate = true;
+    o.disc.position.y = s / 2;
+    o.g.visible = true;
+  }
+
   function buildRecords() {
     if (recGroup) {
       scene.remove(recGroup);
-      recGroup.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); [].concat(o.material).forEach((m) => m !== spineMat && m.dispose()); } });
+      recGroup.traverse((o) => { if (o.isMesh && o !== recInst) { o.geometry.dispose(); o.material.dispose(); } });
+      recInst?.dispose();
     }
     recGroup = new THREE.Group();
     scene.add(recGroup);
     items = []; byCubby = new Map(); wallItem = null;
+    overlays.forEach((o) => attachOverlay(o, null));
     const shelved = model.records.filter((r) => /^[1-8]$/.test(r.location));
     const atlas = makeSpineAtlas(shelved);
-    spineMat.map?.dispose();
-    spineMat.map = atlas.texture;
-    spineMat.needsUpdate = true;
+    recMat.map?.dispose();
+    recMat.map = atlas.texture;
+    recMat.needsUpdate = true;
+
+    recInst = new THREE.InstancedMesh(unitBox.clone(), recMat, Math.max(1, shelved.length));
+    recInst.count = shelved.length;
+    recInst.castShadow = true;
+    recInst.receiveShadow = true;
+    recInst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    const spineAttr = new Float32Array(Math.max(1, shelved.length) * 4);
+    const color = new THREE.Color();
 
     for (const loc of ['1', '2', '3', '4', '5', '6', '7', '8']) {
       const recs = shelved.filter((r) => r.location === loc);
@@ -116,7 +180,7 @@ export async function createShelf(root, app) {
       const seven = SEVEN_INCH_CUBBIES.has(loc);
       const size = seven ? SEVEN : LP;
       const thick = recs.map((r) => (seven ? 0.32 : 0.42 + Math.min(2, r.discs - 1) * 0.22));
-      let sum = thick.reduce((a, b) => a + b, 0);
+      const sum = thick.reduce((a, b) => a + b, 0);
       const room = CUBE - 1.2;
       const scale = sum > room ? room / sum : 1;
       const gap = scale < 1 ? 0 : Math.min(0.22, (room - sum) / Math.max(1, recs.length));
@@ -124,68 +188,44 @@ export async function createShelf(root, app) {
       const list = [];
       recs.forEach((rec, i) => {
         const th = thick[i] * scale;
-        const item = makeRecordMesh(rec, th, size, atlas.uv(rec.id));
-        item.base.set(x + th / 2, c.y0, FRONT - 1.2 - size / 2);
-        item.cubby = loc;
-        item.index = i;
-        item.group.position.copy(item.base);
-        recGroup.add(item.group);
+        const id = items.length;
+        const uv = atlas.uv(rec.id);
+        spineAttr.set([uv.u0, uv.v0, uv.u1 - uv.u0, uv.v1 - uv.v0], id * 4);
+        recInst.setColorAt(id, color.set(rec.colors?.average || '#555'));
+        const item = { rec, id, th, size, cubby: loc, index: i, base: new THREE.Vector3(x + th / 2, c.y0, FRONT - 1.2 - size / 2),
+          a: { dx: 0, dy: 0, pull: 0, rotY: 0, tilt: 0, disc: 0 }, dirty: true };
         list.push(item);
         items.push(item);
         x += th + gap;
       });
       byCubby.set(loc, list);
     }
+    recInst.geometry.setAttribute('aSpine', new THREE.InstancedBufferAttribute(spineAttr, 4));
+    recInst.instanceColor.needsUpdate = true;
+    items.forEach(writeMatrix);
+    recInst.instanceMatrix.needsUpdate = true;
+    // records move out of the shelf, so give picking a generous bound
+    recInst.frustumCulled = false;
+    recInst.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, LEGS + H / 2, 0), 160);
+    recGroup.add(recInst);
     // The picture disc on the wall
     const wallRec = model.records.find((r) => r.location === 'Wall');
     if (wallRec) wallItem = makeWallDisc(wallRec);
+    needsRender = true;
   }
 
-  const spineMat = new THREE.MeshStandardMaterial({ roughness: 0.75 });
-  function makeRecordMesh(rec, th, size, uv) {
-    const geo = new THREE.BoxGeometry(th, size, size);
-    // Point the spine face (+z) at this record's slot in the atlas
-    const uvAttr = geo.attributes.uv;
-    for (let v = 16; v < 20; v++) {
-      const u = uvAttr.getX(v), w = uvAttr.getY(v);
-      uvAttr.setXY(v, uv.u0 + u * (uv.u1 - uv.u0), uv.v0 + w * (uv.v1 - uv.v0));
-    }
-    const base = new THREE.Color(rec.colors?.palette?.[0]?.[0] || rec.colors?.average || '#555');
-    const avg = new THREE.Color(rec.colors?.average || '#555');
-    const front = new THREE.MeshStandardMaterial({ color: avg, roughness: 0.55 });
-    const back = new THREE.MeshStandardMaterial({ color: avg.clone().multiplyScalar(0.55), roughness: 0.7 });
-    const edge = new THREE.MeshStandardMaterial({ color: base.clone().multiplyScalar(0.8), roughness: 0.8 });
-    const mesh = new THREE.Mesh(geo, [front, back, edge, edge, spineMat, edge]);
-    mesh.position.y = size / 2;
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    const group = new THREE.Group();
-    group.add(mesh);
-    // the vinyl inside, slides out when the record is chosen
-    const disc = makeDisc(rec, size);
-    disc.visible = false;
-    group.add(disc);
-    const item = { rec, group, mesh, disc, front, th, size, base: new THREE.Vector3(),
-      a: { dx: 0, dy: 0, pull: 0, rotY: 0, tilt: 0, disc: 0 }, textured: false };
-    mesh.userData.item = item;
-    return item;
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), v3 = new THREE.Vector3(), s3 = new THREE.Vector3();
+  function itemMatrix(it, target) {
+    const a = it.a;
+    v3.set(it.base.x + a.dx, it.base.y + a.dy, it.base.z + a.pull);
+    q.setFromEuler(e3.set(0, a.rotY, a.tilt));
+    return target.compose(v3, q, s3.set(1, 1, 1));
   }
-
-  function makeDisc(rec, size) {
-    const r = size * 0.48;
-    const g = new THREE.Group();
-    const vinyl = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.12, 64), discMat);
-    vinyl.rotation.z = Math.PI / 2;
-    g.add(vinyl);
-    const label = new THREE.Mesh(new THREE.CircleGeometry(r * 0.34, 48), new THREE.MeshStandardMaterial({ color: '#888', roughness: 0.6 }));
-    label.position.x = 0.07;
-    label.rotation.y = Math.PI / 2;
-    g.add(label);
-    g.userData.label = label;
-    g.position.y = size / 2;
-    return g;
+  function writeMatrix(it) {
+    itemMatrix(it, m4);
+    m4.multiply(new THREE.Matrix4().makeScale(it.th, it.size, it.size));
+    recInst.setMatrixAt(it.id, m4);
   }
-  const discMat = new THREE.MeshStandardMaterial({ color: '#0b0b0b', roughness: 0.32, metalness: 0.1, map: grooveTexture() });
 
   function makeWallDisc(rec) {
     const r = LP * 0.48;
@@ -305,7 +345,8 @@ export async function createShelf(root, app) {
     i = Math.max(0, Math.min(list.length - 1, i));
     view.index = i;
     const it = list[i];
-    for (let k = Math.max(0, i - 3); k <= Math.min(list.length - 1, i + 3); k++) ensureTexture(list[k]);
+    // preload the covers either side so flipping feels instant
+    for (let k = Math.max(0, i - 2); k <= Math.min(list.length - 1, i + 2); k++) coverTex(list[k].rec.art);
     $('[data-scrub]').value = i + 1;
     $('[data-count]').textContent = `${i + 1} / ${list.length}`;
     renderCard(it.rec, i, list.length);
@@ -313,18 +354,6 @@ export async function createShelf(root, app) {
     history.replaceState(null, '', `#/shelf/${view.cubby}/${it.rec.id}`);
     document.title = `${it.rec.album} · Shelf`;
     if (fromUser && autoplay && it.rec.soundbite) play(it.rec);
-  }
-
-  function ensureTexture(item) {
-    if (item.textured) return;
-    item.textured = true;
-    item.front.map = coverTex(item.rec.art);
-    item.front.color.set('#ffffff');
-    item.front.needsUpdate = true;
-    const lbl = item.disc.userData.label.material;
-    lbl.map = coverTex(item.rec.thumb || item.rec.art);
-    lbl.color.set('#ffffff');
-    lbl.needsUpdate = true;
   }
 
   function renderCard(rec, i, n) {
@@ -376,10 +405,10 @@ export async function createShelf(root, app) {
     const r = canvas.getBoundingClientRect();
     ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
-    const targets = [...items.map((i) => i.mesh), ...(wallItem ? wallItem.group.children : []), ...hitBoxes];
+    const targets = [recInst, ...(wallItem ? wallItem.group.children : []), ...hitBoxes];
     const hit = ray.intersectObjects(targets, false)[0];
     if (!hit) return null;
-    if (hit.object.userData.item) return { item: hit.object.userData.item };
+    if (hit.object === recInst) return { item: items[hit.instanceId] };
     if (hit.object.userData.wall) return { wall: hit.object.userData.wall };
     return { cubby: hit.object.userData.cubby };
   }
@@ -480,15 +509,21 @@ export async function createShelf(root, app) {
     camera.fov = w < 760 ? 48 : 38;
     camera.updateProjectionMatrix();
     if (view.mode === 'overview') overviewCamera(); else flipCamera();
+    needsRender = true;
   }
   addEventListener('resize', resize);
+
+  const labelEls = Object.fromEntries(['1', '2', '3', '4', '5', '6', '7', '8'].map((n) => [n, ui.querySelector(`[data-label="${n}"]`)]));
+  const EPS = 0.002;
 
   function animate() {
     raf = requestAnimationFrame(animate);
     const dt = Math.min(clock.getDelta(), 0.05);
     const now = clock.elapsedTime;
+    let moving = false;
 
     const flipList = view.mode === 'flip' ? byCubby.get(view.cubby) : null;
+    const active = flipList?.[view.index] || null;
     for (const it of items) {
       const a = it.a;
       let pullT = 0, dxT = 0, dyT = 0, rotT = 0, tiltT = 0, discT = 0;
@@ -510,48 +545,75 @@ export async function createShelf(root, app) {
       // put things back in the right order: un-turn, then slide back in
       if (rotT === 0 && Math.abs(a.rotY) > 0.15) { pullT = Math.max(pullT, a.pull); dxT = a.dx; dyT = a.dy; }
       if (pullT < a.pull - 0.5 && (Math.abs(a.dx) > 1.5 || Math.abs(a.dy) > 1)) { pullT = a.pull; dxT = 0; dyT = 0; }
-      a.pull = damp(a.pull, pullT, 9, dt);
-      a.dx = damp(a.dx, dxT, 9, dt);
-      a.dy = damp(a.dy, dyT, 9, dt);
-      a.rotY = damp(a.rotY, rotT, 8, dt);
-      a.tilt = damp(a.tilt, tiltT, 10, dt);
-      a.disc = damp(a.disc, discT, 4, dt);
-      it.group.position.set(it.base.x + a.dx, it.base.y + a.dy, it.base.z + a.pull);
-      it.group.rotation.set(0, a.rotY, a.tilt);
-      const showDisc = a.disc > 0.01;
-      it.disc.visible = showDisc;
-      if (showDisc) {
-        // slides out of the sleeve's open side (toward the camera's right once turned)
-        it.disc.position.z = -a.disc * it.size * 0.42;
-        it.disc.rotation.x = now * 0.4;
+      if (Math.abs(a.pull - pullT) + Math.abs(a.dx - dxT) + Math.abs(a.dy - dyT) + Math.abs(a.rotY - rotT) + Math.abs(a.tilt - tiltT) + Math.abs(a.disc - discT) < EPS) {
+        if (!it.dirty) continue;
+        Object.assign(a, { pull: pullT, dx: dxT, dy: dyT, rotY: rotT, tilt: tiltT, disc: discT });
+      } else {
+        a.pull = damp(a.pull, pullT, 9, dt);
+        a.dx = damp(a.dx, dxT, 9, dt);
+        a.dy = damp(a.dy, dyT, 9, dt);
+        a.rotY = damp(a.rotY, rotT, 8, dt);
+        a.tilt = damp(a.tilt, tiltT, 10, dt);
+        a.disc = damp(a.disc, discT, 4, dt);
+        moving = true;
+      }
+      it.dirty = false;
+      writeMatrix(it);
+      recInst.instanceMatrix.needsUpdate = true;
+    }
+
+    // covers: one for the record that's out, one for the record going back in
+    if (overlays[0].item !== active) {
+      const prev = overlays[0].item;
+      if (prev && Math.abs(prev.a.rotY) > 0.05) { attachOverlay(overlays[1], prev); }
+      attachOverlay(overlays[0], active);
+    }
+    if (overlays[1].item && (overlays[1].item === active || Math.abs(overlays[1].item.a.rotY) < 0.05)) attachOverlay(overlays[1], null);
+    for (const o of overlays) {
+      if (!o.item) continue;
+      itemMatrix(o.item, o.g.matrix);
+      o.g.matrix.decompose(o.g.position, o.g.quaternion, o.g.scale);
+      const show = o.item.a.disc > 0.01;
+      o.disc.visible = show;
+      if (show) {
+        // slides out of the sleeve's open side (toward the right once turned)
+        o.disc.position.z = -o.item.a.disc * o.item.size * 0.42;
+        o.disc.rotation.x = now * 0.4;
+        moving = true;
       }
     }
 
     // turntable spins with the preview
-    const playing = audioState().playing;
-    turntable.platter.rotation.y -= playing ? dt * 3.49 : 0; // 33⅓ rpm
-    lampLight.intensity = 260 + Math.sin(now * 0.7) * 6;
+    if (audioState().playing) { turntable.platter.rotation.y -= dt * 3.49; moving = true; } // 33⅓ rpm
 
-    cam.pos.x = damp(cam.pos.x, want.pos.x, 5, dt);
-    cam.pos.y = damp(cam.pos.y, want.pos.y, 5, dt);
-    cam.pos.z = damp(cam.pos.z, want.pos.z, 5, dt);
-    cam.target.x = damp(cam.target.x, want.target.x, 5, dt);
-    cam.target.y = damp(cam.target.y, want.target.y, 5, dt);
-    cam.target.z = damp(cam.target.z, want.target.z, 5, dt);
+    const camDelta = cam.pos.distanceTo(want.pos) + cam.target.distanceTo(want.target);
+    if (camDelta > 0.01) {
+      cam.pos.x = damp(cam.pos.x, want.pos.x, 5, dt);
+      cam.pos.y = damp(cam.pos.y, want.pos.y, 5, dt);
+      cam.pos.z = damp(cam.pos.z, want.pos.z, 5, dt);
+      cam.target.x = damp(cam.target.x, want.target.x, 5, dt);
+      cam.target.y = damp(cam.target.y, want.target.y, 5, dt);
+      cam.target.z = damp(cam.target.z, want.target.z, 5, dt);
+      moving = true;
+    }
+    if (!moving && !needsRender) return;
+    needsRender = false;
     camera.position.copy(cam.pos);
     camera.lookAt(cam.target);
 
     // cubby labels in the overview
     const showLabels = view.mode === 'overview';
-    for (const n of ['1', '2', '3', '4', '5', '6', '7', '8']) {
-      const el = ui.querySelector(`[data-label="${n}"]`);
+    const w = root.clientWidth, h = root.clientHeight;
+    for (const n in labelEls) {
+      const el = labelEls[n];
+      el.classList.toggle('show', showLabels);
+      if (!showLabels) continue;
       const c = cubbyOf(n);
       tmp.set(c.cx, c.y0 + CUBE + 2.5, FRONT + 1).project(camera);
-      el.style.left = `${(tmp.x * 0.5 + 0.5) * root.clientWidth}px`;
-      el.style.top = `${(-tmp.y * 0.5 + 0.5) * root.clientHeight}px`;
-      el.classList.toggle('show', showLabels);
+      el.style.transform = `translate(${(tmp.x * 0.5 + 0.5) * w}px, ${(-tmp.y * 0.5 + 0.5) * h}px) translate(-50%, -50%)`;
     }
     renderer.render(scene, camera);
+    app.shelfFrames = (app.shelfFrames || 0) + 1;
   }
 
   function updateLabels() {
@@ -570,6 +632,7 @@ export async function createShelf(root, app) {
     else { m.map = null; m.color.set('#b8432f'); }
     m.needsUpdate = true;
     turntable.record.visible = !!s.rec;
+    needsRender = true;
   }
 
   resize();
