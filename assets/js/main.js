@@ -1,6 +1,6 @@
-import { loadCollection, buildModel, fold2, locationLabel, artURL, parseCSV, toCSV } from './data.js';
-import { mountPlayerBar } from './audio.js';
-import { esc, h, coverImg, toast, wirePlayButtons } from './ui.js';
+import { loadCollection, loadAlbumInfo, buildModel, fold2, locationLabel, parseCSV, toCSV, artURL } from './data.js';
+import { mountPlayerBar, onAudio } from './audio.js';
+import { esc, coverImg, toast, icon, transition, loadD3, setAmbient } from './ui.js';
 import { pendingOps, onOpsChange, saveOps, hasToken, undoOp } from './github.js';
 
 const app = {
@@ -21,10 +21,12 @@ const views = {
   stats: () => import('./views/stats.js'),
   edit: () => import('./views/edit.js'),
 };
+const needsD3 = new Set(['stats', 'connections']);
 
 const shelfEl = document.getElementById('view-shelf');
 const pageEl = document.getElementById('view-page');
 let shelf = null;          // the 3D view stays alive once created
+let shelfModule = null;
 let pageCleanup = null;
 let lastBase = null;       // the route behind the record drawer
 let pageKey = '';
@@ -36,8 +38,12 @@ function parseHash() {
   return { name: parts[0] || 'shelf', parts, params: new URLSearchParams(qs || '') };
 }
 
+// The landing page is the shelf: start fetching three.js while the collection loads.
+if (parseHash().name === 'shelf') shelfModule = import('./views/shelf.js');
+
 async function route(force = false) {
   const r = parseHash();
+  if (!searchEl.hidden) closeSearch();
   if (r.name === 'random') {
     // Pick any record and pull it out of its cubby (the wall disc opens its page).
     const pool = app.model.records;
@@ -55,41 +61,68 @@ async function route(force = false) {
   await showBase(r, force);
 }
 
+function setNav(name) {
+  const section = name === 'artist' ? 'artists' : name === 'genre' ? 'genres' : name;
+  document.querySelectorAll('[data-nav]').forEach((a) => {
+    const on = a.dataset.nav === section;
+    a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  document.body.dataset.view = name;
+  moreSheet.hidden = true;
+}
+
 async function showBase(r, force) {
-  document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active',
-    a.dataset.nav === r.name || (r.name === 'artist' && a.dataset.nav === 'artists') || (r.name === 'genre' && a.dataset.nav === 'genres')));
-  document.body.dataset.view = r.name;
   if (r.name === 'shelf') {
-    pageEl.hidden = true;
-    if (pageCleanup) { pageCleanup(); pageCleanup = null; pageKey = ''; }
-    shelfEl.hidden = false;
     if (!shelf) {
-      const mod = await import('./views/shelf.js');
+      setNav('shelf');
+      pageEl.hidden = true;
+      if (pageCleanup) { pageCleanup(); pageCleanup = null; pageKey = ''; }
+      shelfEl.hidden = false;
+      const mod = await (shelfModule ||= import('./views/shelf.js'));
       shelf = await mod.createShelf(shelfEl, app);
-    } else if (force) shelf.setModel(app.model);
+    } else {
+      if (force) shelf.setModel(app.model);
+      if (!pageEl.hidden) {
+        await transition(() => {
+          setNav('shelf');
+          pageEl.hidden = true;
+          if (pageCleanup) { pageCleanup(); pageCleanup = null; pageKey = ''; }
+          shelfEl.hidden = false;
+          shelf.show(r.parts.slice(1), r.params);
+        }).updateCallbackDone;
+        document.title = "Shelf · Kevin's Collection";
+        return;
+      }
+      setNav('shelf');
+    }
     shelf.show(r.parts.slice(1), r.params);
     document.title = "Shelf · Kevin's Collection";
     return;
   }
-  shelf?.hide();
-  shelfEl.hidden = true;
-  pageEl.hidden = false;
   const key = `${r.name}/${r.parts.slice(1).join('/')}?${r.params}#${app.version}`;
-  if (key === pageKey && !force) return;
+  if (key === pageKey && !force && !pageEl.hidden) return;
   const loader = views[r.name];
   if (!loader) { app.go('#/'); return; }
-  const mod = await loader();
+  const [mod] = await Promise.all([loader(), needsD3.has(r.name) ? loadD3() : null]);
   // Same page, new query (e.g. typing in a filter): let the view update in place.
-  if (pageCleanup?.update && pageKey.split('?')[0] === key.split('?')[0] && !force) {
+  if (pageCleanup?.update && pageKey.split('?')[0] === key.split('?')[0] && !force && !pageEl.hidden) {
     pageKey = key;
     pageCleanup.update(r);
     return;
   }
-  if (pageCleanup) pageCleanup();
-  pageEl.innerHTML = '';
-  pageKey = key;
-  pageCleanup = (await mod.mount(pageEl, app, r)) || null;
-  if (!r.params.toString()) window.scrollTo(0, 0);
+  const fromShelf = pageEl.hidden;
+  await transition(async () => {
+    setNav(r.name);
+    shelf?.hide();
+    shelfEl.hidden = true;
+    pageEl.hidden = false;
+    if (pageCleanup) pageCleanup();
+    pageEl.innerHTML = '';
+    pageKey = key;
+    pageCleanup = (await mod.mount(pageEl, app, r)) || null;
+    if (!r.params.toString() || fromShelf) window.scrollTo(0, 0);
+  }).updateCallbackDone;
 }
 
 // ------------------------------------------------------------------ record drawer
@@ -97,18 +130,44 @@ const drawer = document.getElementById('drawer');
 const panel = drawer.querySelector('.drawer-panel');
 let drawerCleanup = null;
 let lastFocus = null;
+let lastCover = null; // the cover that was clicked, so it can grow into the drawer
+
+document.addEventListener('pointerdown', (e) => {
+  const a = e.target.closest('a[href^="#/record/"]');
+  lastCover = a?.querySelector('img') || null;
+}, { capture: true });
 
 async function openDrawer(id) {
   const rec = app.model.byId.get(id);
   if (!rec) { toast('That record is not in the collection any more.'); return closeDrawer(); }
   const { renderRecord } = await import('./views/record.js');
-  if (drawerCleanup) drawerCleanup();
-  if (!drawer.classList.contains('open')) lastFocus = document.activeElement;
-  drawerCleanup = renderRecord(panel, app, rec);
-  drawer.classList.add('open');
-  drawer.setAttribute('aria-hidden', 'false');
-  document.body.classList.add('drawer-open');
-  panel.scrollTop = 0;
+  const wasOpen = drawer.classList.contains('open');
+  if (!wasOpen) lastFocus = document.activeElement;
+  const from = lastCover && lastCover.isConnected && !panel.contains(lastCover) && lastCover.getBoundingClientRect().width > 0 ? lastCover : null;
+  lastCover = null;
+  const render = () => {
+    setAmbient(rec);
+    if (drawerCleanup) drawerCleanup();
+    if (from) from.style.viewTransitionName = '';
+    drawerCleanup = renderRecord(panel, app, rec);
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('drawer-open');
+    panel.scrollTop = 0;
+    const hero = panel.querySelector('.rd-cover');
+    if (from && hero) hero.style.viewTransitionName = 'rec-cover';
+  };
+  if (from && !wasOpen && document.startViewTransition) {
+    from.style.viewTransitionName = 'rec-cover';
+    drawer.classList.add('vt');
+    const t = transition(render, { types: ['open-record'] });
+    t.finished.finally(() => {
+      drawer.classList.remove('vt');
+      panel.querySelector('.rd-cover')?.style.removeProperty('view-transition-name');
+      from.style.viewTransitionName = '';
+    });
+    await t.updateCallbackDone;
+  } else render();
   panel.focus({ preventScroll: true });
   document.title = `${rec.album} · ${rec.artist}`;
 }
@@ -138,11 +197,12 @@ let items = [];
 
 function openSearch(q = '') {
   searchEl.hidden = false;
+  document.body.classList.add('search-open');
   input.value = q;
   runSearch();
   input.focus();
 }
-function closeSearch() { searchEl.hidden = true; }
+function closeSearch() { searchEl.hidden = true; document.body.classList.remove('search-open'); }
 
 function runSearch() {
   const m = app.model;
@@ -150,7 +210,10 @@ function runSearch() {
   const words = q.split(/\s+/).filter(Boolean);
   items = [];
   if (!words.length) {
-    results.innerHTML = '<div class="sr-empty">Type an album, artist, genre, label or year.</div>';
+    const recent = m.records.filter((r) => r.added).sort((a, b) => b.added.localeCompare(a.added) || b.idx - a.idx).slice(0, 5);
+    items = recent.map((r) => recordItem(r));
+    results.innerHTML = `<div class="sr-group">Recently added</div>` + items.map(itemHTML).join('');
+    sel = 0;
     return;
   }
   const recs = m.records.filter((r) => words.every((w) => r.search.includes(w)))
@@ -159,15 +222,15 @@ function runSearch() {
   const arts = m.artists.filter((a) => words.every((w) => fold2(a.name).includes(w))).slice(0, 4);
   const gens = m.genres.filter((g) => words.every((w) => g.name.includes(w))).slice(0, 4);
   items = [
-    ...recs.map((r) => ({ type: 'record', r, href: `#/record/${r.id}`, html: `${coverImg(r, { lazy: false })}<div><b>${esc(r.album)}</b><span>${esc(r.artist)}${r.year ? ' · ' + r.year : ''} · ${locationLabel(r.location)}</span></div>` })),
-    ...arts.map((a) => ({ type: 'artist', href: `#/artist/${a.id}`, html: `<span class="sr-icon">${a.picture ? `<img src="${esc(a.picture)}" alt="">` : '♪'}</span><div><b>${esc(a.name)}</b><span>Artist · ${a.records.length} record${a.records.length > 1 ? 's' : ''}</span></div>` })),
-    ...gens.map((g) => ({ type: 'genre', href: `#/genre/${g.id}`, html: `<span class="sr-icon">#</span><div><b>${esc(g.name)}</b><span>Genre · ${g.records.length} records</span></div>` })),
+    ...recs.map(recordItem),
+    ...arts.map((a) => ({ type: 'artist', href: `#/artist/${a.id}`, html: `<span class="sr-icon round">${a.picture ? `<img src="${esc(a.picture)}" alt="" loading="lazy" data-alt="${esc(artURL(a.records[0].small || a.records[0].thumb))}" onerror="this.onerror=null;this.src=this.dataset.alt">` : icon('mic-vocal', 18)}</span><div><b>${esc(a.name)}</b><span>Artist · ${a.records.length} record${a.records.length > 1 ? 's' : ''}</span></div>` })),
+    ...gens.map((g) => ({ type: 'genre', href: `#/genre/${g.id}`, html: `<span class="sr-icon">${icon('tags', 18)}</span><div><b>${esc(g.name)}</b><span>Genre · ${g.records.length} records</span></div>` })),
   ];
   sel = 0;
-  results.innerHTML = items.length
-    ? items.map((it, i) => `<a class="sr-item${i === 0 ? ' sel' : ''}" role="option" href="${it.href}" data-i="${i}">${it.html}${it.type === 'record' && it.r.location && it.r.location !== 'Wall' ? `<button class="sr-shelf" data-shelf="${it.r.id}" title="Find it on the shelf">Find on shelf</button>` : ''}</a>`).join('')
-    : `<div class="sr-empty">Nothing matches “${esc(input.value)}”.</div>`;
+  results.innerHTML = items.length ? items.map(itemHTML).join('') : `<div class="sr-empty">Nothing matches “${esc(input.value)}”.</div>`;
 }
+const recordItem = (r) => ({ type: 'record', r, href: `#/record/${r.id}`, html: `${coverImg(r, { size: 'sm', lazy: false, alt: '' })}<div><b>${esc(r.album)}</b><span>${esc(r.artist)}${r.year ? ' · ' + r.year : ''} · ${locationLabel(r.location)}</span></div>` });
+const itemHTML = (it, i) => `<a class="sr-item${i === 0 ? ' sel' : ''}" role="option" href="${it.href}" data-i="${i}">${it.html}${it.type === 'record' && /^[1-8]$/.test(it.r.location) ? `<button class="sr-shelf" data-shelf="${it.r.id}" title="Find it on the shelf">${icon('map-pin', 14)}<span>Shelf</span></button>` : ''}</a>`;
 
 function pick(i, onShelf = false) {
   const it = items[i];
@@ -195,8 +258,13 @@ results.addEventListener('click', (e) => {
   pick(+a.dataset.i, !!s);
 });
 searchEl.addEventListener('click', (e) => { if (e.target === searchEl) closeSearch(); });
-document.getElementById('searchTrigger').onclick = () => openSearch();
+document.querySelectorAll('[data-search]').forEach((b) => (b.onclick = () => openSearch()));
 app.openSearch = openSearch;
+
+// "More" sheet on phones (sections that don't fit in the tab bar)
+const moreSheet = document.getElementById('moreSheet');
+document.querySelector('[data-more]')?.addEventListener('click', (e) => { e.stopPropagation(); moreSheet.hidden = !moreSheet.hidden; });
+document.addEventListener('click', (e) => { if (!moreSheet.hidden && !moreSheet.contains(e.target)) moreSheet.hidden = true; });
 
 document.addEventListener('keydown', (e) => {
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
@@ -210,9 +278,10 @@ const pendingBar = document.getElementById('pendingBar');
 function renderPending() {
   const ops = pendingOps();
   pendingBar.hidden = !ops.length;
+  document.body.classList.toggle('has-pending', !!ops.length);
   if (!ops.length) return;
-  pendingBar.innerHTML = `<span><b>${ops.length}</b> unsaved change${ops.length > 1 ? 's' : ''}</span>
-    <button class="btn ghost small" data-undo>Undo last</button>
+  pendingBar.innerHTML = `<span class="pb-count"><b>${ops.length}</b> unsaved change${ops.length > 1 ? 's' : ''}</span>
+    <button class="btn ghost small" data-undo>${icon('undo-2', 15)}Undo</button>
     <a class="btn ghost small" href="#/edit">Review</a>
     <button class="btn small primary" data-save>${hasToken() ? 'Save to GitHub' : 'Connect GitHub to save'}</button>`;
 }
@@ -225,7 +294,7 @@ pendingBar.addEventListener('click', async (e) => {
   try {
     const res = await saveOps(parseCSV, toCSV, (s) => (btn.textContent = s + '…'));
     toast('Saved. The live site updates in about a minute, and album info for new records fills in a few minutes after that.', 7000);
-    if (res) { const p = parseCSV(res.csv); const enriched = await fetch('/data/enriched.json').then((r) => r.json()).catch(() => ({})); app.model = buildModel(p.rows, enriched, p.head); app.version++; route(true); }
+    if (res) { const p = parseCSV(res.csv); const enriched = await loadAlbumInfo(); app.model = buildModel(p.rows, enriched, p.head); app.version++; route(true); }
   } catch (err) {
     toast(`Couldn't save: ${err.message}`, 8000);
     btn.disabled = false;
@@ -236,6 +305,8 @@ onOpsChange(async () => { renderPending(); await app.reload(); });
 
 // ------------------------------------------------------------------ start
 mountPlayerBar(document.getElementById('playerBar'), app.go);
+// Whatever is playing tints the page, unless a record is open in front of it.
+onAudio((s) => { if (s.rec && s.playing && !drawer.classList.contains('open')) setAmbient(s.rec); });
 window.addEventListener('hashchange', () => route());
 (async () => {
   try {
@@ -246,5 +317,6 @@ window.addEventListener('hashchange', () => route());
     throw e;
   }
   renderPending();
-  route();
+  await route();
+  document.body.classList.add('ready');
 })();

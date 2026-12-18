@@ -13,7 +13,7 @@ export function mount(el, app) {
   const render = () => {
     const ops = pendingOps();
     el.innerHTML = `<div class="page">
-      <div class="page-head"><h1>Edit the collection</h1>
+      <div class="page-head"><div class="kicker">Keep it up to date</div><h1>Edit the collection</h1>
         <p class="lede">Add records, move them between cubbies, or fix their details. Changes wait here until you save them to GitHub, which updates the live site in about a minute. Album info, thumbnails and colours for new records fill in on their own a few minutes after that.</p></div>
 
       <div class="panels">

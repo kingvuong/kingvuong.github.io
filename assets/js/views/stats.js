@@ -2,7 +2,8 @@
 import { FAMILIES, FAMILY, fmtDuration, artURL, CUBBIES } from '../data.js';
 import { esc, coverImg, plural } from '../ui.js';
 
-const ACCENT = '#e9b872';
+const ACCENT = '#8fc6e6';
+const SURFACE = '#0e1820'; // panel colour, for the gap ring around dots
 const COUNTRY = new Intl.DisplayNames(['en'], { type: 'region' });
 
 export function mount(el, app) {
@@ -26,7 +27,7 @@ export function mount(el, app) {
   const coverage = Math.round((uniq.filter((x) => x.matched.itunes || x.matched.deezer || x.matched.mb).length / uniq.length) * 100);
 
   el.innerHTML = `<div class="page wide">
-    <div class="page-head"><h1>Stats & taste</h1>
+    <div class="page-head"><div class="kicker">What the shelf says</div><h1>Stats & taste</h1>
       <p class="lede">${insight()}</p></div>
     <div class="tiles">
       ${tile('Records', R.length, `${plural(m.artists.length, 'artist')}`)}
@@ -96,15 +97,18 @@ export function mount(el, app) {
     svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(4)).join('line').attr('x1', ml).attr('x2', w - 10).attr('y1', y).attr('y2', y);
     svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${h - mb})`).call(d3.axisBottom(x).ticks(6).tickSizeOuter(0));
     svg.append('g').selectAll('text').data(y.ticks(4)).join('text').attr('x', ml - 6).attr('y', y).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => d);
-    svg.append('path').datum(days).attr('fill', 'rgb(233 184 114 / 0.14)').attr('d', d3.area().curve(d3.curveStepAfter).x((d) => x(d.date)).y0(h - mb).y1((d) => y(d.total)));
+    svg.append('path').datum(days).attr('fill', 'rgb(143 198 230 / 0.14)').attr('d', d3.area().curve(d3.curveStepAfter).x((d) => x(d.date)).y0(h - mb).y1((d) => y(d.total)));
     svg.append('path').datum(days).attr('fill', 'none').attr('stroke', ACCENT).attr('stroke-width', 2).attr('d', d3.line().curve(d3.curveStepAfter).x((d) => x(d.date)).y((d) => y(d.total)));
     // Label the biggest days, skipping any that would sit on top of another label
     const big = [];
     for (const d of days.filter((x) => x.recs.length >= 3).sort((a, b) => b.recs.length - a.recs.length)) {
       if (big.length < 4 && big.every((o) => Math.abs(x(o.date) - x(d.date)) > 40)) big.push(d);
     }
-    svg.append('g').selectAll('circle').data(days.filter((d) => d.recs.length)).join('circle').attr('cx', (d) => x(d.date)).attr('cy', (d) => y(d.total)).attr('r', 4).attr('fill', ACCENT).attr('stroke', '#1e1915').attr('stroke-width', 2);
-    svg.append('g').selectAll('text').data(big).join('text').attr('x', (d) => x(d.date)).attr('y', (d) => y(d.total) - 10).attr('text-anchor', 'middle').text((d) => `+${d.recs.length}`);
+    svg.append('g').selectAll('circle').data(days.filter((d) => d.recs.length)).join('circle').attr('cx', (d) => x(d.date)).attr('cy', (d) => y(d.total)).attr('r', 4).attr('fill', ACCENT).attr('stroke', SURFACE).attr('stroke-width', 2);
+    // labels near the y axis sit to the right of their point so they don't run into the axis numbers
+    svg.append('g').selectAll('text').data(big).join('text')
+      .attr('x', (d) => x(d.date) + (x(d.date) - ml < 30 ? 10 : 0)).attr('y', (d) => y(d.total) - (x(d.date) - ml < 30 ? 0 : 10)).attr('dy', (d) => (x(d.date) - ml < 30 ? '0.35em' : 0))
+      .attr('text-anchor', (d) => (x(d.date) - ml < 30 ? 'start' : 'middle')).text((d) => `+${d.recs.length}`);
     const cross = svg.append('line').attr('stroke', 'rgb(255 255 255 / 0.3)').attr('y1', 10).attr('y2', h - mb).style('display', 'none');
     svg.append('rect').attr('x', ml).attr('y', 0).attr('width', w - ml).attr('height', h).attr('fill', 'transparent')
       .on('mousemove', (e) => {
@@ -201,8 +205,8 @@ export function mount(el, app) {
     svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${h - mb})`).call(d3.axisBottom(x).ticks(8, 'd').tickSizeOuter(0));
     svg.append('g').selectAll('circle').data(pts).join('circle')
       .attr('cx', (d) => x(d.year) + (hash(d.id) - 0.5) * 6).attr('cy', (d) => y(d.fans)).attr('r', 5)
-      .attr('fill', (d) => FAMILY[d.family].color).attr('stroke', '#1e1915').attr('stroke-width', 2).style('cursor', 'pointer')
-      .on('mousemove', (e, d) => showTip(e, `${coverImg(d)}<b>${esc(d.album)}</b><span>${esc(d.artist)} · ${d.year}<br>${d.fans.toLocaleString()} fans</span>`))
+      .attr('fill', (d) => FAMILY[d.family].color).attr('stroke', SURFACE).attr('stroke-width', 2).style('cursor', 'pointer')
+      .on('mousemove', (e, d) => showTip(e, `${coverImg(d, { size: 'sm', lazy: false })}<b>${esc(d.album)}</b><span>${esc(d.artist)} · ${d.year}<br>${d.fans.toLocaleString()} fans</span>`))
       .on('mouseleave', hideTip).on('click', (e, d) => app.go(`#/record/${d.id}`));
     const fams = FAMILIES.filter((f) => pts.some((p) => p.family === f.id));
     node.insertAdjacentHTML('beforeend', `<div class="legend">${fams.map((f) => `<span><span class="fam-dot" style="--c:${f.color}"></span>${esc(f.name)}</span>`).join('')}</div>`);
@@ -256,9 +260,9 @@ export function mount(el, app) {
       ring.append('path').attr('d', d3.arc()({ innerRadius: R1 + 12, outerRadius: R1 + 18, startAngle: a0 + Math.PI / 2, endAngle: a1 + Math.PI / 2 })).attr('transform', `translate(${cx},${cy})`).attr('fill', `hsl(${hdeg} 60% 55%)`);
     });
     svg.append('g').selectAll('image').data(pos).join('image')
-      .attr('href', (d) => artURL(d.r.thumb || d.r.art)).attr('x', (d) => d.x - 14).attr('y', (d) => d.y - 14).attr('width', 28).attr('height', 28)
+      .attr('href', (d) => artURL(d.r.small || d.r.thumb || d.r.art)).attr('x', (d) => d.x - 14).attr('y', (d) => d.y - 14).attr('width', 28).attr('height', 28)
       .style('cursor', 'pointer')
-      .on('mousemove', (e, d) => showTip(e, `${coverImg(d.r)}<b>${esc(d.r.album)}</b><span>${esc(d.r.artist)}</span>`))
+      .on('mousemove', (e, d) => showTip(e, `${coverImg(d.r, { size: 'sm', lazy: false })}<b>${esc(d.r.album)}</b><span>${esc(d.r.artist)}</span>`))
       .on('mouseleave', hideTip).on('click', (e, d) => app.go(`#/record/${d.r.id}`));
     node.insertAdjacentHTML('beforeend', `<p class="note" style="text-align:center"><a class="more" href="#/records?sort=color">See every cover sorted by colour</a></p>`);
   })();
@@ -267,7 +271,7 @@ export function mount(el, app) {
   (() => {
     const node = $('obscure');
     const recs = withFans.slice().sort((a, b) => a.fans - b.fans).slice(0, 8);
-    node.innerHTML = recs.length ? `<div class="sim">${recs.map((r) => `<a class="sim-item" href="#/record/${r.id}">${coverImg(r)}<div><b>${esc(r.album)}</b><span>${esc(r.artist)}</span><em>${r.fans.toLocaleString()} fans on Deezer</em></div></a>`).join('')}</div>` : '<p class="note">No popularity data yet.</p>';
+    node.innerHTML = recs.length ? `<div class="sim">${recs.map((r) => `<a class="sim-item" href="#/record/${r.id}">${coverImg(r, { size: 'sm' })}<div><b>${esc(r.album)}</b><span>${esc(r.artist)}</span><em>${r.fans.toLocaleString()} fans on Deezer</em></div></a>`).join('')}</div>` : '<p class="note">No popularity data yet.</p>';
   })();
 
   return () => tip.remove();
