@@ -1,16 +1,23 @@
 #!/usr/bin/env node
-// Makes small webp thumbnails of every cover (assets/thumbs/) and pulls out each
-// cover's main colours into data/enriched.json. Needs `npm install` (sharp).
+// Makes webp copies of every cover in three sizes and pulls out each cover's main
+// colours into data/enriched.json. Needs `npm install` (sharp).
+//   assets/covers/      640px, for the record page and the 3D shelf
+//   assets/thumbs/      320px, for the record grid
+//   assets/thumbs/sm/   128px, for small covers (search, lists, charts, maps)
 import sharp from 'sharp';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { readRecords, readJSON, writeJSON, albumKey, ENRICHED_PATH } from './lib.mjs';
 
-const THUMB_DIR = 'assets/thumbs';
-mkdirSync(THUMB_DIR, { recursive: true });
+const SIZES = [
+  { dir: 'assets/covers', px: 640, quality: 80 },
+  { dir: 'assets/thumbs', px: 320, quality: 78 },
+  { dir: 'assets/thumbs/sm', px: 128, quality: 72 },
+];
+for (const s of SIZES) mkdirSync(s.dir, { recursive: true });
 mkdirSync('data', { recursive: true });
 
-export const thumbPath = (art) => `${THUMB_DIR}/${art.split('/').pop().replace(/\.[a-z]+$/i, '')}.webp`;
+const baseName = (art) => art.split('/').pop().replace(/\.[a-z]+$/i, '');
 
 const db = readJSON(ENRICHED_PATH, { albums: {}, artists: {} });
 db.albums ||= {};
@@ -60,14 +67,16 @@ let made = 0;
 for (const r of records) {
   const src = '.' + r.Art;
   if (!r.Art || !existsSync(src)) { console.log(`no cover: ${r.Artist} — ${r.Album}`); continue; }
-  const out = thumbPath(r.Art);
   const key = albumKey(r.Artist, r.Album);
   const e = (db.albums[key] ||= {});
   const hash = createHash('sha1').update(readFileSync(src)).digest('hex').slice(0, 12);
   const changed = e.colors?.hash !== hash;
-  if (!existsSync(out) || (changed && e.colors?.hash)) {
-    await sharp(src).resize(320, 320, { fit: 'cover' }).webp({ quality: 78 }).toFile(out);
-    made++;
+  for (const size of SIZES) {
+    const out = `${size.dir}/${baseName(r.Art)}.webp`;
+    if (!existsSync(out) || (changed && e.colors?.hash)) {
+      await sharp(src).resize(size.px, size.px, { fit: 'cover' }).webp({ quality: size.quality }).toFile(out);
+      made++;
+    }
   }
   if (!changed && !process.argv.includes('--refresh')) continue;
   const { data } = await sharp(src).resize(48, 48, { fit: 'cover' }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -91,4 +100,4 @@ for (const r of records) {
   };
 }
 writeJSON(ENRICHED_PATH, db);
-console.log(`thumbnails made: ${made}, records: ${records.length}`);
+console.log(`cover images made: ${made}, records: ${records.length}`);

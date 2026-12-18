@@ -75,7 +75,13 @@ export function toCSV(head, rows) {
 export const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'x';
 
-export const thumbOf = (art) => art ? `/assets/thumbs/${art.split('/').pop().replace(/\.[a-z]+$/i, '')}.webp` : '';
+const baseName = (art) => art.split('/').pop().replace(/\.[a-z]+$/i, '');
+// Cover copies made by scripts/images.mjs: 128px, 320px and 640px webp.
+export const smallOf = (art) => (art ? `/assets/thumbs/sm/${baseName(art)}.webp` : '');
+export const thumbOf = (art) => (art ? `/assets/thumbs/${baseName(art)}.webp` : '');
+export const coverOf = (art) => (art ? `/assets/covers/${baseName(art)}.webp` : '');
+// Deezer serves any square size from the same picture URL.
+const dzSize = (url, px) => (url && /dzcdn\.net/.test(url) ? url.replace(/\/\d+x\d+-/, `/${px}x${px}-`) : url);
 export const artURL = (p) => (p ? encodeURI(p) : '');
 
 const spotifyId = (url) => url?.match(/album\/([A-Za-z0-9]+)/)?.[1] || null;
@@ -93,11 +99,22 @@ export async function loadCollection() {
   }
   const [csv, enriched] = await Promise.all([
     csvText ?? fetch('/_data/collection.csv', { cache: 'no-cache' }).then((r) => r.text()),
-    fetch('/data/enriched.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+    loadAlbumInfo(),
   ]);
   const parsed = parseCSV(csv);
   const rows = applyOps(parsed.rows, pendingOps());
   return buildModel(rows, enriched, parsed.head);
+}
+
+/** Album info: the slim copy made for the site, or the full file if that isn't there yet. */
+export async function loadAlbumInfo() {
+  for (const url of ['/data/site.json', '/data/enriched.json']) {
+    try {
+      const r = await fetch(url, { cache: 'no-cache' });
+      if (r.ok) return await r.json();
+    } catch { /* try the next one */ }
+  }
+  return {};
 }
 
 // ------------------------------------------------------------------ model
@@ -170,6 +187,8 @@ export function buildModel(rows, enriched = {}, head = ['Artist', 'Album', 'Loca
       art: r._preview || r.Art, artPath: r.Art, pending: !!r._preview,
       row: r,
       thumb: r._preview || thumbOf(r.Art),
+      small: r._preview || smallOf(r.Art),
+      cover: r._preview || coverOf(r.Art),
       spotifyId: spotifyId(r.Spotify),
       year, released: dates.sort()[0] || null,
       tags: tags.map(([t]) => t), tagWeights: Object.fromEntries(tags),
@@ -208,7 +227,8 @@ export function buildModel(rows, enriched = {}, head = ['Artist', 'Album', 'Loca
       const wiki = a.wiki && !a.wiki.none ? a.wiki : null;
       artistMap.set(rec.artist, {
         name: rec.artist, id: slug(rec.artist), records: [],
-        picture: dz?.picture || wiki?.image || null,
+        picture: dzSize(dz?.picture, 264) || wiki?.image || null,
+        pictureLarge: dzSize(dz?.picture, 560) || wiki?.image || null,
         fans: dz?.fans ?? null,
         related: dz?.related || [],
         country: mb?.country || null, area: mb?.area || null, beginArea: mb?.beginArea || null,
@@ -273,11 +293,11 @@ export function buildModel(rows, enriched = {}, head = ['Artist', 'Album', 'Loca
 // ------------------------------------------------------------------ connections
 function weightedJaccard(wa, wb) {
   let num = 0, den = 0;
-  const keys = new Set([...Object.keys(wa), ...Object.keys(wb)]);
-  for (const k of keys) {
-    const a = wa[k] || 0, b = wb[k] || 0;
-    num += Math.min(a, b); den += Math.max(a, b);
+  for (const k in wa) {
+    const a = wa[k], b = wb[k] || 0;
+    num += a < b ? a : b; den += a > b ? a : b;
   }
+  for (const k in wb) if (!(k in wa)) den += wb[k];
   return den ? num / den : 0;
 }
 
@@ -295,9 +315,10 @@ export function recordSimilarity(model, a, b) {
 function similarRecords(model, rec, n) {
   return model.records
     .filter((r) => r !== rec && r.key !== rec.key)
-    .map((r) => ({ r, s: recordSimilarity(model, rec, r), why: whyLinked(model, rec, r) }))
+    .map((r) => ({ r, s: recordSimilarity(model, rec, r) }))
     .sort((x, y) => y.s - x.s)
-    .slice(0, n);
+    .slice(0, n)
+    .map((x) => ({ ...x, why: whyLinked(model, rec, x.r) }));
 }
 
 export function whyLinked(model, a, b) {
@@ -323,7 +344,11 @@ export function fmtDuration(sec) {
   const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
   return h ? `${h} hr ${m} min` : `${m} min`;
 }
-export const fmtTrackTime = (ms) => (ms ? `${Math.floor(ms / 60000)}:${String(Math.round((ms % 60000) / 1000)).padStart(2, '0')}` : '');
+export const fmtTrackTime = (ms) => {
+  if (!ms) return '';
+  const s = Math.round(ms / 1000);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+};
 export const fold2 = fold;
 
 export function locationLabel(loc) {

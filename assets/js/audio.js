@@ -1,24 +1,46 @@
 // One shared audio player for 30-second previews. Preview links come from the
 // album info file; if one has gone stale, a fresh one is fetched from Apple.
 import { artURL } from './data.js';
+import { icon } from './icons.js';
 
 const audio = new Audio();
 audio.preload = 'none';
 audio.volume = 0.8;
 let current = null; // { rec, track }
+let loading = false;
+
+// Two kinds of listener: state (start, stop, switch track) and progress (4x a
+// second while playing). Buttons only need the first.
 const listeners = new Set();
+const progressListeners = new Set();
 export const onAudio = (fn) => (listeners.add(fn), () => listeners.delete(fn));
-const emit = () => listeners.forEach((fn) => fn(state()));
+export const onProgress = (fn) => (progressListeners.add(fn), () => progressListeners.delete(fn));
+let lastKey = '';
+function emit(force = false) {
+  const s = state();
+  const key = `${s.rec?.id}|${s.track?.n}|${s.track?.d}|${s.playing}|${s.loading}`;
+  if (!force && key === lastKey) return;
+  lastKey = key;
+  listeners.forEach((fn) => fn(s));
+}
 
 export const state = () => ({
   rec: current?.rec || null,
   track: current?.track || null,
   playing: !!current && !audio.paused,
+  loading: !!current && loading,
   progress: audio.duration ? audio.currentTime / audio.duration : 0,
 });
 
-['play', 'pause', 'ended', 'timeupdate'].forEach((ev) => audio.addEventListener(ev, emit));
-audio.addEventListener('ended', () => { current = null; emit(); });
+audio.addEventListener('playing', () => { loading = false; emit(); });
+audio.addEventListener('waiting', () => { loading = true; emit(); });
+['play', 'pause'].forEach((ev) => audio.addEventListener(ev, () => emit()));
+audio.addEventListener('ended', () => { current = null; loading = false; emit(); });
+audio.addEventListener('timeupdate', () => {
+  const d = audio.duration || 0, t = audio.currentTime;
+  const p = d ? t / d : 0;
+  progressListeners.forEach((fn) => fn(p, t, d));
+});
 
 function jsonp(url) {
   return new Promise((resolve, reject) => {
@@ -53,56 +75,69 @@ export async function play(rec, track = rec.soundbite) {
     return true;
   }
   current = { rec, track };
+  loading = true;
   emit();
   let src = track.p;
   if (src.startsWith('deezer:')) {
     const [, id, i] = src.split(':');
     src = await deezerPreview(id, +i).catch(() => null);
-    if (!src) { current = null; emit(); return false; }
+    if (!src) { current = null; loading = false; emit(); return false; }
     if (current?.track !== track) return true;
   }
   audio.src = src;
   try {
     await audio.play();
   } catch (e) {
-    if (e.name === 'NotAllowedError') { emit(); return false; }
+    if (e.name === 'NotAllowedError') { loading = false; emit(); return false; }
     const url = await freshPreview(rec, track).catch(() => null);
     if (url && current?.track === track) { track.p = url; audio.src = url; await audio.play().catch(() => {}); }
+    else if (current?.track === track) { current = null; }
+    loading = false;
   }
   emit();
   return true;
 }
 
-export function stop() { audio.pause(); current = null; emit(); }
+export function stop() { audio.pause(); current = null; loading = false; emit(); }
 export const isPlaying = (rec, track) => !!current && current.rec === rec && (!track || current.track === track) && !audio.paused;
 
-/** Small "now playing" bar fixed at the bottom of the page. */
+/** "Now playing" bar fixed at the bottom of the page. */
 export function mountPlayerBar(el, go) {
   el.innerHTML = `
-    <button class="pb-cover" aria-label="Open record"><img alt=""></button>
-    <div class="pb-text"><div class="pb-title"></div><div class="pb-sub"></div>
-      <div class="pb-progress"><span></span></div></div>
-    <button class="pb-toggle icon-btn" aria-label="Pause"></button>
-    <button class="pb-close icon-btn" aria-label="Stop">✕</button>`;
+    <button class="pb-cover" aria-label="Open record"><img alt="" width="128" height="128"></button>
+    <div class="pb-text"><div class="pb-title"></div><div class="pb-sub"></div></div>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <button class="pb-toggle icon-btn" aria-label="Pause">${icon('play', 18, 'i-play')}${icon('pause', 18, 'i-pause')}</button>
+    <button class="pb-close icon-btn" aria-label="Stop">${icon('x', 18)}</button>
+    <div class="pb-progress"><span></span></div>`;
   const $ = (s) => el.querySelector(s);
+  const img = $('.pb-cover img');
+  const bar = $('.pb-progress span');
   $('.pb-toggle').onclick = () => (audio.paused ? audio.play() : audio.pause());
   $('.pb-close').onclick = stop;
   $('.pb-cover').onclick = () => current && go(`#/record/${current.rec.id}`);
+  let shownRec = null, shownTrack = null;
   onAudio((s) => {
     el.classList.toggle('show', !!s.rec);
-    if (!s.rec) return;
-    $('.pb-cover img').src = artURL(s.rec.thumb);
-    $('.pb-cover img').onerror = (e) => { e.target.onerror = null; e.target.src = artURL(s.rec.art); };
-    $('.pb-title').textContent = s.track.t;
-    $('.pb-sub').textContent = `${s.rec.artist} · ${s.rec.album} · 30-second preview`;
-    $('.pb-toggle').innerHTML = s.playing ? ICON.pause : ICON.play;
+    document.body.classList.toggle('has-player', !!s.rec);
+    if (!s.rec) { shownRec = shownTrack = null; return; }
+    if (s.rec !== shownRec) {
+      shownRec = s.rec;
+      img.onerror = () => { img.onerror = null; img.src = artURL(s.rec.art); };
+      img.src = artURL(s.rec.small || s.rec.thumb || s.rec.art);
+      el.style.setProperty('--pb-glow', s.rec.colors?.accent || 'transparent');
+    }
+    if (s.track !== shownTrack) {
+      shownTrack = s.track;
+      $('.pb-title').textContent = s.track.t;
+      $('.pb-sub').textContent = `${s.rec.artist} · ${s.rec.album}`;
+      bar.style.transform = 'scaleX(0)';
+    }
     $('.pb-toggle').setAttribute('aria-label', s.playing ? 'Pause' : 'Play');
-    $('.pb-progress span').style.width = `${s.progress * 100}%`;
     el.classList.toggle('playing', s.playing);
+    el.classList.toggle('loading', s.loading);
   });
+  onProgress((p) => { bar.style.transform = `scaleX(${p})`; });
 }
 
-export const ICON = {
-  play: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
-  pause: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>',
-};
+export const ICON = { play: icon('play', 18), pause: icon('pause', 18) };

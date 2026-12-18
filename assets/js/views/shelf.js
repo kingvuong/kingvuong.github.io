@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three';
 import { SEVEN_INCH_CUBBIES, FAMILY, fmtDuration, artURL } from '../data.js';
-import { esc, playButton, wirePlayButtons, toast } from '../ui.js';
+import { esc, playButton, wirePlayButtons, toast, icon, tintStyle, tintOf, setAmbient } from '../ui.js';
 import { play, onAudio, state as audioState } from '../audio.js';
 import { pushOp, pendingOps } from '../github.js';
 
@@ -26,12 +26,14 @@ export async function createShelf(root, app) {
   const canvas = document.createElement('canvas');
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    // Multisampling is wasted on high-density screens, where pixels are already tiny.
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: devicePixelRatio < 1.5, powerPreference: 'high-performance', stencil: false });
   } catch (e) {
     root.innerHTML = `<div class="webgl-missing"><h2>3D isn't available here</h2><p class="lede">This browser couldn't start WebGL. Everything else works: <a href="#/records">browse the records</a>.</p></div>`;
     return { show() {}, hide() {}, setModel() {} };
   }
-  await document.fonts?.ready;
+  // spines are drawn with the site's typeface, so make sure it has arrived (but don't wait long)
+  await Promise.race([document.fonts?.load('600 17px "Plus Jakarta Sans"'), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
   root.innerHTML = '';
   root.appendChild(canvas);
   const ui = document.createElement('div');
@@ -39,16 +41,23 @@ export async function createShelf(root, app) {
   root.appendChild(ui);
 
   app.shelfRenderer = renderer; // for debugging in the console
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  // Resolution adapts to the device: it starts at the screen's density (capped)
+  // and steps down if frames take too long, back up when there's headroom.
+  const maxDpr = Math.min(devicePixelRatio, 1.75);
+  let dpr = maxDpr;
+  renderer.setPixelRatio(dpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
+  // Shadows are only redrawn when something in the scene moves, not when the camera does.
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#2a221c');
-  scene.fog = new THREE.Fog('#2a221c', 380, 900);
+  scene.background = new THREE.Color('#081016');
+  scene.fog = new THREE.Fog('#081016', 420, 950);
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.35;
@@ -64,8 +73,8 @@ export async function createShelf(root, app) {
   const turntable = buildTurntable(scene);
 
   // lights
-  scene.add(new THREE.HemisphereLight('#fff1e0', '#3a2a20', 0.9));
-  const key = new THREE.DirectionalLight('#fff0dc', 2.1);
+  scene.add(new THREE.HemisphereLight('#d6e6f2', '#0b1218', 0.6));
+  const key = new THREE.DirectionalLight('#f4f8ff', 2.3);
   key.position.set(-120, 260, 220);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
@@ -73,25 +82,65 @@ export async function createShelf(root, app) {
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.6;
   scene.add(key);
-  const fill = new THREE.DirectionalLight('#c9dcff', 0.35);
+  const fill = new THREE.DirectionalLight('#8fc6e6', 0.45);
   fill.position.set(200, 80, 160);
   scene.add(fill);
 
-  // ------------------------------------------------------------ records
-  const loader = new THREE.TextureLoader();
-  const texCache = new Map();
-  const coverTex = (path) => {
-    if (!texCache.has(path)) {
-      const tx = loader.load(artURL(path), () => { needsRender = true; });
-      tx.colorSpace = THREE.SRGBColorSpace;
-      tx.anisotropy = maxAniso;
-      texCache.set(path, tx);
-    }
-    return texCache.get(path);
+  // The afterglow, in 3D: a soft wash of light on the wall behind the shelf,
+  // in the colour of whichever record is out. Changing it is just a colour lerp.
+  const washTex = canvasTexture(256, 256, (g, w, h) => {
+    const grd = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    grd.addColorStop(0, 'rgba(255,255,255,1)');
+    grd.addColorStop(0.35, 'rgba(255,255,255,0.4)');
+    grd.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, w, h);
+  });
+  const wash = new THREE.Mesh(new THREE.PlaneGeometry(520, 330), new THREE.MeshBasicMaterial({ map: washTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+  wash.position.set(0, LEGS + H * 0.62, WALL_Z + 0.4);
+  scene.add(wash);
+  const washTarget = new THREE.Color();
+  const hslColor = (css, target, scale = 1) => {
+    const m = /hsl\((\d+) (\d+)% (\d+)%\)/.exec(css);
+    if (m) target.setHSL(+m[1] / 360, +m[2] / 100, +m[3] / 100, THREE.SRGBColorSpace);
+    else target.set(css);
+    return target.multiplyScalar(scale);
   };
+  const setWash = (rec) => { hslColor(tintOf(rec).vivid, washTarget, 0.3); invalidate(); };
+  hslColor(tintOf(null).vivid, wash.material.color, 0.3);
+  washTarget.copy(wash.material.color);
 
-  // Only draw when something changes: an idle shelf costs nothing.
+  // ------------------------------------------------------------ records
+  // Covers are decoded off the main thread (ImageBitmap) so flipping never stutters
+  // while a new cover loads. The 640px webp copy is used, falling back to the original.
+  const bitmaps = typeof createImageBitmap === 'function';
+  const bmpLoader = bitmaps ? new THREE.ImageBitmapLoader().setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none' }) : null;
+  const imgLoader = new THREE.TextureLoader();
+  const texCache = new Map();
+  const coverTex = (src, fallback) => {
+    if (!src) src = fallback;
+    if (texCache.has(src)) return texCache.get(src);
+    const tx = new THREE.Texture();
+    tx.colorSpace = THREE.SRGBColorSpace;
+    tx.anisotropy = Math.min(8, maxAniso);
+    texCache.set(src, tx);
+    const done = (img) => { tx.image = img; tx.flipY = !bitmaps; tx.needsUpdate = true; invalidate(); };
+    const viaImg = (url) => imgLoader.load(artURL(url), (t) => { tx.flipY = true; tx.image = t.image; tx.needsUpdate = true; invalidate(); });
+    if (bmpLoader) {
+      bmpLoader.load(artURL(src), done, undefined, () => {
+        if (fallback && fallback !== src) bmpLoader.load(artURL(fallback), done, undefined, () => viaImg(fallback));
+      });
+    } else viaImg(src);
+    return tx;
+  };
+  const recCover = (rec) => coverTex(rec.cover, rec.art);
+  const recSmall = (rec) => coverTex(rec.small, rec.thumb || rec.art);
+
+  // Only draw when something changes: an idle shelf costs nothing, and the
+  // animation loop stops altogether until there's something to do.
   let needsRender = true;
+  let shadowsDirty = true;
+  let raf = 0;
+  let visible = false;
   let model = app.model;
   let recGroup = null;
   let recInst = null;      // every record is one instance of a single box mesh
@@ -138,13 +187,13 @@ export async function createShelf(root, app) {
     o.item = item;
     if (!item) { o.g.visible = false; return; }
     const s = item.size;
-    o.cover.material.map = coverTex(item.rec.art);
+    o.cover.material.map = recCover(item.rec);
     o.cover.material.needsUpdate = true;
     o.cover.scale.set(s, s, 1);
     o.cover.position.set(item.th / 2 + 0.05, s / 2, 0);
     o.vinyl.scale.set(s, 1, s);
     o.label.scale.set(s, s, 1);
-    o.label.material.map = coverTex(item.rec.thumb || item.rec.art);
+    o.label.material.map = recSmall(item.rec);
     o.label.material.needsUpdate = true;
     o.disc.position.y = s / 2;
     o.g.visible = true;
@@ -211,7 +260,8 @@ export async function createShelf(root, app) {
     // The picture disc on the wall
     const wallRec = model.records.find((r) => r.location === 'Wall');
     if (wallRec) wallItem = makeWallDisc(wallRec);
-    needsRender = true;
+    shadowsDirty = true;
+    invalidate();
   }
 
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), v3 = new THREE.Vector3(), s3 = new THREE.Vector3();
@@ -230,13 +280,13 @@ export async function createShelf(root, app) {
   function makeWallDisc(rec) {
     const r = LP * 0.48;
     const g = new THREE.Group();
-    const tex = coverTex(rec.art);
+    const tex = recCover(rec);
     const face = new THREE.Mesh(new THREE.CircleGeometry(r, 64), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.25, metalness: 0.05 }));
-    face.position.z = 0.15;
+    face.position.z = 0.2; // just in front of the rim's cap, so the two don't flicker against each other
     const rim = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.3, 64), new THREE.MeshStandardMaterial({ color: '#111', roughness: 0.4 }));
     rim.rotation.x = Math.PI / 2;
     const hole = new THREE.Mesh(new THREE.CircleGeometry(0.4, 16), new THREE.MeshBasicMaterial({ color: '#000' }));
-    hole.position.z = 0.17;
+    hole.position.z = 0.22;
     g.add(rim, face, hole);
     g.position.set(4, LEGS + H + 36, WALL_Z + 0.6);
     g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.userData.wall = rec; } });
@@ -257,18 +307,24 @@ export async function createShelf(root, app) {
   buildRecords();
 
   // ------------------------------------------------------------ HTML overlay
+  const shelvedCount = model.records.filter((r) => /^[1-8]$/.test(r.location)).length;
   ui.innerHTML = `
-    <div class="shelf-hint" data-hint>Pick a cubby to flip through it. Drag to look around.</div>
-    <a class="btn small shelf-back" href="#/" data-back hidden>‹ Whole shelf</a>
+    <div class="shelf-intro" data-intro>
+      <div class="kicker">${icon('library-big', 14)}IKEA Kallax · ${shelvedCount} records</div>
+      <h1>The shelf</h1>
+      <p>Pick a cubby to flip through it, one record at a time.</p>
+    </div>
+    <div class="shelf-hint" data-hint><span>Click a cubby</span><span>Drag to look around</span></div>
+    <a class="btn small shelf-back" href="#/" data-back hidden>${icon('arrow-left', 16)}Whole shelf</a>
     <div class="flip-card hide" data-card></div>
     <div class="flip-controls" data-controls hidden>
-      <button class="icon-btn" data-prev aria-label="Previous record">‹</button>
+      <button class="icon-btn ghost" data-prev aria-label="Previous record">${icon('chevron-left', 20)}</button>
       <input type="range" min="1" max="1" value="1" data-scrub aria-label="Position in cubby">
       <span class="count" data-count></span>
-      <button class="icon-btn" data-next aria-label="Next record">›</button>
+      <button class="icon-btn ghost" data-next aria-label="Next record">${icon('chevron-right', 20)}</button>
     </div>
     ${['1', '2', '3', '4', '5', '6', '7', '8'].map((n) => `<div class="shelf-label" data-label="${n}"></div>`).join('')}
-    <div class="shelf-label" data-hover></div>`;
+    <div class="shelf-label hover-tip" data-hover></div>`;
   const $ = (s) => ui.querySelector(s);
   const card = $('[data-card]');
   const offAudio = wirePlayButtons(card, { byId: { get: (id) => model.byId.get(id) } });
@@ -279,7 +335,7 @@ export async function createShelf(root, app) {
   const want = { pos: cam.pos.clone(), target: cam.target.clone() };
   const orbit = { theta: 0, phi: 0.12, radius: 265 };
   let autoplay = localStorage.getItem('rc.autoplay') === '1';
-  let visible = false;
+  let urlTimer = 0;
 
   function overviewCamera() {
     const narrow = innerWidth < 760;
@@ -314,7 +370,10 @@ export async function createShelf(root, app) {
     $('[data-controls]').hidden = true;
     $('[data-back]').hidden = true;
     $('[data-hint]').style.opacity = 1;
+    $('[data-intro]').classList.remove('away');
     document.title = "Shelf · Kevin's Collection";
+    setWash(null);
+    invalidate();
   }
 
   function setCubby(loc, recId) {
@@ -332,6 +391,7 @@ export async function createShelf(root, app) {
     if (idx < 0 && !recId) view.index = 0;
     orbit.theta = 0;
     $('[data-hint]').style.opacity = 0;
+    $('[data-intro]').classList.add('away');
     $('[data-back]').hidden = false;
     $('[data-controls]').hidden = false;
     const scrub = $('[data-scrub]');
@@ -346,12 +406,21 @@ export async function createShelf(root, app) {
     view.index = i;
     const it = list[i];
     // preload the covers either side so flipping feels instant
-    for (let k = Math.max(0, i - 2); k <= Math.min(list.length - 1, i + 2); k++) coverTex(list[k].rec.art);
-    $('[data-scrub]').value = i + 1;
-    $('[data-count]').textContent = `${i + 1} / ${list.length}`;
+    for (let k = Math.max(0, i - 2); k <= Math.min(list.length - 1, i + 2); k++) recCover(list[k].rec);
+    const scrub = $('[data-scrub]');
+    scrub.value = i + 1;
+    scrub.style.setProperty('--pct', `${list.length > 1 ? (i / (list.length - 1)) * 100 : 100}%`);
+    $('[data-count]').textContent = `${String(i + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
     renderCard(it.rec, i, list.length);
     flipCamera();
-    history.replaceState(null, '', `#/shelf/${view.cubby}/${it.rec.id}`);
+    invalidate();
+    // Browsers throttle rapid history changes, so the address catches up once flipping pauses.
+    clearTimeout(urlTimer);
+    setWash(it.rec);
+    urlTimer = setTimeout(() => {
+      if (visible && view.mode === 'flip') history.replaceState(null, '', `#/shelf/${view.cubby}/${it.rec.id}`);
+      setAmbient(it.rec); // the rest of the site picks up the colour too, once flipping pauses
+    }, 250);
     document.title = `${it.rec.album} · Shelf`;
     if (fromUser && autoplay && it.rec.soundbite) play(it.rec);
   }
@@ -361,17 +430,18 @@ export async function createShelf(root, app) {
     const artist = model.artistByName.get(rec.artist);
     const moving = /^\d$/.test(rec.location);
     card.innerHTML = `
-      <div class="fc-pos"><span>Cubby ${esc(view.cubby)} · ${i + 1} of ${n}</span>
-        <label style="cursor:pointer"><input type="checkbox" data-auto ${autoplay ? 'checked' : ''}> Play as I flip</label></div>
+      <div class="fc-pos"><span>Cubby ${esc(view.cubby)} · <b>${i + 1}</b> of ${n}</span>
+        <label class="switch"><input type="checkbox" data-auto ${autoplay ? 'checked' : ''}> Play as I flip</label></div>
       <h2>${esc(rec.album)}</h2>
       <a class="fc-artist" href="#/artist/${artist.id}">${esc(rec.artist)}</a>
-      <div class="fc-meta">${[rec.year, rec.tags[0] || (rec.tags.length ? fam.name : ''), fmtDuration(rec.durationSec)].filter(Boolean).map(esc).join(' · ')}</div>
+      <div class="fc-meta">${[rec.year, rec.tags[0] || (rec.tags.length ? fam.name : ''), fmtDuration(rec.durationSec)].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join('')}</div>
       <div class="fc-actions">
-        ${playButton(rec, null, { label: 'Soundbite' })}
-        <a class="btn ghost" href="#/record/${rec.id}">Details</a>
+        ${rec.soundbite?.p ? `${playButton(rec)}<div class="fc-sb"><b>Soundbite</b><span>${esc(rec.soundbite.t)}</span></div>` : ''}
+        <a class="btn" href="#/record/${rec.id}">Details${icon('chevron-right', 16)}</a>
       </div>
       ${moving ? `<div class="fc-move">Move to another cubby
-        <div class="cubbies">${['1', '2', '3', '4', '5', '6', '7', '8'].map((c) => `<button data-move="${c}" class="${c === rec.location ? 'here' : ''}" ${c === rec.location ? 'aria-current="true"' : ''}>${c}</button>`).join('')}</div></div>` : ''}`;
+        <div class="cubbies">${['1', '2', '3', '4', '5', '6', '7', '8'].map((c) => `<button data-move="${c}" class="${c === rec.location ? 'here' : ''}" ${c === rec.location ? 'aria-current="true"' : ''} aria-label="Cubby ${c}">${c}</button>`).join('')}</div></div>` : ''}`;
+    card.setAttribute('style', tintStyle(rec));
     card.classList.remove('hide');
     card.dataset.rec = rec.id;
   }
@@ -399,6 +469,7 @@ export async function createShelf(root, app) {
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
   let drag = null;
+  let lastMove = null, hoverQueued = false;
   let wheelAcc = 0;
 
   function pick(ev) {
@@ -425,6 +496,7 @@ export async function createShelf(root, app) {
         orbit.theta = THREE.MathUtils.clamp(drag.theta - dx * 0.004, -0.75, 0.75);
         orbit.phi = THREE.MathUtils.clamp(drag.phi + dy * 0.003, -0.05, 0.6);
         overviewCamera();
+        invalidate();
       } else if (e.pointerType !== 'mouse' || e.buttons) {
         // swipe to flip: every 40px is one record
         const step = Math.round(-dx / 40);
@@ -433,8 +505,9 @@ export async function createShelf(root, app) {
       return;
     }
     if (e.pointerType !== 'mouse') return;
-    const p = pick(e);
-    setHover(p, e);
+    // one hover test per frame, however fast the mouse moves
+    lastMove = e;
+    if (!hoverQueued) { hoverQueued = true; requestAnimationFrame(() => { hoverQueued = false; if (lastMove) setHover(pick(lastMove), lastMove); }); }
   });
   canvas.addEventListener('pointerup', (e) => {
     const d = drag;
@@ -453,7 +526,7 @@ export async function createShelf(root, app) {
     }
     if (p.cubby) app.go(`#/shelf/${p.cubby}`);
   });
-  canvas.addEventListener('pointerleave', () => setHover(null));
+  canvas.addEventListener('pointerleave', () => { lastMove = null; setHover(null); });
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
     if (view.mode === 'flip') {
@@ -463,15 +536,19 @@ export async function createShelf(root, app) {
     } else {
       orbit.radius = THREE.MathUtils.clamp(orbit.radius * (1 + e.deltaY * 0.001), 150, 380);
       overviewCamera();
+      invalidate();
     }
   }, { passive: false });
 
   const hoverEl = $('[data-hover]');
   function setHover(p, e) {
     const it = p?.item && view.mode === 'overview' ? p.item : null;
-    if (view.hover && view.hover !== it) view.hover.hovered = false;
-    view.hover = it;
-    if (it) it.hovered = true;
+    if (view.hover !== it) {
+      if (view.hover) view.hover.hovered = false;
+      view.hover = it;
+      if (it) it.hovered = true;
+      invalidate();
+    }
     canvas.style.cursor = p ? 'pointer' : 'grab';
     if ((it || p?.wall) && e) {
       const rec = it?.rec || p.wall;
@@ -500,27 +577,51 @@ export async function createShelf(root, app) {
   // ------------------------------------------------------------ animation
   const clock = { last: performance.now(), elapsedTime: 0, getDelta() { const n = performance.now(); const d = (n - this.last) / 1000; this.last = n; this.elapsedTime += d; return d; } };
   const tmp = new THREE.Vector3();
-  let raf = 0;
+  let idleFrames = 0, renderedLast = false;
 
+  /** Ask for a frame. The loop sleeps when nothing moves and wakes here. */
+  function invalidate() {
+    needsRender = true;
+    if (visible && !raf) { clock.getDelta(); renderedLast = false; raf = requestAnimationFrame(animate); }
+  }
+
+  let lastW = 0, lastH = 0;
   function resize() {
     const w = root.clientWidth || innerWidth, h = root.clientHeight || innerHeight;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.fov = w < 760 ? 48 : 38;
-    camera.updateProjectionMatrix();
+    if (w !== lastW || h !== lastH) {
+      lastW = w; lastH = h;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.fov = w < 760 ? 48 : 38;
+      camera.updateProjectionMatrix();
+    }
     if (view.mode === 'overview') overviewCamera(); else flipCamera();
-    needsRender = true;
+    invalidate();
   }
   addEventListener('resize', resize);
+
+  // Drop the resolution a step if frames keep taking longer than ~24ms (under ~40fps).
+  let slowFrames = 0, lastDprChange = performance.now();
+  function adaptResolution(ms) {
+    slowFrames = ms > 24 ? slowFrames + 1 : Math.max(0, slowFrames - 0.5);
+    if (slowFrames < 24 || dpr <= 0.75 || performance.now() - lastDprChange < 1500) return;
+    dpr = Math.max(0.75, dpr - 0.25);
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(lastW, lastH, false);
+    lastDprChange = performance.now();
+    slowFrames = 0;
+    app.shelfDpr = dpr;
+  }
 
   const labelEls = Object.fromEntries(['1', '2', '3', '4', '5', '6', '7', '8'].map((n) => [n, ui.querySelector(`[data-label="${n}"]`)]));
   const EPS = 0.002;
 
   function animate() {
     raf = requestAnimationFrame(animate);
-    const dt = Math.min(clock.getDelta(), 0.05);
+    const rawDt = clock.getDelta();
+    const dt = Math.min(rawDt, 0.05);
     const now = clock.elapsedTime;
-    let moving = false;
+    let moving = false, sceneMoved = false;
 
     const flipList = view.mode === 'flip' ? byCubby.get(view.cubby) : null;
     const active = flipList?.[view.index] || null;
@@ -558,6 +659,7 @@ export async function createShelf(root, app) {
         moving = true;
       }
       it.dirty = false;
+      sceneMoved = true;
       writeMatrix(it);
       recInst.instanceMatrix.needsUpdate = true;
     }
@@ -567,8 +669,9 @@ export async function createShelf(root, app) {
       const prev = overlays[0].item;
       if (prev && Math.abs(prev.a.rotY) > 0.05) { attachOverlay(overlays[1], prev); }
       attachOverlay(overlays[0], active);
+      sceneMoved = true;
     }
-    if (overlays[1].item && (overlays[1].item === active || Math.abs(overlays[1].item.a.rotY) < 0.05)) attachOverlay(overlays[1], null);
+    if (overlays[1].item && (overlays[1].item === active || Math.abs(overlays[1].item.a.rotY) < 0.05)) { attachOverlay(overlays[1], null); sceneMoved = true; }
     for (const o of overlays) {
       if (!o.item) continue;
       itemMatrix(o.item, o.g.matrix);
@@ -586,6 +689,13 @@ export async function createShelf(root, app) {
     // turntable spins with the preview
     if (audioState().playing) { turntable.platter.rotation.y -= dt * 3.49; moving = true; } // 33⅓ rpm
 
+    // wall wash fades toward the current record's colour
+    const wc = wash.material.color;
+    if (Math.abs(wc.r - washTarget.r) + Math.abs(wc.g - washTarget.g) + Math.abs(wc.b - washTarget.b) > 0.004) {
+      wc.lerp(washTarget, 1 - Math.exp(-3 * dt));
+      moving = true;
+    }
+
     const camDelta = cam.pos.distanceTo(want.pos) + cam.target.distanceTo(want.target);
     if (camDelta > 0.01) {
       cam.pos.x = damp(cam.pos.x, want.pos.x, 5, dt);
@@ -596,22 +706,30 @@ export async function createShelf(root, app) {
       cam.target.z = damp(cam.target.z, want.target.z, 5, dt);
       moving = true;
     }
-    if (!moving && !needsRender) return;
+    if (!moving && !needsRender) {
+      renderedLast = false;
+      if (++idleFrames > 30) { cancelAnimationFrame(raf); raf = 0; idleFrames = 0; }
+      return;
+    }
+    idleFrames = 0;
+    if (renderedLast) adaptResolution(rawDt * 1000);
+    renderedLast = true;
     needsRender = false;
     camera.position.copy(cam.pos);
     camera.lookAt(cam.target);
 
     // cubby labels in the overview
     const showLabels = view.mode === 'overview';
-    const w = root.clientWidth, h = root.clientHeight;
+    const w = lastW, h = lastH;
     for (const n in labelEls) {
       const el = labelEls[n];
-      el.classList.toggle('show', showLabels);
+      if (el.classList.contains('show') !== showLabels) el.classList.toggle('show', showLabels);
       if (!showLabels) continue;
       const c = cubbyOf(n);
       tmp.set(c.cx, c.y0 + CUBE + 2.5, FRONT + 1).project(camera);
-      el.style.transform = `translate(${(tmp.x * 0.5 + 0.5) * w}px, ${(-tmp.y * 0.5 + 0.5) * h}px) translate(-50%, -50%)`;
+      el.style.transform = `translate(${((tmp.x * 0.5 + 0.5) * w).toFixed(1)}px, ${((-tmp.y * 0.5 + 0.5) * h).toFixed(1)}px) translate(-50%, -50%)`;
     }
+    if (sceneMoved || shadowsDirty) { renderer.shadowMap.needsUpdate = true; shadowsDirty = false; }
     renderer.render(scene, camera);
     app.shelfFrames = (app.shelfFrames || 0) + 1;
   }
@@ -619,41 +737,49 @@ export async function createShelf(root, app) {
   function updateLabels() {
     for (const n of ['1', '2', '3', '4', '5', '6', '7', '8']) {
       const k = byCubby.get(n)?.length || 0;
-      ui.querySelector(`[data-label="${n}"]`).textContent = k ? `${n} · ${k}` : `${n} · empty`;
+      labelEls[n].innerHTML = `<b>${n}</b> · ${k || 'empty'}`;
     }
   }
   updateLabels();
-  turntableLabel();
-  onAudio(turntableLabel);
-  function turntableLabel() {
-    const s = audioState();
+  let turntableRec;
+  function turntableLabel(s = audioState()) {
+    if (s.playing) invalidate(); // keep the platter turning
+    if (s.rec === turntableRec) return;
+    turntableRec = s.rec;
     const m = turntable.label.material;
-    if (s.rec) { m.map = coverTex(s.rec.thumb || s.rec.art); m.color.set('#fff'); }
+    if (s.rec) { m.map = recSmall(s.rec); m.color.set('#fff'); }
     else { m.map = null; m.color.set('#b8432f'); }
     m.needsUpdate = true;
     turntable.record.visible = !!s.rec;
-    needsRender = true;
+    shadowsDirty = true;
+    invalidate();
   }
+  turntableLabel();
+  const offTurntable = onAudio(turntableLabel);
 
   resize();
   overviewCamera();
   cam.pos.copy(want.pos).add(new THREE.Vector3(0, 30, 120));
   cam.target.copy(want.target);
+  // Compile every shader before the first frame, in parallel where the browser can,
+  // so the shelf doesn't freeze for a moment when it first appears.
+  try { await renderer.compileAsync(scene, camera); } catch { /* older three.js or no parallel compile */ }
 
   return {
     show(parts) {
       visible = true;
       root.hidden = false;
-      if (!raf) { clock.getDelta(); animate(); }
       resize();
       const [loc, id] = parts;
       if (loc && /^[1-8]$/.test(loc)) {
         if (view.mode !== 'flip' || view.cubby !== loc || (id && byCubby.get(loc)?.[view.index]?.rec.id !== id)) setCubby(loc, id);
       } else if (view.mode !== 'overview') setOverview();
       else overviewCamera();
+      invalidate();
     },
     hide() {
       visible = false;
+      clearTimeout(urlTimer);
       cancelAnimationFrame(raf);
       raf = 0;
     },
@@ -714,24 +840,24 @@ function buildRoom(scene, aniso) {
       let x = -r() * 400;
       while (x < w) {
         const len = 300 + r() * 400;
-        const l = 62 + r() * 8;
-        g.fillStyle = `hsl(32 32% ${l}%)`;
+        const l = 11 + r() * 4;
+        g.fillStyle = `hsl(205 20% ${l}%)`;
         g.fillRect(x, (i * h) / rows, len, h / rows);
         for (let k = 0; k < 12; k++) {
-          g.strokeStyle = `rgba(110,80,50,${0.05 + r() * 0.08})`;
+          g.strokeStyle = `rgba(160,190,210,${0.03 + r() * 0.05})`;
           g.lineWidth = 1;
           const yy = (i * h) / rows + r() * (h / rows);
           g.beginPath(); g.moveTo(x, yy); g.bezierCurveTo(x + len / 3, yy + r() * 6 - 3, x + (2 * len) / 3, yy + r() * 6 - 3, x + len, yy); g.stroke();
         }
-        g.fillStyle = 'rgba(60,40,25,0.35)';
+        g.fillStyle = 'rgba(0,0,0,0.45)';
         g.fillRect(x, (i * h) / rows, 2, h / rows);
         x += len;
       }
-      g.fillStyle = 'rgba(60,40,25,0.4)';
+      g.fillStyle = 'rgba(0,0,0,0.5)';
       g.fillRect(0, (i * h) / rows, w, 2);
     }
   }, aniso, [3, 3]);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(900, 600), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.62 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(900, 600), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.48, metalness: 0.05 }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.z = 200;
   floor.receiveShadow = true;
@@ -739,7 +865,7 @@ function buildRoom(scene, aniso) {
 
   // rug in front of the shelf
   const rugTex = canvasTexture(256, 256, (g, w, h) => {
-    g.fillStyle = '#7d6f63'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#26343e'; g.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 4) for (let x = 0; x < w; x += 4) {
       g.fillStyle = (x + y) % 8 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.06)';
       g.fillRect(x, y, 3, 3);
@@ -754,14 +880,14 @@ function buildRoom(scene, aniso) {
   // wall
   const wallTex = canvasTexture(256, 256, (g, w, h) => {
     const r = rand(11);
-    g.fillStyle = '#d9d0c5'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 3000; i++) { g.fillStyle = `rgba(0,0,0,${r() * 0.035})`; g.fillRect(r() * w, r() * h, 2, 2); }
+    g.fillStyle = '#0f1a22'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 3000; i++) { g.fillStyle = `rgba(0,0,0,${r() * 0.06})`; g.fillRect(r() * w, r() * h, 2, 2); }
   }, aniso, [8, 4]);
   const wall = new THREE.Mesh(new THREE.PlaneGeometry(900, 400), new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.95 }));
   wall.position.set(0, 200, WALL_Z);
   wall.receiveShadow = true;
   scene.add(wall);
-  const skirting = new THREE.Mesh(new THREE.BoxGeometry(900, 8, 1.2), new THREE.MeshStandardMaterial({ color: '#efe9e1', roughness: 0.6 }));
+  const skirting = new THREE.Mesh(new THREE.BoxGeometry(900, 8, 1.2), new THREE.MeshStandardMaterial({ color: '#22323d', roughness: 0.6 }));
   skirting.position.set(0, 4, WALL_Z + 0.6);
   skirting.receiveShadow = true;
   scene.add(skirting);
@@ -801,7 +927,7 @@ function buildKallax(aniso) {
     const c = cubbyOf(n);
     const tx = canvasTexture(64, 64, (ctx) => {
       ctx.fillStyle = 'rgba(70,50,30,0.55)';
-      ctx.font = '600 40px Inter, sans-serif';
+      ctx.font = '700 40px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(String(n), 32, 34);
     });
@@ -891,16 +1017,16 @@ function makeSpineAtlas(records) {
     g.fillRect(x, y + SH - 46, SW, 46);
     g.globalAlpha = 1;
     const lum = luminance(bg);
-    g.fillStyle = lum > 0.45 ? '#1a1410' : '#f6efe6';
+    g.fillStyle = lum > 0.45 ? '#081016' : '#ffffff';
     g.save();
     g.translate(x + SW / 2, y + 10);
     g.rotate(Math.PI / 2);
     g.textBaseline = 'middle';
-    g.font = '600 17px Inter, sans-serif';
+    g.font = '700 17px "Plus Jakarta Sans", sans-serif';
     const artist = rec.artist.toUpperCase();
     g.fillText(artist, 0, 0, 200);
     const aw = Math.min(200, g.measureText(artist).width);
-    g.font = '500 16px Fraunces, Georgia, serif';
+    g.font = '500 16px "Plus Jakarta Sans", sans-serif';
     g.fillText(rec.album, aw + 12, 0, SH - aw - 80);
     g.restore();
     slots.set(rec.id, {
