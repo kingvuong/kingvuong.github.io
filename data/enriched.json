@@ -3,6 +3,7 @@
   "A Tribe Called Quest — Midnight Marauders": {
    "colors": {
     "src": "/assets/img/A Tribe Called QuestMidnight Marauders.jpg",
+    "hash": "0b9b382bfaee",
     "palette": [
      [
       "#7b7b74",
@@ -220,6 +221,7 @@
   "American Football — American Football": {
    "colors": {
     "src": "/assets/img/American FootballAmerican Football.jpg",
+    "hash": "8837082459cf",
     "palette": [
      [
       "#86895f",
@@ -475,6 +477,7 @@
   "Anderson .Paak — Malibu": {
    "colors": {
     "src": "/assets/img/Anderson .PaakMalibu.jpg",
+    "hash": "2a16174c70c9",
     "palette": [
      [
       "#a2785a",
@@ -810,6 +813,7 @@
   "Angel Olsen — Phases": {
    "colors": {
     "src": "/assets/img/Angel OlsenPhases.jpg",
+    "hash": "c536bb1f1795",
     "palette": [
      [
       "#f6f7f1",
@@ -1030,11 +1034,69 @@
     "url": "https://en.wikipedia.org/wiki/Phases_(Angel_Olsen_album)",
     "image": "https://upload.wikimedia.org/wikipedia/en/d/dc/Angel_Olsen_-_Phases.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "checked": "2026-12-18"
+   },
+   "mb": {
+    "id": "3a7d57a1-f195-4c0d-847c-3dee82f775e9",
+    "title": "Phases",
+    "type": "Album",
+    "secondary": [
+     "Compilation"
+    ],
+    "firstRelease": "2017-11-10",
+    "genres": [
+     [
+      "indie pop",
+      2
+     ],
+     [
+      "folk",
+      1
+     ],
+     [
+      "indie folk",
+      1
+     ],
+     [
+      "indie rock",
+      1
+     ],
+     [
+      "pop",
+      1
+     ]
+    ],
+    "tags": [
+     [
+      "indie pop",
+      2
+     ],
+     [
+      "folk",
+      1
+     ],
+     [
+      "indie folk",
+      1
+     ],
+     [
+      "indie rock",
+      1
+     ],
+     [
+      "pop",
+      1
+     ]
+    ],
+    "artistIds": [
+     "185527bf-c293-4c24-8213-ed98fb8976be"
+    ],
+    "checked": "2026-12-18"
    }
   },
   "Arcade Fire — Funeral": {
    "colors": {
     "src": "/assets/img/Arcade FireFuneral.jpg",
+    "hash": "6ac587469d15",
     "palette": [
      [
       "#c0735b",
@@ -1388,6 +1450,7 @@
   "Arcade Fire — Reflektor": {
    "colors": {
     "src": "/assets/img/Arcade FireReflektor.jpg",
+    "hash": "bba728c0aa01",
     "palette": [
      [
       "#050505",
@@ -1747,6 +1810,7 @@
   "Avenged Sevenfold — City of Evil": {
    "colors": {
     "src": "/assets/img/Avenged SevenfoldCity of Evil.jpg",
+    "hash": "cca2b57db935",
     "palette": [
      [
       "#150e0e",
@@ -2107,6 +2171,7 @@
   "Beabadobee — Patched Up": {
    "colors": {
     "src": "/assets/img/BeabadobeePatched Up.jpg",
+    "hash": "2b5f4e0baf8e",
     "palette": [
      [
       "#9a551f",
@@ -2285,6 +2350,7 @@
   "Beabadobee — Loveworm": {
    "colors": {
     "src": "/assets/img/BeabadobeeLoveworm.jpg",
+    "hash": "2e662df36ef8",
     "palette": [
      [
       "#c9a29d",
@@ -2475,6 +2541,7 @@
   "Beabadobee — Space Cadet": {
    "colors": {
     "src": "/assets/img/BeabadobeeSpace Cadet.jpg",
+    "hash": "d9b78f25febc",
     "palette": [
      [
       "#bfb3ad",
@@ -2647,6 +2714,7 @@
   "Beabadobee — Fake It Flowers": {
    "colors": {
     "src": "/assets/img/BeabadobeeFake It Flowers.jpg",
+    "hash": "d1f44ed2cd4b",
     "palette": [
      [
       "#ddc8b8",
@@ -2878,6 +2946,7 @@
   "Beabadobee — Beatopia": {
    "colors": {
     "src": "/assets/img/BeabadobeeBeatopia.jpg",
+    "hash": "00b5f890e045",
     "palette": [
      [
       "#ede9e1",
@@ -3245,6 +3314,7 @@
   "Beach House — Depression Cherry": {
    "colors": {
     "src": "/assets/img/Beach HouseDepression Cherry.jpg",
+    "hash": "0157834f5cf7",
     "palette": [
      [
       "#c60139",
@@ -3528,6 +3598,7 @@
   "Beatles — Abbey Road": {
    "colors": {
     "src": "/assets/img/BeatlesAbbey Road.jpg",
+    "hash": "6c0bb7ae1110",
     "palette": [
      [
       "#15232a",
@@ -4026,6 +4097,7 @@
   "Beatles — Hey Jude": {
    "colors": {
     "src": "/assets/img/BeatlesHey Jude.jpg",
+    "hash": "508a62f86187",
     "palette": [
      [
       "#1e1b19",
@@ -4188,6 +4260,7 @@
   "Beethoven — Sonatas Pathetique Appassionata Moonlight Buchbinder": {
    "colors": {
     "src": "/assets/img/BeethovenSonatas Pathetique Appassionata Moonlight Buchbinder.jpg",
+    "hash": "368223fe6b8a",
     "palette": [
      [
       "#64617f",
@@ -4247,6 +4320,7 @@
   "Beethoven — Music Treasures of the World": {
    "colors": {
     "src": "/assets/img/BeethovenMusic Treasures of the World.jpg",
+    "hash": "af2f8e6d3b84",
     "palette": [
      [
       "#1a1a1c",
@@ -4325,6 +4399,7 @@
   "Billy Joel — Turnstiles": {
    "colors": {
     "src": "/assets/img/Billy JoelTurnstiles.jpg",
+    "hash": "5135ca53d9eb",
     "palette": [
      [
       "#050508",
@@ -4935,6 +5010,7 @@
   "Bjork — Debut": {
    "colors": {
     "src": "/assets/img/BjorkDebut.jpg",
+    "hash": "b5d07101145d",
     "palette": [
      [
       "#e3d4c2",
@@ -5298,6 +5374,7 @@
   "Bjork — Post": {
    "colors": {
     "src": "/assets/img/BjorkPost.jpg",
+    "hash": "b565d620bf43",
     "palette": [
      [
       "#bf444a",
@@ -5637,6 +5714,7 @@
   "Bjork — Vulnicura": {
    "colors": {
     "src": "/assets/img/BjorkVulnicura.jpg",
+    "hash": "490eb01df776",
     "palette": [
      [
       "#1e1e20",
@@ -5896,6 +5974,7 @@
   "Black Country, New Road — For the First Time": {
    "colors": {
     "src": "/assets/img/Black Country, New RoadFor the First Time.jpg",
+    "hash": "789a517173c4",
     "palette": [
      [
       "#f6e9de",
@@ -6163,6 +6242,7 @@
   "Black Country, New Road — Ants From Up There": {
    "colors": {
     "src": "/assets/img/Black Country, New RoadAnts From Up There.jpg",
+    "hash": "2c8bf6deb9e7",
     "palette": [
      [
       "#af814e",
@@ -6446,6 +6526,7 @@
   "Black Midi — Cavalcade": {
    "colors": {
     "src": "/assets/img/Black MidiCavalcade.jpg",
+    "hash": "70509db51663",
     "palette": [
      [
       "#242931",
@@ -6669,6 +6750,7 @@
   "Blackpink — The Album": {
    "colors": {
     "src": "/assets/img/BlackpinkThe Album.jpg",
+    "hash": "c4581145bacf",
     "palette": [
      [
       "#170b0f",
@@ -6928,6 +7010,7 @@
   "Bloc Party — Silent Alarm": {
    "colors": {
     "src": "/assets/img/Bloc PartySilent Alarm.jpg",
+    "hash": "67950fb8ea15",
     "palette": [
      [
       "#ffffff",
@@ -7132,6 +7215,7 @@
   "Blue Oyster Cult — Tyranny and Mutation": {
    "colors": {
     "src": "/assets/img/Blue Oyster CultTyranny and Mutation.jpg",
+    "hash": "df8718fb67d1",
     "palette": [
      [
       "#11110e",
@@ -7379,6 +7463,7 @@
   "Bon Iver — For Emma, Forever Ago": {
    "colors": {
     "src": "/assets/img/Bon IverFor Emma, Forever Ago.jpg",
+    "hash": "e4aa03748e7c",
     "palette": [
      [
       "#a5a599",
@@ -7603,6 +7688,7 @@
   "Bon Iver — Blood Bank": {
    "colors": {
     "src": "/assets/img/Bon IverBlood Bank.jpg",
+    "hash": "0dbd9b082bad",
     "palette": [
      [
       "#fdfdfd",
@@ -7826,6 +7912,7 @@
   "Bon Iver — i,i": {
    "colors": {
     "src": "/assets/img/Bon Iveri,i.jpg",
+    "hash": "0856a0ed0a2a",
     "palette": [
      [
       "#26201e",
@@ -8181,6 +8268,7 @@
   "Boston — Boston": {
    "colors": {
     "src": "/assets/img/BostonBoston.jpg",
+    "hash": "9de1880a86be",
     "palette": [
      [
       "#1a1517",
@@ -8408,6 +8496,7 @@
   "Bright Eyes — I'm Wide Awake, It's Morning": {
    "colors": {
     "src": "/assets/img/Bright EyesI'm Wide Awake, It's Morning.jpg",
+    "hash": "24c49ae87ab9",
     "palette": [
      [
       "#8b7e65",
@@ -8679,6 +8768,7 @@
   "Brockhampton — Roadrunner": {
    "colors": {
     "src": "/assets/img/BrockhamptonRoadrunner.jpg",
+    "hash": "9fd7a8ecdf79",
     "palette": [
      [
       "#c0d0e0",
@@ -8899,6 +8989,7 @@
   "Carly Rae Jepsen — Emotion": {
    "colors": {
     "src": "/assets/img/Carly Rae JepsenEmotion.jpg",
+    "hash": "3a75b9b971e1",
     "palette": [
      [
       "#0c0b0a",
@@ -9271,6 +9362,7 @@
   "Charli XCX — Vroom Vroom": {
    "colors": {
     "src": "/assets/img/Charli XCXVroom Vroom.jpg",
+    "hash": "daa95060dccd",
     "palette": [
      [
       "#000000",
@@ -9462,6 +9554,7 @@
   "Charli XCX — Pop 2": {
    "colors": {
     "src": "/assets/img/Charli XCXPop 2.jpg",
+    "hash": "d644b1d8d131",
     "palette": [
      [
       "#d5d4d4",
@@ -9719,6 +9812,7 @@
   "Charli XCX — Charli": {
    "colors": {
     "src": "/assets/img/Charli XCXCharli.jpg",
+    "hash": "9482d83cbabf",
     "palette": [
      [
       "#877269",
@@ -9909,6 +10003,7 @@
   "Charli XCX — How I'm Feeling Now": {
    "colors": {
     "src": "/assets/img/Charli XCXHow I'm Feeling Now.jpg",
+    "hash": "718861c11a68",
     "palette": [
      [
       "#c8bcc2",
@@ -10176,6 +10271,7 @@
   "Charli XCX — Crash": {
    "colors": {
     "src": "/assets/img/Charli XCXCrash.jpg",
+    "hash": "63d5018dba92",
     "palette": [
      [
       "#090907",
@@ -10383,6 +10479,7 @@
   "Cheap Trick — In Color": {
    "colors": {
     "src": "/assets/img/Cheap TrickIn Color.jpg",
+    "hash": "61501789e29c",
     "palette": [
      [
       "#0b0a0f",
@@ -10642,6 +10739,7 @@
   "Cheech and Chong — Cheech and Chong": {
    "colors": {
     "src": "/assets/img/Cheech and ChongCheech and Chong.jpg",
+    "hash": "e80bc691c189",
     "palette": [
      [
       "#fdeb02",
@@ -10890,6 +10988,7 @@
   "Childish Gambino — Camp": {
    "colors": {
     "src": "/assets/img/Childish GambinoCamp.jpg",
+    "hash": "6d0fc82f1099",
     "palette": [
      [
       "#030101",
@@ -11165,6 +11264,7 @@
   "Chrome Sparks — Chrome Sparks": {
    "colors": {
     "src": "/assets/img/Chrome SparksChrome Sparks.jpg",
+    "hash": "0a49cbcec4f0",
     "palette": [
      [
       "#eff0ef",
@@ -11384,6 +11484,7 @@
   "Cocteau Twins — Heaven or Las Vegas": {
    "colors": {
     "src": "/assets/img/Cocteau TwinsHeaven or Las Vegas.jpg",
+    "hash": "14a96fbaa718",
     "palette": [
      [
       "#422a52",
@@ -11631,6 +11732,7 @@
   "Courtney Barnett — Sometimes I Sit and Think, and Sometimes I Just Sit": {
    "colors": {
     "src": "/assets/img/Courtney BarnettSometimes I Sit and Think, and Sometimes I Just Sit.jpg",
+    "hash": "9c207823819b",
     "palette": [
      [
       "#fefefe",
@@ -11907,6 +12009,7 @@
   "Daft Punk — Discovery": {
    "colors": {
     "src": "/assets/img/Daft PunkDiscovery.jpg",
+    "hash": "579e082c0e1e",
     "palette": [
      [
       "#000000",
@@ -12366,6 +12469,7 @@
   "Daft Punk — Random Access Memories (10th Anniversary Edition)": {
    "colors": {
     "src": "/assets/img/Daft PunkRAM.jpg",
+    "hash": "107c63eb29bc",
     "palette": [
      [
       "#010101",
@@ -12911,6 +13015,7 @@
   "D'Angelo — Black Messiah": {
    "colors": {
     "src": "/assets/img/D'AngeloBlack Messiah.jpg",
+    "hash": "8b8f1d677a28",
     "palette": [
      [
       "#0f0f0f",
@@ -13107,6 +13212,7 @@
   "Deafheaven — New Bermuda": {
    "colors": {
     "src": "/assets/img/DeafheavenNew Bermuda.jpg",
+    "hash": "09586ab257c7",
     "palette": [
      [
       "#16161a",
@@ -13319,6 +13425,7 @@
   "Death Cab For Cutie — Transatlanticism": {
    "colors": {
     "src": "/assets/img/Death Cab For CutieTransatlanticism.jpg",
+    "hash": "fc2b3035ed15",
     "palette": [
      [
       "#fcca79",
@@ -13664,6 +13771,7 @@
   "Earl Sweatshirt — Doris": {
    "colors": {
     "src": "/assets/img/Earl SweatshirtDoris.jpg",
+    "hash": "83ba75fe9d11",
     "palette": [
      [
       "#dcd6d6",
@@ -13942,6 +14050,7 @@
   "Earl Sweatshirt — I Don't Like Shit, I Don't Go Outside": {
    "colors": {
     "src": "/assets/img/Earl Sweatshirt I Don't Like Shit, I Don't Go Outside.jpg",
+    "hash": "28b06d8c905b",
     "palette": [
      [
       "#0e0f13",
@@ -14123,6 +14232,7 @@
   "Father John Misty — Real Love Baby / Rejected Pop Song": {
    "colors": {
     "src": "/assets/img/Father John MistyReal Love Baby Rejected Pop Song.jpg",
+    "hash": "26e8d0ca2402",
     "palette": [
      [
       "#92a7d2",
@@ -14231,6 +14341,7 @@
   "Father John Misty — Pure Comedy": {
    "colors": {
     "src": "/assets/img/Father John MistyPure Comedy.jpg",
+    "hash": "7775b6019519",
     "palette": [
      [
       "#afa9a4",
@@ -14522,6 +14633,7 @@
   "Fiona Apple — Tidal": {
    "colors": {
     "src": "/assets/img/Fiona AppleTidal.jpg",
+    "hash": "74f390ce5254",
     "palette": [
      [
       "#f4ece9",
@@ -14826,6 +14938,7 @@
   "Fiona Apple — The Idler Wheel": {
    "colors": {
     "src": "/assets/img/Fiona AppleThe Idler Wheel.jpg",
+    "hash": "073527d2da5e",
     "palette": [
      [
       "#968160",
@@ -15142,6 +15255,7 @@
   "Fiona Apple — Fetch the Bolt Cutters": {
    "colors": {
     "src": "/assets/img/Fiona AppleFetch the Bolt Cutters.jpg",
+    "hash": "5748bceb09c4",
     "palette": [
      [
       "#191919",
@@ -15354,6 +15468,7 @@
   "FKA Twigs — LP1": {
    "colors": {
     "src": "/assets/img/FKA TwigsLP1.jpg",
+    "hash": "f45ad0f7acb0",
     "palette": [
      [
       "#52b7d5",
@@ -15559,6 +15674,7 @@
   "FKA Twigs — Magdalene": {
    "colors": {
     "src": "/assets/img/FKA TwigsMagdalene.jpg",
+    "hash": "44e54bf839c7",
     "palette": [
      [
       "#a9856d",
@@ -15735,6 +15851,7 @@
   "Flume — Flume": {
    "colors": {
     "src": "/assets/img/FlumeFlume.jpg",
+    "hash": "81c57b638195",
     "palette": [
      [
       "#19202a",
@@ -16126,6 +16243,7 @@
   "Flume — Skin": {
    "colors": {
     "src": "/assets/img/FlumeSkin.jpg",
+    "hash": "bcbd46dbf255",
     "palette": [
      [
       "#d9b2e4",
@@ -16389,6 +16507,7 @@
   "Frank Ocean — Blonde": {
    "colors": {
     "src": "/assets/img/Frank OceanBlonde.jpg",
+    "hash": "b7d4751b2276",
     "palette": [
      [
       "#000000",
@@ -16593,6 +16712,7 @@
   "Frank Ocean — Cayendo": {
    "colors": {
     "src": "/assets/img/Frank OceanCayendo.jpg",
+    "hash": "d54d48967cf1",
     "palette": [
      [
       "#010101",
@@ -16704,6 +16824,7 @@
   "Frank Ocean — Dear April": {
    "colors": {
     "src": "/assets/img/Frank OceanDear April.jpg",
+    "hash": "6394cfbfbe75",
     "palette": [
      [
       "#000000",
@@ -16831,6 +16952,7 @@
   "Frank Ocean — Endless": {
    "colors": {
     "src": "/assets/img/Frank OceanEndless.jpg",
+    "hash": "087577537651",
     "palette": [
      [
       "#ececec",
@@ -17052,6 +17174,7 @@
   "Frank Sinatra — Love is a Kick": {
    "colors": {
     "src": "/assets/img/Frank SinatraLove is a Kick.jpg",
+    "hash": "e8f2c9a33c18",
     "palette": [
      [
       "#9eb1b0",
@@ -17332,6 +17455,7 @@
   "Frank Sinatra — Songs for Swingin' Lovers!": {
    "colors": {
     "src": "/assets/img/Frank SinatraSongs for Swingin' Lovers!.jpg",
+    "hash": "05c84d09967a",
     "palette": [
      [
       "#7a320b",
@@ -17633,6 +17757,7 @@
   "Frank Sinatra — This is Sinatra!": {
    "colors": {
     "src": "/assets/img/Frank SinatraThis is Sinatra!.jpg",
+    "hash": "89fdaab30d4d",
     "palette": [
      [
       "#381d1f",
@@ -18010,6 +18135,7 @@
   "Gorillaz — Gorillaz": {
    "colors": {
     "src": "/assets/img/GorillazGorillaz.jpg",
+    "hash": "cb783cfc6cc1",
     "palette": [
      [
       "#ffffff",
@@ -18181,6 +18307,7 @@
   "Gorillaz — Demon Days": {
    "colors": {
     "src": "/assets/img/GorillazDemon Days.jpg",
+    "hash": "ef92991d160e",
     "palette": [
      [
       "#fbfbfb",
@@ -18520,6 +18647,7 @@
   "Gorillaz — Plastic Beach": {
    "colors": {
     "src": "/assets/img/GorillazPlastic Beach.jpg",
+    "hash": "1b334199cb97",
     "palette": [
      [
       "#b1b4bf",
@@ -18826,6 +18954,7 @@
   "Gorillaz — Humanz": {
    "colors": {
     "src": "/assets/img/GorillazHumanz.jpg",
+    "hash": "92a928498b21",
     "palette": [
      [
       "#14130e",
@@ -19101,6 +19230,7 @@
   "Hall and Oates — Voices": {
    "colors": {
     "src": "/assets/img/Hall and OatesVoices.jpg",
+    "hash": "121b98adfcbd",
     "palette": [
      [
       "#c4bfaf",
@@ -19368,6 +19498,7 @@
   "Harry Styles — Harry's House": {
    "colors": {
     "src": "/assets/img/Harry's House.jpg",
+    "hash": "13cf51045713",
     "palette": [
      [
       "#deceb3",
@@ -19675,6 +19806,7 @@
   "Her's — Songs of Her's": {
    "colors": {
     "src": "/assets/img/songsofhers.jpg",
+    "hash": "ae18d65eddce",
     "palette": [
      [
       "#66294e",
@@ -19898,6 +20030,7 @@
   "Her's — Invitation to Her's": {
    "colors": {
     "src": "/assets/img/invitationtohers.jpg",
+    "hash": "14f85818d634",
     "palette": [
      [
       "#111611",
@@ -20143,6 +20276,7 @@
   "Herb Albert and the Tijuana Brass — What Now My Love": {
    "colors": {
     "src": "/assets/img/Herb Albert and the Tijuana BrassWhat Now My Love.jpg",
+    "hash": "812a10bbe904",
     "palette": [
      [
       "#775b3d",
@@ -20398,6 +20532,7 @@
   "Huey Lewis and the News — Sports": {
    "colors": {
     "src": "/assets/img/Huey Lewis and the NewsSports.jpg",
+    "hash": "84e5c9795912",
     "palette": [
      [
       "#291d1b",
@@ -20645,6 +20780,7 @@
   "I the Mighty — Satori / Karma Never Sleeps": {
    "colors": {
     "src": "/assets/img/I the MightySatori Karma Never Sleeps.jpg",
+    "hash": "9a1aa3086dc5",
     "palette": [
      [
       "#442518",
@@ -20758,6 +20894,7 @@
   "I the Mighty — Connector": {
    "colors": {
     "src": "/assets/img/I the MightyConnector.jpg",
+    "hash": "4b7eb1cca936",
     "palette": [
      [
       "#1a1a1c",
@@ -21014,6 +21151,7 @@
   "Interpol — Turn on the Bright Lights": {
    "colors": {
     "src": "/assets/img/InterpolTurn on the Bright Lights.jpg",
+    "hash": "3d8d03eeef94",
     "palette": [
      [
       "#010000",
@@ -21383,6 +21521,7 @@
   "J Dilla — Donuts": {
    "colors": {
     "src": "/assets/img/J DillaDonuts.jpg",
+    "hash": "793dfbeedaa5",
     "palette": [
      [
       "#150f0e",
@@ -21856,6 +21995,7 @@
   "Jamie XX — idontknow": {
    "colors": {
     "src": "/assets/img/Jamie XXidontknow.jpg",
+    "hash": "6cef85ca9b24",
     "palette": [
      [
       "#505254",
@@ -22003,6 +22143,7 @@
   "Japanese Breakfast — Psychopomp": {
    "colors": {
     "src": "/assets/img/Japanese BreakfastPsychopomp.jpg",
+    "hash": "3b731bd8c2b2",
     "palette": [
      [
       "#71afc1",
@@ -22163,6 +22304,7 @@
   "Japanese Breakfast — Soft Softs from Another Planet": {
    "colors": {
     "src": "/assets/img/Japanese BreakfastSoft Softs from Another Planet.jpg",
+    "hash": "d0f0b4cbf5e8",
     "palette": [
      [
       "#101c25",
@@ -22443,6 +22585,7 @@
   "Japanese Breakfast — Spotify Singles": {
    "colors": {
     "src": "/assets/img/Japanese BreakfastSpotify Singles.jpg",
+    "hash": "786b875595b8",
     "palette": [
      [
       "#4f927f",
@@ -22501,6 +22644,7 @@
   "Japanese Breakfast — 2042 / Posing in Bondage": {
    "colors": {
     "src": "/assets/img/Japanese Breakfast2042 Posing in Bondage.jpg",
+    "hash": "e457d8ddcf15",
     "palette": [
      [
       "#614e2b",
@@ -22585,6 +22729,7 @@
   "Japanese Breakfast — Bumper - pop songs 2020": {
    "colors": {
     "src": "/assets/img/Japanese BreakfastBumper - pop songs 2020.jpg",
+    "hash": "5bef17f22283",
     "palette": [
      [
       "#fafaf8",
@@ -22645,6 +22790,7 @@
   "Japanese Breakfast — Jubilee": {
    "colors": {
     "src": "/assets/img/Japanese BreakfastJubilee.jpg",
+    "hash": "31473fd84d18",
     "palette": [
      [
       "#ece0c2",
@@ -22916,6 +23062,7 @@
   "Japanese Breakfast — Sable": {
    "colors": {
     "src": "/assets/img/Japanese BreakfastSable.jpg",
+    "hash": "a728a2a826b6",
     "palette": [
      [
       "#7ddade",
@@ -23375,6 +23522,7 @@
   "Jay Som — I Think You're Alright / Rush": {
    "colors": {
     "src": "/assets/img/Jay SomI Think You're Alright Rush.jpg",
+    "hash": "677a80f0c772",
     "palette": [
      [
       "#e8d42b",
@@ -23488,6 +23636,7 @@
   "Jay Som — Pirouette / O.K., Meet Me Underwater": {
    "colors": {
     "src": "/assets/img/Jay SomPirouette O.K., Meet Me Underwater.jpg",
+    "hash": "d4b46c718103",
     "palette": [
      [
       "#fdfdf5",
@@ -23546,6 +23695,7 @@
   "Jay Som — Turn Into": {
    "colors": {
     "src": "/assets/img/Jay SomTurn Into.jpg",
+    "hash": "5203aec178be",
     "palette": [
      [
       "#d0ede6",
@@ -23773,6 +23923,7 @@
   "Jay Som — Everybody Works": {
    "colors": {
     "src": "/assets/img/Jay SomEverybody Works.jpg",
+    "hash": "e6d1d8b4187b",
     "palette": [
      [
       "#f0f1ef",
@@ -24020,6 +24171,7 @@
   "Jeff Buckley — Grace": {
    "colors": {
     "src": "/assets/img/Jeff BuckleyGrace.jpg",
+    "hash": "672f52e40f08",
     "palette": [
      [
       "#080203",
@@ -24245,6 +24397,7 @@
   "Jeff Buckley — You and I": {
    "colors": {
     "src": "/assets/img/Jeff BuckleyYou and I.jpg",
+    "hash": "8b5cbc388555",
     "palette": [
      [
       "#020202",
@@ -24537,6 +24690,7 @@
   "Kendrick Lamar — good kid, m.A.A.D city": {
    "colors": {
     "src": "/assets/img/Kendrick Lamargood kid, m.A.A.D city.jpg",
+    "hash": "8e68b3cfee46",
     "palette": [
      [
       "#506e6e",
@@ -24930,6 +25084,7 @@
   "Kendrick Lamar — To Pimp a Butterfly": {
    "colors": {
     "src": "/assets/img/Kendrick LamarTo Pimp a Butterfly.jpg",
+    "hash": "a4d46fad69e7",
     "palette": [
      [
       "#b6b5b5",
@@ -25357,6 +25512,7 @@
   "Kendrick Lamar — untitled. unmastered.": {
    "colors": {
     "src": "/assets/img/Kendrick Lamaruntitled unmastered.jpg",
+    "hash": "b850da7d2615",
     "palette": [
      [
       "#3b3b01",
@@ -25586,6 +25742,7 @@
   "Kendrick Lamar — DAMN.": {
    "colors": {
     "src": "/assets/img/Kendrick LamarDAMN.jpg",
+    "hash": "ad3d8efde049",
     "palette": [
      [
       "#75414e",
@@ -25933,6 +26090,7 @@
   "Kendrick Lamar — Mr. Morale & the Big Steppers": {
    "colors": {
     "src": "/assets/img/Kendrick LamarMorale.jpg",
+    "hash": "986b1f2fb402",
     "palette": [
      [
       "#827662",
@@ -26360,6 +26518,7 @@
   "Kero Kero Bonito — Intro Bonito": {
    "colors": {
     "src": "/assets/img/KKBIntro Bonito.jpg",
+    "hash": "790850e2e8ee",
     "palette": [
      [
       "#ec43a5",
@@ -26682,6 +26841,7 @@
   "Kero Kero Bonito — Flamingo": {
    "colors": {
     "src": "/assets/img/Kero Kero BonitoFlamingo.jpg",
+    "hash": "600cd842fdf0",
     "palette": [
      [
       "#ed43a6",
@@ -26810,6 +26970,7 @@
   "Kero Kero Bonito — Bonito Generation": {
    "colors": {
     "src": "/assets/img/Kero Kero BonitoGraduation.jpg",
+    "hash": "095d7fa0afa5",
     "palette": [
      [
       "#fcef1b",
@@ -27126,6 +27287,7 @@
   "Kero Kero Bonito — TOTEP": {
    "colors": {
     "src": "/assets/img/Kero Kero BonitoTOTEP.jpg",
+    "hash": "a7675dc513e4",
     "palette": [
      [
       "#141319",
@@ -27317,6 +27479,7 @@
   "Kero Kero Bonito — Swimming / The Open Road": {
    "colors": {
     "src": "/assets/img/Kero Kero BonitoSwimming The Open Road.jpg",
+    "hash": "b2102277fa0f",
     "palette": [
      [
       "#d4f0fa",
@@ -27448,6 +27611,7 @@
   "Kero Kero Bonito — Time 'n' Place": {
    "colors": {
     "src": "/assets/img/Kero Kero BonitoTime 'n' Place.jpg",
+    "hash": "43e677a70572",
     "palette": [
      [
       "#86919d",
@@ -27751,6 +27915,7 @@
   "Kero Kero Bonito — Time 'n' Place (Picture Disc)": {
    "colors": {
     "src": "/assets/img/Kero Kero BonitoTime 'n' Place (Picture Disc).jpg",
+    "hash": "7233b66b418d",
     "palette": [
      [
       "#908279",
@@ -28054,6 +28219,7 @@
   "Kero Kero Bonito — Civilisation": {
    "colors": {
     "src": "/assets/img/Kero Kero BonitoCivilisation.jpg",
+    "hash": "887b892b8e9b",
     "palette": [
      [
       "#35362f",
@@ -28291,6 +28457,7 @@
   "Kero Kero Bonito — It's Bugsnax": {
    "colors": {
     "src": "/assets/img/Kero Kero BonitoIt's Bugsnax.jpg",
+    "hash": "98561634aff2",
     "palette": [
      [
       "#80f8bc",
@@ -28428,6 +28595,7 @@
   "Kero Kero Bonito — The Sneaker Dance": {
    "colors": {
     "src": "/assets/img/Kero Kero BonitoThe Sneaker Dance.jpg",
+    "hash": "d9541a81f2ab",
     "palette": [
      [
       "#fcd305",
@@ -28565,6 +28733,7 @@
   "Kid Cudi — Man on the Moon": {
    "colors": {
     "src": "/assets/img/Kid CudiMan on the Moon.jpg",
+    "hash": "3a5ae343fef8",
     "palette": [
      [
       "#ed8b6f",
@@ -28874,6 +29043,7 @@
   "Linda Ronstadt — Simple Dreams": {
    "colors": {
     "src": "/assets/img/Linda RonstadtSimple Dreams.jpg",
+    "hash": "2898d16feeb5",
     "palette": [
      [
       "#1e1d22",
@@ -29158,6 +29328,7 @@
   "Lorde — Pure Heroine": {
    "colors": {
     "src": "/assets/img/LordePure Heroine.jpg",
+    "hash": "5f4b7224d029",
     "palette": [
      [
       "#191a1a",
@@ -29367,6 +29538,7 @@
   "Lynyrd Skynyrd — Street Survivors": {
    "colors": {
     "src": "/assets/img/Lynyrd SkynyrdStreet Survivors.jpg",
+    "hash": "344c3647a8ce",
     "palette": [
      [
       "#442415",
@@ -29635,6 +29807,7 @@
   "Madvillain — Madvillainy": {
    "colors": {
     "src": "/assets/img/MadvillainMadvillainy.jpg",
+    "hash": "92d9dc9bc472",
     "palette": [
      [
       "#e3e2e4",
@@ -30045,6 +30218,7 @@
   "Mae — Destination Beautiful": {
    "colors": {
     "src": "/assets/img/MaeDestination Beautiful.jpg",
+    "hash": "c217c6fab8e2",
     "palette": [
      [
       "#14272b",
@@ -30302,6 +30476,7 @@
   "Mae — Destination B-Sides": {
    "colors": {
     "src": "/assets/img/MaeDestination B-Sides.jpg",
+    "hash": "e9290a730ab6",
     "palette": [
      [
       "#fefefe",
@@ -30549,6 +30724,7 @@
   "Mae — The Everglow": {
    "colors": {
     "src": "/assets/img/MaeThe Everglow.jpg",
+    "hash": "ee3d5bb7bfe0",
     "palette": [
      [
       "#625c33",
@@ -30856,6 +31032,7 @@
   "Mae — (m)(a)(e)": {
    "colors": {
     "src": "/assets/img/Mae(m)(a)(e).jpg",
+    "hash": "75c07bd5c810",
     "palette": [
      [
       "#f8f8f8",
@@ -31153,6 +31330,7 @@
   "Melody's Echo Chamber — Melody's Echo Chamber": {
    "colors": {
     "src": "/assets/img/Melody's Echo ChamberMelody's Echo Chamber.jpg",
+    "hash": "027750e4ae26",
     "palette": [
      [
       "#a6584a",
@@ -31417,6 +31595,7 @@
   "Melody's Echo Chamber — Bon Voyage": {
    "colors": {
     "src": "/assets/img/Melody's Echo ChamberBon Voyage.jpg",
+    "hash": "749c0693e4e1",
     "palette": [
      [
       "#fdf7f4",
@@ -31669,6 +31848,7 @@
   "Men I Trust — Oncle Jazz": {
    "colors": {
     "src": "/assets/img/Men I TrustOncle Jazz.jpg",
+    "hash": "431e41dad20f",
     "palette": [
      [
       "#ffffff",
@@ -32072,6 +32252,7 @@
   "MGMT — Oracular Spectacular": {
    "colors": {
     "src": "/assets/img/MGMTOracular Spectacular.jpg",
+    "hash": "97e93c4cc021",
     "palette": [
      [
       "#9189b3",
@@ -32439,6 +32620,7 @@
   "Miley Cyrus — The Climb": {
    "colors": {
     "src": "/assets/img/Miley CyrusThe Climb.jpg",
+    "hash": "164c4451afdc",
     "palette": [
      [
       "#b5803d",
@@ -32553,6 +32735,7 @@
   "Mitski — Bury Me at Makeout Creek": {
    "colors": {
     "src": "/assets/img/MitskiBury Me at Makeout Creek.jpg",
+    "hash": "e3289db2070a",
     "palette": [
      [
       "#fdfcfd",
@@ -32766,6 +32949,7 @@
   "Mitski — Puberty 2": {
    "colors": {
     "src": "/assets/img/MitskiPuberty 2.jpg",
+    "hash": "7b563f747121",
     "palette": [
      [
       "#0e120b",
@@ -33079,6 +33263,7 @@
   "Mitski — Be the Cowboy": {
    "colors": {
     "src": "/assets/img/MitskiBe the Cowboy.jpg",
+    "hash": "220bff13bafa",
     "palette": [
      [
       "#d9cfd7",
@@ -33324,6 +33509,7 @@
   "Mitski — This is Where We Fall": {
    "colors": {
     "src": "/assets/img/MitskiThis is Where We Fall.jpg",
+    "hash": "1906a238cffa",
     "palette": [
      [
       "#2d2d2d",
@@ -33466,6 +33652,7 @@
   "Mitski — Laurel Hell": {
    "colors": {
     "src": "/assets/img/MitskiLaurel Hell.jpg",
+    "hash": "2b3748fee15b",
     "palette": [
      [
       "#090909",
@@ -33765,6 +33952,7 @@
   "Neon Genesis Evangelion — Evangelion Finally": {
    "colors": {
     "src": "/assets/img/Neon Genesis EvangelionEvangelion Finally.jpg",
+    "hash": "6c8405988fed",
     "palette": [
      [
       "#77aa94",
@@ -33944,6 +34132,7 @@
   "New Order — Power, Corruption & Lies": {
    "colors": {
     "src": "/assets/img/New OrderPower, Corruption & Lies.jpg",
+    "hash": "e6ca78046bb4",
     "palette": [
      [
       "#5e5a52",
@@ -34196,6 +34385,7 @@
   "No Vacation — Intermission": {
    "colors": {
     "src": "/assets/img/No VacationIntermission.jpg",
+    "hash": "f1dedc527c06",
     "palette": [
      [
       "#99628d",
@@ -34317,6 +34507,7 @@
   "NxWorries — Yes Lawd!": {
    "colors": {
     "src": "/assets/img/NxWorriesYes Lawd!.jpg",
+    "hash": "c8c2dc5dd853",
     "palette": [
      [
       "#e7e2d7",
@@ -34650,6 +34841,7 @@
   "Odesza — In Return": {
    "colors": {
     "src": "/assets/img/OdeszaIn Return.jpg",
+    "hash": "a3d52ec84589",
     "palette": [
      [
       "#c35851",
@@ -34933,6 +35125,7 @@
   "Odesza — Light EP": {
    "colors": {
     "src": "/assets/img/OdeszaLight EP.jpg",
+    "hash": "f93a96f5d199",
     "palette": [
      [
       "#000000",
@@ -35086,6 +35279,7 @@
   "Odesza — A Moment Apart": {
    "colors": {
     "src": "/assets/img/OdeszaA Moment Apart.jpg",
+    "hash": "24d98e82b2f1",
     "palette": [
      [
       "#0f1314",
@@ -35273,6 +35467,7 @@
   "Pearl — Pearl (Original Motion Picture Soundtrack)": {
    "colors": {
     "src": "/assets/img/Pearl.jpg",
+    "hash": "4eec736af1aa",
     "palette": [
      [
       "#dc1a1a",
@@ -35476,6 +35671,7 @@
   "Phoebe Bridgers — Stranger in the Alps": {
    "colors": {
     "src": "/assets/img/Phoebe BridgersStranger in the Alps.jpg",
+    "hash": "2cc863d64066",
     "palette": [
      [
       "#71746a",
@@ -35654,6 +35850,7 @@
   "Phoebe Bridgers — Punisher": {
    "colors": {
     "src": "/assets/img/Phoebe BridgersPunisher.jpg",
+    "hash": "7f4b650d66c9",
     "palette": [
      [
       "#0b1e30",
@@ -35832,6 +36029,7 @@
   "Phoenix — Bankrupt!": {
    "colors": {
     "src": "/assets/img/PhoenixBankrupt!.jpg",
+    "hash": "bfb5dd15dcd9",
     "palette": [
      [
       "#aeafb2",
@@ -36079,6 +36277,7 @@
   "Pink Floyd — Dark Side of the Moon": {
    "colors": {
     "src": "/assets/img/Pink FloydDark Side of the Moon.jpg",
+    "hash": "caf64bb74498",
     "palette": [
      [
       "#010101",
@@ -36449,6 +36648,7 @@
   "Poppy — I Disagree": {
    "colors": {
     "src": "/assets/img/PoppyI Disagree.jpg",
+    "hash": "38706125d013",
     "palette": [
      [
       "#060606",
@@ -36776,6 +36976,7 @@
   "Porter Robinson — Shepherdess / Lionhearted": {
    "colors": {
     "src": "/assets/img/Porter RobinsonShepherdess Lionhearted.jpg",
+    "hash": "5fadefae9df9",
     "palette": [
      [
       "#a3badc",
@@ -36897,6 +37098,7 @@
   "Porter Robinson — Worlds": {
    "colors": {
     "src": "/assets/img/Porter RobinsonWorlds.jpg",
+    "hash": "14f2052990ef",
     "palette": [
      [
       "#9eb9dd",
@@ -37232,6 +37434,7 @@
   "Porter Robinson — Shelter": {
    "colors": {
     "src": "/assets/img/Porter RobinsonShelter.jpg",
+    "hash": "379e78e04464",
     "palette": [
      [
       "#293b4b",
@@ -37405,6 +37608,7 @@
   "Porter Robinson — Get Your Wish": {
    "colors": {
     "src": "/assets/img/Porter RobinsonGet Your Wish.jpg",
+    "hash": "4d003c7d9884",
     "palette": [
      [
       "#3858c4",
@@ -37567,6 +37771,7 @@
   "Porter Robinson — Something Comforting": {
    "colors": {
     "src": "/assets/img/Porter RobinsonSomething Comforting.jpg",
+    "hash": "bdf5df72d17e",
     "palette": [
      [
       "#030303",
@@ -37726,6 +37931,7 @@
   "Porter Robinson — Mirror": {
    "colors": {
     "src": "/assets/img/Porter RobinsonMirror.jpg",
+    "hash": "a8e704b279ac",
     "palette": [
      [
       "#020302",
@@ -37905,6 +38111,7 @@
   "Porter Robinson — Look at the Sky": {
    "colors": {
     "src": "/assets/img/Porter RobinsonLook at the Sky.jpg",
+    "hash": "06f6584be513",
     "palette": [
      [
       "#020101",
@@ -38068,6 +38275,7 @@
   "Porter Robinson — Musician": {
    "colors": {
     "src": "/assets/img/Porter RobinsonMusician.jpg",
+    "hash": "d59b9d5c5ea0",
     "palette": [
      [
       "#fefefe",
@@ -38251,6 +38459,7 @@
   "Porter Robinson — Everything Goes On": {
    "colors": {
     "src": "/assets/img/Porter RobinsonEverything Goes On.jpg",
+    "hash": "2315613cc6ce",
     "palette": [
      [
       "#dcd6d3",
@@ -38393,6 +38602,7 @@
   "Porter Robinson — Nurture": {
    "colors": {
     "src": "/assets/img/Porter RobinsonNurture.jpg",
+    "hash": "480ab7de4907",
     "palette": [
      [
       "#73a66b",
@@ -38752,6 +38962,7 @@
   "Portrayal of Guilt — Suffering is a Gift": {
    "colors": {
     "src": "/assets/img/Portrayal of GuiltSuffering is a Gift.jpg",
+    "hash": "aa448259098a",
     "palette": [
      [
       "#bdac97",
@@ -38943,6 +39154,7 @@
   "Portrayal of Guilt — The End of Man Will Bring Peace to this Earth": {
    "colors": {
     "src": "/assets/img/Portrayal of GuiltThe End of Man Will Bring Peace to this Earth.jpg",
+    "hash": "f692dcb07511",
     "palette": [
      [
       "#111c12",
@@ -39055,6 +39267,7 @@
   "Queens of the Stone Age — …Like Clockwork": {
    "colors": {
     "src": "/assets/img/Queens of the Stone Age…Like Clockwork.jpg",
+    "hash": "e31b4f819a29",
     "palette": [
      [
       "#f00442",
@@ -39228,6 +39441,7 @@
   "Radiohead — OK Computer": {
    "colors": {
     "src": "/assets/img/RadioheadOK Computer.jpg",
+    "hash": "59e9a0106b5a",
     "palette": [
      [
       "#fdfefe",
@@ -39623,6 +39837,7 @@
   "Radiohead — Kid A": {
    "colors": {
     "src": "/assets/img/RadioheadKid A.jpg",
+    "hash": "af58bda04dc9",
     "palette": [
      [
       "#afb3b3",
@@ -40010,6 +40225,7 @@
   "Radiohead — I Might Be Wrong": {
    "colors": {
     "src": "/assets/img/RadioheadI Might Be Wrong.jpg",
+    "hash": "5311efba5139",
     "palette": [
      [
       "#0c120d",
@@ -40233,6 +40449,7 @@
   "Radiohead — Hail to the Thief": {
    "colors": {
     "src": "/assets/img/RadioheadHail to the Thief.jpg",
+    "hash": "4b500916c641",
     "palette": [
      [
       "#5a8299",
@@ -40502,6 +40719,7 @@
   "Radiohead — In Rainbows": {
    "colors": {
     "src": "/assets/img/RadioheadIn Rainbows.jpg",
+    "hash": "9c63a5150ff2",
     "palette": [
      [
       "#171012",
@@ -40885,6 +41103,7 @@
   "Radiohead — A Moon Shaped Pool": {
    "colors": {
     "src": "/assets/img/RadioheadA Moon Shaped Pool.jpg",
+    "hash": "913a18afb731",
     "palette": [
      [
       "#346872",
@@ -41188,6 +41407,7 @@
   "Radiohead — OKNOTOK": {
    "colors": {
     "src": "/assets/img/RadioheadOKNOTOK.jpg",
+    "hash": "37d0e9c0810f",
     "palette": [
      [
       "#f1eeea",
@@ -41386,6 +41606,7 @@
   "Radiohead — KID A MNESIA": {
    "colors": {
     "src": "/assets/img/RadioheadKID A MNESIA.jpg",
+    "hash": "35c8cc3a7d84",
     "palette": [
      [
       "#0a0708",
@@ -41934,6 +42155,7 @@
   "Refused — The Shape of Punk to Come": {
    "colors": {
     "src": "/assets/img/RefusedThe Shape of Punk to Come.jpg",
+    "hash": "b3ad8e05d41a",
     "palette": [
      [
       "#dad7bb",
@@ -42077,6 +42299,7 @@
   "Santana — Abraxas": {
    "colors": {
     "src": "/assets/img/SantanaAbraxas.jpg",
+    "hash": "a7cf4e268246",
     "palette": [
      [
       "#7c5f52",
@@ -42380,6 +42603,7 @@
   "Shaq — Strait Playin": {
    "colors": {
     "src": "/assets/img/ShaqStrait Playin.jpg",
+    "hash": "130d7be76edf",
     "palette": [
      [
       "#fefefe",
@@ -42448,6 +42672,7 @@
   "Sigur Rós — Ágætis byrjun": {
    "colors": {
     "src": "/assets/img/Sigur RósÁgætis byrjun.jpg",
+    "hash": "4b51f897eaf8",
     "palette": [
      [
       "#0a1627",
@@ -42761,6 +42986,7 @@
   "Sigur Rós — ( )": {
    "colors": {
     "src": "/assets/img/Sigur Rós( ).jpg",
+    "hash": "2d3a18e10efc",
     "palette": [
      [
       "#ffffff",
@@ -42810,6 +43036,7 @@
   "Sigur Rós — Takk…": {
    "colors": {
     "src": "/assets/img/Sigur RósTakk.jpg",
+    "hash": "b4f89881cde3",
     "palette": [
      [
       "#f6e7bd",
@@ -43042,6 +43269,7 @@
   "Sigur Rós — Kveikur": {
    "colors": {
     "src": "/assets/img/Sigur RósKveikur.jpg",
+    "hash": "91267a28b3ce",
     "palette": [
      [
       "#040001",
@@ -43257,6 +43485,7 @@
   "Skrillex — Quest For Fire": {
    "colors": {
     "src": "/assets/img/SkrillexQuest.jpg",
+    "hash": "69036dc9fdc6",
     "palette": [
      [
       "#948765",
@@ -43564,6 +43793,7 @@
   "Slayer — Reign in Blood": {
    "colors": {
     "src": "/assets/img/SlayerReign in Blood.jpg",
+    "hash": "68067ce19db0",
     "palette": [
      [
       "#2a1e20",
@@ -43757,6 +43987,7 @@
   "Soft Glas — How Strange": {
    "colors": {
     "src": "/assets/img/Soft GlasHow Strange.jpg",
+    "hash": "315cc19a0e4d",
     "palette": [
      [
       "#0a1b11",
@@ -43959,6 +44190,7 @@
   "Solange — A Seat at the Table": {
    "colors": {
     "src": "/assets/img/SolangeA Seat at the Table.jpg",
+    "hash": "2eba53d2e06c",
     "palette": [
      [
       "#d5dac7",
@@ -44213,6 +44445,7 @@
   "Spellling — The Turning Wheel": {
    "colors": {
     "src": "/assets/img/SpelllingThe Turning Wheel.jpg",
+    "hash": "0be39340fed4",
     "palette": [
      [
       "#080403",
@@ -44566,6 +44799,7 @@
   "St. Vincent — St. Vincent": {
    "colors": {
     "src": "/assets/img/St. VincentSt. Vincent.jpg",
+    "hash": "29b37fcadaef",
     "palette": [
      [
       "#d7d3d7",
@@ -44792,6 +45026,7 @@
   "Stella Donnelly — Thrush Metal": {
    "colors": {
     "src": "/assets/img/Stella DonnellyThrush Metal.jpg",
+    "hash": "e9e6d44a90f9",
     "palette": [
      [
       "#dfded0",
@@ -44914,6 +45149,7 @@
   "Stella Donnelly — Beware of the Dogs": {
    "colors": {
     "src": "/assets/img/Stella DonnellyBeware of the Dogs.jpg",
+    "hash": "28ef6e27ffd0",
     "palette": [
      [
       "#dbaf76",
@@ -45104,6 +45340,7 @@
   "Sufjan Stevens — Enjoy Your Rabbit": {
    "colors": {
     "src": "/assets/img/Sufjan StevensEnjoy Your Rabbit.jpg",
+    "hash": "9a8797d0fde4",
     "palette": [
      [
       "#dfeefa",
@@ -45428,6 +45665,7 @@
   "Sufjan Stevens — Michigan": {
    "colors": {
     "src": "/assets/img/Sufjan StevensMichigan.jpg",
+    "hash": "3901e59b98b6",
     "palette": [
      [
       "#f3edd9",
@@ -45834,6 +46072,7 @@
   "Sufjan Stevens — Illinois": {
    "colors": {
     "src": "/assets/img/Sufjan StevensIllinois.jpg",
+    "hash": "5b910aa7e2fc",
     "palette": [
      [
       "#6d7d81",
@@ -46361,6 +46600,7 @@
   "Sufjan Stevens — Chicago (Demo)": {
    "colors": {
     "src": "/assets/img/Sufjan StevensChicago (Demo).jpg",
+    "hash": "8bfe2597bcd5",
     "palette": [
      [
       "#f7fafb",
@@ -46487,6 +46727,7 @@
   "Sufjan Stevens — Age of Adz": {
    "colors": {
     "src": "/assets/img/Sufjan StevensAge of Adz.jpg",
+    "hash": "7543d23bbf68",
     "palette": [
      [
       "#d5b29f",
@@ -46669,6 +46910,7 @@
   "Sufjan Stevens — All Delighted People": {
    "colors": {
     "src": "/assets/img/Sufjan StevensAll Delighted People.jpg",
+    "hash": "23b66f625053",
     "palette": [
      [
       "#73594f",
@@ -46884,6 +47126,7 @@
   "Sufjan Stevens — Carrie and Lowell": {
    "colors": {
     "src": "/assets/img/Sufjan StevensCarrie and Lowell.jpg",
+    "hash": "2ff813501cf3",
     "palette": [
      [
       "#323738",
@@ -47190,6 +47433,7 @@
   "Sufjan Stevens — Exploding Whale / Fourth of July (PPD Remix)": {
    "colors": {
     "src": "/assets/img/Sufjan StevensExploding Whale Fourth of July (PPD Remix).jpg",
+    "hash": "eb278e361235",
     "palette": [
      [
       "#859188",
@@ -47274,6 +47518,7 @@
   "Sufjan Stevens — The Ascension": {
    "colors": {
     "src": "/assets/img/Sufjan StevensThe Ascension.jpg",
+    "hash": "d561588c8c58",
     "palette": [
      [
       "#313336",
@@ -47566,6 +47811,7 @@
   "SZA — CTRL": {
    "colors": {
     "src": "/assets/img/SZACTRL.jpg",
+    "hash": "7436ff315bed",
     "palette": [
      [
       "#636f56",
@@ -47845,6 +48091,7 @@
   "SZA — Good Days": {
    "colors": {
     "src": "/assets/img/SZAGood Days.jpg",
+    "hash": "b2a7eb2b9fe9",
     "palette": [
      [
       "#4e453f",
@@ -47952,6 +48199,7 @@
   "SZA — SOS": {
    "colors": {
     "src": "/assets/img/SZASOS.jpg",
+    "hash": "47e2f996d9e3",
     "palette": [
      [
       "#14364c",
@@ -48367,6 +48615,7 @@
   "Ta-Ku — Songs to Break Up To": {
    "colors": {
     "src": "/assets/img/Ta-KuSongs to Break Up To.jpg",
+    "hash": "6dc46622a641",
     "palette": [
      [
       "#1d1622",
@@ -48594,6 +48843,7 @@
   "Ta-Ku — Songs to Make Up To": {
    "colors": {
     "src": "/assets/img/Ta-KuSongs to Make Up To.jpg",
+    "hash": "fa736b890388",
     "palette": [
      [
       "#1d1a1a",
@@ -48805,6 +49055,7 @@
   "Ta-Ku — (m)edian": {
    "colors": {
     "src": "/assets/img/Ta-Ku(m)edian.jpg",
+    "hash": "13ce3fad84ca",
     "palette": [
      [
       "#13171c",
@@ -48974,6 +49225,7 @@
   "Talking Heads — Speaking in Tongues": {
    "colors": {
     "src": "/assets/img/Talking HeadsSpeaking in Tongues.jpg",
+    "hash": "66e1114cce5e",
     "palette": [
      [
       "#588ec5",
@@ -49263,6 +49515,7 @@
   "Taylor Swift — Folklore": {
    "colors": {
     "src": "/assets/img/Taylor SwiftFolklore.jpg",
+    "hash": "978c177da3a7",
     "palette": [
      [
       "#e8e8e8",
@@ -49717,6 +49970,7 @@
   "Tegan and Sara — So Jealous": {
    "colors": {
     "src": "/assets/img/Tegan and SaraSo Jealous.jpg",
+    "hash": "834639d7c7ab",
     "palette": [
      [
       "#000000",
@@ -50145,6 +50399,7 @@
   "Tegan and Sara — The Con": {
    "colors": {
     "src": "/assets/img/Tegan and SaraThe Con.jpg",
+    "hash": "8f965b6b0035",
     "palette": [
      [
       "#120807",
@@ -50444,6 +50699,7 @@
   "Tegan and Sara — Love You to Death": {
    "colors": {
     "src": "/assets/img/Tegan and SaraLove You to Death.jpg",
+    "hash": "8d4ad339df1d",
     "palette": [
      [
       "#211832",
@@ -50687,6 +50943,7 @@
   "The Avalanches — Since I Left You": {
    "colors": {
     "src": "/assets/img/The AvalanchesSince I Left You.jpg",
+    "hash": "e04ebf11aa09",
     "palette": [
      [
       "#234b5c",
@@ -51136,6 +51393,7 @@
   "The Avalanches — Wildflower": {
    "colors": {
     "src": "/assets/img/The AvalanchesWildflower.jpg",
+    "hash": "b8454c78fabc",
     "palette": [
      [
       "#ebd2a6",
@@ -51397,6 +51655,7 @@
   "The Avalanches — We Will Always Love You": {
    "colors": {
     "src": "/assets/img/The AvalanchesWe Will Always Love You.jpg",
+    "hash": "6f907d2e796a",
     "palette": [
      [
       "#171a48",
@@ -51664,6 +51923,7 @@
   "The Cure — Disintegration": {
    "colors": {
     "src": "/assets/img/The CureDisintegration.jpg",
+    "hash": "1580d3fcbbc2",
     "palette": [
      [
       "#09080d",
@@ -52015,6 +52275,7 @@
   "The Neighbourhood — Chip Chrome & The Mono-Tones": {
    "colors": {
     "src": "/assets/img/The NeighbourhoodChip.jpg",
+    "hash": "198b4bfc5846",
     "palette": [
      [
       "#f6fbfb",
@@ -52274,6 +52535,7 @@
   "The Police — Zenyatta Mondatta": {
    "colors": {
     "src": "/assets/img/PoliceZenyatta Mondatta.jpg",
+    "hash": "a732a7c1ae64",
     "palette": [
      [
       "#e4583d",
@@ -52581,6 +52843,7 @@
   "The Shins — Chutes Too Narrow": {
    "colors": {
     "src": "/assets/img/ShinsChutes Too Narrow.jpg",
+    "hash": "289cdfe027f2",
     "palette": [
      [
       "#d8e3d6",
@@ -52856,6 +53119,7 @@
   "The Smashing Pumpkins — Siamese Dream": {
    "colors": {
     "src": "/assets/img/The Smashing PumpkinsSiamese Dream.jpg",
+    "hash": "7d6aebbbe549",
     "palette": [
      [
       "#e677ae",
@@ -53131,6 +53395,7 @@
   "The Smashing Pumpkins — Mellon Collie and the Infinite Sadness": {
    "colors": {
     "src": "/assets/img/The Smashing PumpkinsMellon Collie and the Infinite Sadness.jpg",
+    "hash": "150f4414947d",
     "palette": [
      [
       "#1f2c28",
@@ -53587,6 +53852,7 @@
   "The Smile — A Light for Attracting Attention": {
    "colors": {
     "src": "/assets/img/The SmileA Light for Attracting Attention.jpg",
+    "hash": "56b6933334c6",
     "palette": [
      [
       "#4d6c97",
@@ -53839,6 +54105,7 @@
   "The Strokes — Is This It (UK Cover)": {
    "colors": {
     "src": "/assets/img/The StrokesIs This It (UK Cover).jpg",
+    "hash": "7c2cbe9427d3",
     "palette": [
      [
       "#eaeae8",
@@ -54002,6 +54269,7 @@
   "The Strokes — Is This It (US Cover)": {
    "colors": {
     "src": "/assets/img/The StrokesIs This It (US Cover).jpg",
+    "hash": "41c361a4a07f",
     "palette": [
      [
       "#f7c33b",
@@ -54165,6 +54433,7 @@
   "The Strokes — Room on Fire": {
    "colors": {
     "src": "/assets/img/The StrokesRoom on Fire.jpg",
+    "hash": "42d94e56fd75",
     "palette": [
      [
       "#4e3830",
@@ -54352,6 +54621,7 @@
   "The Strokes — Comedown Machine": {
    "colors": {
     "src": "/assets/img/The StrokesComedown Machine.jpg",
+    "hash": "ef053849cce9",
     "palette": [
      [
       "#c12718",
@@ -54606,6 +54876,7 @@
   "The Tallest Man on Earth — The Wild Hunt": {
    "colors": {
     "src": "/assets/img/The Tallest Man on EarthThe Wild Hunt.jpg",
+    "hash": "9e5341324c6d",
     "palette": [
      [
       "#38211d",
@@ -54845,6 +55116,7 @@
   "The Tallest Man on Earth — Dark Bird is Home": {
    "colors": {
     "src": "/assets/img/The Tallest Man on EarthDark Bird is Home.jpg",
+    "hash": "ffb3200df81e",
     "palette": [
      [
       "#100f0e",
@@ -55058,6 +55330,7 @@
   "The Weeknd — The Highlights": {
    "colors": {
     "src": "/assets/img/The Highlights.jpg",
+    "hash": "69c031cc18ed",
     "palette": [
      [
       "#020101",
@@ -55499,6 +55772,7 @@
   "The World is a Beautiful Place & I Am No Longer Afraid to Die — Whenever, If Ever": {
    "colors": {
     "src": "/assets/img/The World is a Beautiful Place & I Am No Longer Afraid to DieWhenever, If Ever.jpg",
+    "hash": "63db9a360917",
     "palette": [
      [
       "#7f8654",
@@ -55758,6 +56032,7 @@
   "Thom Yorke — Anima": {
    "colors": {
     "src": "/assets/img/Thom YorkeAnima.jpg",
+    "hash": "1b3d61006ea8",
     "palette": [
      [
       "#8e7864",
@@ -55981,6 +56256,7 @@
   "Travis Scott — Utopia": {
    "colors": {
     "src": "/assets/img/Travis ScottUtopia.jpg",
+    "hash": "4cbe879ef174",
     "palette": [
      [
       "#09070a",
@@ -56392,6 +56668,7 @@
   "Tyler the Creator — Flower Boy": {
    "colors": {
     "src": "/assets/img/Tyler the CreatorFlower Boy.jpg",
+    "hash": "108fc3ea6da7",
     "palette": [
      [
       "#fa9a29",
@@ -56629,6 +56906,7 @@
   "Tyler the Creator — IGOR": {
    "colors": {
     "src": "/assets/img/Tyler the CreatorIGOR.jpg",
+    "hash": "c16127f3096c",
     "palette": [
      [
       "#f0afc3",
@@ -56868,6 +57146,7 @@
   "Vampire Weekend — Vampire Weekend": {
    "colors": {
     "src": "/assets/img/Vampire WeekendVampire Weekend.jpg",
+    "hash": "8e15d05e9f2f",
     "palette": [
      [
       "#f4841a",
@@ -57123,6 +57402,7 @@
   "Vampire Weekend — Contra": {
    "colors": {
     "src": "/assets/img/Vampire WeekendContra.jpg",
+    "hash": "bcc8fd6870c5",
     "palette": [
      [
       "#e0cfb0",
@@ -57413,6 +57693,7 @@
   "Vampire Weekend — Modern Vampires of the City": {
    "colors": {
     "src": "/assets/img/Vampire WeekendModern Vampires of the City.jpg",
+    "hash": "e3faf3f26ee7",
     "palette": [
      [
       "#fafafb",
@@ -57700,6 +57981,7 @@
   "Vampire Weekend — Father of the Bride": {
    "colors": {
     "src": "/assets/img/Vampire WeekendFather of the Bride.jpg",
+    "hash": "8b38e1c8b755",
     "palette": [
      [
       "#fefefe",
@@ -58072,6 +58354,7 @@
   "Vince Staples — Vince Staples": {
    "colors": {
     "src": "/assets/img/Vince Staples.jpg",
+    "hash": "28fd55be1245",
     "palette": [
      [
       "#4b4a46",
@@ -58339,6 +58622,7 @@
   "Vivaldi — The Four Seasons": {
    "colors": {
     "src": "/assets/img/VivaldiThe Four Seasons.jpg",
+    "hash": "7b20bf3aaefa",
     "palette": [
      [
       "#898b72",
@@ -58630,6 +58914,7 @@
   "Washed Out — Within and Without": {
    "colors": {
     "src": "/assets/img/Washed OutWithin and Without.jpg",
+    "hash": "3adc48ea4f20",
     "palette": [
      [
       "#d3d5d3",
@@ -58945,6 +59230,7 @@
   "Wilco — Yankee Hotel Foxtrot": {
    "colors": {
     "src": "/assets/img/WilcoYankee Hotel Foxtrot.jpg",
+    "hash": "d9bcd927bddf",
     "palette": [
      [
       "#cbb697",
@@ -59159,6 +59445,7 @@
   "Wilco — Star Wars": {
    "colors": {
     "src": "/assets/img/WilcoStar Wars.jpg",
+    "hash": "6dc845a56b6f",
     "palette": [
      [
       "#2d353a",
@@ -74943,5 +75230,5 @@
    }
   }
  },
- "generated": "2026-12-18T06:30:20.566Z"
+ "generated": "2026-12-18T06:30:43.714Z"
 }
