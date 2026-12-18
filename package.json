@@ -1,0 +1,14 @@
+{
+  "name": "kingvuong-record-collection",
+  "private": true,
+  "type": "module",
+  "description": "Kevin's record collection. The site itself needs no build; these scripts fill in album info.",
+  "scripts": {
+    "images": "node scripts/images.mjs",
+    "enrich": "node scripts/enrich.mjs",
+    "serve": "npx --yes http-server -c-1 -p 8080 ."
+  },
+  "dependencies": {
+    "sharp": "^0.34.0"
+  }
+}

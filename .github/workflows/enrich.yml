@@ -1,0 +1,60 @@
+name: Fill in album info
+
+# Runs whenever the collection spreadsheet or covers change (including edits made
+# from the site's Edit page), looks up any new records, and commits the results.
+on:
+  push:
+    paths:
+      - '_data/collection.csv'
+      - 'assets/img/**'
+      - 'data/overrides.json'
+      - 'scripts/**'
+      - '.github/workflows/enrich.yml'
+  schedule:
+    - cron: '0 9 1 * *' # monthly: retry records nothing was found for
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: 'Look everything up again (takes about 30 minutes)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: enrich-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }} # the branch as it is now, including earlier runs' results
+          fetch-depth: 0 # full history, used for each record's "date added"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Thumbnails and cover colours
+        run: node scripts/images.mjs
+      - name: Look up album info
+        # Progress is saved as it goes, so a slow run still commits what it found.
+        run: timeout 70m node scripts/enrich.mjs ${{ inputs.refresh && '--refresh' || '' }} 2>&1 | tee data/enrich-log.txt || true
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add data assets/thumbs
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Update album info"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1

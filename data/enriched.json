@@ -1,0 +1,7365 @@
+{
+ "albums": {
+  "A Tribe Called Quest — Midnight Marauders": {
+   "colors": {
+    "src": "/assets/img/A Tribe Called QuestMidnight Marauders.jpg",
+    "palette": [
+     [
+      "#7b7b74",
+      0.29
+     ],
+     [
+      "#404037",
+      0.272
+     ],
+     [
+      "#bab8b0",
+      0.247
+     ],
+     [
+      "#833831",
+      0.107
+     ],
+     [
+      "#a08d44",
+      0.083
+     ]
+    ],
+    "average": "#7e7467",
+    "accent": "#a08d44",
+    "hue": 48,
+    "saturation": 0.102,
+    "lightness": 0.45
+   }
+  },
+  "American Football — American Football": {
+   "colors": {
+    "src": "/assets/img/American FootballAmerican Football.jpg",
+    "palette": [
+     [
+      "#86895f",
+      0.256
+     ],
+     [
+      "#414d28",
+      0.25
+     ],
+     [
+      "#5d653e",
+      0.248
+     ],
+     [
+      "#fdfcfa",
+      0.137
+     ],
+     [
+      "#253215",
+      0.109
+     ]
+    ],
+    "average": "#707756",
+    "accent": "#86895f",
+    "hue": 63,
+    "saturation": 0.161,
+    "lightness": 0.403
+   }
+  },
+  "Anderson .Paak — Malibu": {
+   "colors": {
+    "src": "/assets/img/Anderson .PaakMalibu.jpg",
+    "palette": [
+     [
+      "#a2785a",
+      0.256
+     ],
+     [
+      "#6f5a4d",
+      0.242
+     ],
+     [
+      "#c1ad89",
+      0.205
+     ],
+     [
+      "#371e16",
+      0.191
+     ],
+     [
+      "#9c311e",
+      0.106
+     ]
+    ],
+    "average": "#87634e",
+    "accent": "#9c311e",
+    "hue": 9,
+    "saturation": 0.271,
+    "lightness": 0.417
+   }
+  },
+  "Angel Olsen — Phases": {
+   "colors": {
+    "src": "/assets/img/Angel OlsenPhases.jpg",
+    "palette": [
+     [
+      "#f6f7f1",
+      0.41
+     ],
+     [
+      "#999a97",
+      0.193
+     ],
+     [
+      "#1d1d1d",
+      0.176
+     ],
+     [
+      "#cacbc7",
+      0.113
+     ],
+     [
+      "#60605e",
+      0.108
+     ]
+    ],
+    "average": "#a8a9a5",
+    "accent": "#f6f7f1",
+    "hue": 70,
+    "saturation": 0.021,
+    "lightness": 0.656
+   }
+  },
+  "Arcade Fire — Funeral": {
+   "colors": {
+    "src": "/assets/img/Arcade FireFuneral.jpg",
+    "palette": [
+     [
+      "#c0735b",
+      0.345
+     ],
+     [
+      "#cd8267",
+      0.29
+     ],
+     [
+      "#8b5a4c",
+      0.175
+     ],
+     [
+      "#4b272c",
+      0.135
+     ],
+     [
+      "#d2afa0",
+      0.053
+     ]
+    ],
+    "average": "#ab6c59",
+    "accent": "#c0735b",
+    "hue": 14,
+    "saturation": 0.329,
+    "lightness": 0.511
+   }
+  },
+  "Arcade Fire — Reflektor": {
+   "colors": {
+    "src": "/assets/img/Arcade FireReflektor.jpg",
+    "palette": [
+     [
+      "#050505",
+      0.5
+     ],
+     [
+      "#37383c",
+      0.183
+     ],
+     [
+      "#626266",
+      0.138
+     ],
+     [
+      "#989598",
+      0.091
+     ],
+     [
+      "#d5d2d3",
+      0.088
+     ]
+    ],
+    "average": "#3b3a3c",
+    "accent": "#37383c",
+    "hue": 228,
+    "saturation": 0.015,
+    "lightness": 0.232
+   }
+  },
+  "Avenged Sevenfold — City of Evil": {
+   "colors": {
+    "src": "/assets/img/Avenged SevenfoldCity of Evil.jpg",
+    "palette": [
+     [
+      "#150e0e",
+      0.264
+     ],
+     [
+      "#37221c",
+      0.243
+     ],
+     [
+      "#5c4031",
+      0.226
+     ],
+     [
+      "#816b56",
+      0.181
+     ],
+     [
+      "#b7aa93",
+      0.086
+     ]
+    ],
+    "average": "#4f3d32",
+    "accent": "#5c4031",
+    "hue": 21,
+    "saturation": 0.223,
+    "lightness": 0.253
+   }
+  },
+  "Beabadobee — Patched Up": {
+   "colors": {
+    "src": "/assets/img/BeabadobeePatched Up.jpg",
+    "palette": [
+     [
+      "#9a551f",
+      0.342
+     ],
+     [
+      "#673f1e",
+      0.245
+     ],
+     [
+      "#12323b",
+      0.195
+     ],
+     [
+      "#bd8b32",
+      0.182
+     ],
+     [
+      "#19adb3",
+      0.036
+     ]
+    ],
+    "average": "#75562d",
+    "accent": "#9a551f",
+    "hue": 26,
+    "saturation": 0.443,
+    "lightness": 0.317
+   }
+  },
+  "Beabadobee — Loveworm": {
+   "colors": {
+    "src": "/assets/img/BeabadobeeLoveworm.jpg",
+    "palette": [
+     [
+      "#c9a29d",
+      0.369
+     ],
+     [
+      "#9c926d",
+      0.356
+     ],
+     [
+      "#dece53",
+      0.148
+     ],
+     [
+      "#3c3f32",
+      0.065
+     ],
+     [
+      "#e8e7e7",
+      0.061
+     ]
+    ],
+    "average": "#b5a17e",
+    "accent": "#dece53",
+    "hue": 53,
+    "saturation": 0.268,
+    "lightness": 0.602
+   }
+  },
+  "Beabadobee — Space Cadet": {
+   "colors": {
+    "src": "/assets/img/BeabadobeeSpace Cadet.jpg",
+    "palette": [
+     [
+      "#bfb3ad",
+      0.286
+     ],
+     [
+      "#8f837e",
+      0.205
+     ],
+     [
+      "#ecebeb",
+      0.201
+     ],
+     [
+      "#524f4d",
+      0.163
+     ],
+     [
+      "#121213",
+      0.144
+     ]
+    ],
+    "average": "#938d8a",
+    "accent": "#bfb3ad",
+    "hue": 20,
+    "saturation": 0.043,
+    "lightness": 0.559
+   }
+  },
+  "Beabadobee — Fake It Flowers": {
+   "colors": {
+    "src": "/assets/img/BeabadobeeFake It Flowers.jpg",
+    "palette": [
+     [
+      "#ddc8b8",
+      0.31
+     ],
+     [
+      "#cab2a8",
+      0.309
+     ],
+     [
+      "#b49588",
+      0.165
+     ],
+     [
+      "#8f7462",
+      0.129
+     ],
+     [
+      "#4e473b",
+      0.088
+     ]
+    ],
+    "average": "#baa395",
+    "accent": "#ddc8b8",
+    "hue": 27,
+    "saturation": 0.21,
+    "lightness": 0.656
+   }
+  },
+  "Beabadobee — Beatopia": {
+   "colors": {
+    "src": "/assets/img/BeabadobeeBeatopia.jpg",
+    "palette": [
+     [
+      "#ede9e1",
+      0.551
+     ],
+     [
+      "#e6d4c8",
+      0.188
+     ],
+     [
+      "#d9b0a4",
+      0.112
+     ],
+     [
+      "#cdd6d4",
+      0.097
+     ],
+     [
+      "#9d8476",
+      0.052
+     ]
+    ],
+    "average": "#e2d7cf",
+    "accent": "#d9b0a4",
+    "hue": 14,
+    "saturation": 0.248,
+    "lightness": 0.849
+   }
+  },
+  "Beach House — Depression Cherry": {
+   "colors": {
+    "src": "/assets/img/Beach HouseDepression Cherry.jpg",
+    "palette": [
+     [
+      "#c60139",
+      0.415
+     ],
+     [
+      "#ad012d",
+      0.277
+     ],
+     [
+      "#890121",
+      0.207
+     ],
+     [
+      "#ca044a",
+      0.08
+     ],
+     [
+      "#c96c97",
+      0.021
+     ]
+    ],
+    "average": "#b30434",
+    "accent": "#c60139",
+    "hue": 343,
+    "saturation": 0.961,
+    "lightness": 0.357
+   }
+  },
+  "Beatles — Abbey Road": {
+   "colors": {
+    "src": "/assets/img/BeatlesAbbey Road.jpg",
+    "palette": [
+     [
+      "#15232a",
+      0.243
+     ],
+     [
+      "#54655f",
+      0.239
+     ],
+     [
+      "#c0d7d9",
+      0.212
+     ],
+     [
+      "#324643",
+      0.181
+     ],
+     [
+      "#8b9589",
+      0.125
+     ]
+    ],
+    "average": "#5c6d6c",
+    "accent": "#c0d7d9",
+    "hue": 183,
+    "saturation": 0.085,
+    "lightness": 0.396
+   }
+  },
+  "Beatles — Hey Jude": {
+   "colors": {
+    "src": "/assets/img/BeatlesHey Jude.jpg",
+    "palette": [
+     [
+      "#1e1b19",
+      0.282
+     ],
+     [
+      "#504b40",
+      0.203
+     ],
+     [
+      "#817d71",
+      0.178
+     ],
+     [
+      "#bbb7a9",
+      0.174
+     ],
+     [
+      "#f1ede1",
+      0.164
+     ]
+    ],
+    "average": "#78746b",
+    "accent": "#bbb7a9",
+    "hue": 46,
+    "saturation": 0.059,
+    "lightness": 0.444
+   }
+  },
+  "Beethoven — Sonatas Pathetique Appassionata Moonlight Buchbinder": {
+   "colors": {
+    "src": "/assets/img/BeethovenSonatas Pathetique Appassionata Moonlight Buchbinder.jpg",
+    "palette": [
+     [
+      "#64617f",
+      0.317
+     ],
+     [
+      "#49527e",
+      0.26
+     ],
+     [
+      "#856167",
+      0.16
+     ],
+     [
+      "#8e99a3",
+      0.157
+     ],
+     [
+      "#838192",
+      0.106
+     ]
+    ],
+    "average": "#6c6982",
+    "accent": "#49527e",
+    "hue": 230,
+    "saturation": 0.107,
+    "lightness": 0.462
+   }
+  },
+  "Beethoven — Music Treasures of the World": {
+   "colors": {
+    "src": "/assets/img/BeethovenMusic Treasures of the World.jpg",
+    "palette": [
+     [
+      "#1a1a1c",
+      0.331
+     ],
+     [
+      "#1323d6",
+      0.229
+     ],
+     [
+      "#444544",
+      0.174
+     ],
+     [
+      "#4953ca",
+      0.17
+     ],
+     [
+      "#9da1d9",
+      0.095
+     ]
+    ],
+    "average": "#343a7d",
+    "accent": "#1323d6",
+    "hue": 235,
+    "saturation": 0.412,
+    "lightness": 0.348
+   }
+  },
+  "Billy Joel — Turnstiles": {
+   "colors": {
+    "src": "/assets/img/Billy JoelTurnstiles.jpg",
+    "palette": [
+     [
+      "#050508",
+      0.317
+     ],
+     [
+      "#918776",
+      0.204
+     ],
+     [
+      "#564e43",
+      0.189
+     ],
+     [
+      "#252828",
+      0.177
+     ],
+     [
+      "#cfc9bf",
+      0.113
+     ]
+    ],
+    "average": "#4d4944",
+    "accent": "#918776",
+    "hue": 38,
+    "saturation": 0.066,
+    "lightness": 0.285
+   }
+  },
+  "Bjork — Debut": {
+   "colors": {
+    "src": "/assets/img/BjorkDebut.jpg",
+    "palette": [
+     [
+      "#e3d4c2",
+      0.366
+     ],
+     [
+      "#14110d",
+      0.164
+     ],
+     [
+      "#4f4939",
+      0.16
+     ],
+     [
+      "#cbbca4",
+      0.157
+     ],
+     [
+      "#827861",
+      0.153
+     ]
+    ],
+    "average": "#978c7b",
+    "accent": "#e3d4c2",
+    "hue": 34,
+    "saturation": 0.118,
+    "lightness": 0.536
+   }
+  },
+  "Bjork — Post": {
+   "colors": {
+    "src": "/assets/img/BjorkPost.jpg",
+    "palette": [
+     [
+      "#bf444a",
+      0.288
+     ],
+     [
+      "#130b0c",
+      0.192
+     ],
+     [
+      "#643a4f",
+      0.188
+     ],
+     [
+      "#f0f4f7",
+      0.184
+     ],
+     [
+      "#bc939b",
+      0.148
+     ]
+    ],
+    "average": "#96646b",
+    "accent": "#bf444a",
+    "hue": 357,
+    "saturation": 0.201,
+    "lightness": 0.489
+   }
+  },
+  "Bjork — Vulnicura": {
+   "colors": {
+    "src": "/assets/img/BjorkVulnicura.jpg",
+    "palette": [
+     [
+      "#1e1e20",
+      0.309
+     ],
+     [
+      "#4e4959",
+      0.215
+     ],
+     [
+      "#e9fe25",
+      0.186
+     ],
+     [
+      "#9083a0",
+      0.174
+     ],
+     [
+      "#f1f5c1",
+      0.116
+     ]
+    ],
+    "average": "#7a7b56",
+    "accent": "#e9fe25",
+    "hue": 66,
+    "saturation": 0.177,
+    "lightness": 0.411
+   }
+  },
+  "Black Country, New Road — For the First Time": {
+   "colors": {
+    "src": "/assets/img/Black Country, New RoadFor the First Time.jpg",
+    "palette": [
+     [
+      "#f6e9de",
+      0.461
+     ],
+     [
+      "#060502",
+      0.355
+     ],
+     [
+      "#c0c7bb",
+      0.081
+     ],
+     [
+      "#393a2f",
+      0.053
+     ],
+     [
+      "#82847d",
+      0.05
+     ]
+    ],
+    "average": "#8d877f",
+    "accent": "#f6e9de",
+    "hue": 27,
+    "saturation": 0.057,
+    "lightness": 0.525
+   }
+  },
+  "Black Country, New Road — Ants From Up There": {
+   "colors": {
+    "src": "/assets/img/Black Country, New RoadAnts From Up There.jpg",
+    "palette": [
+     [
+      "#af814e",
+      0.293
+     ],
+     [
+      "#9f6e3a",
+      0.253
+     ],
+     [
+      "#998e86",
+      0.239
+     ],
+     [
+      "#737671",
+      0.113
+     ],
+     [
+      "#b7bbb9",
+      0.102
+     ]
+    ],
+    "average": "#a08465",
+    "accent": "#af814e",
+    "hue": 32,
+    "saturation": 0.235,
+    "lightness": 0.511
+   }
+  },
+  "Black Midi — Cavalcade": {
+   "colors": {
+    "src": "/assets/img/Black MidiCavalcade.jpg",
+    "palette": [
+     [
+      "#242931",
+      0.296
+     ],
+     [
+      "#574144",
+      0.23
+     ],
+     [
+      "#224a61",
+      0.211
+     ],
+     [
+      "#6a6b80",
+      0.138
+     ],
+     [
+      "#9e594b",
+      0.125
+     ]
+    ],
+    "average": "#48444e",
+    "accent": "#9e594b",
+    "hue": 10,
+    "saturation": 0.064,
+    "lightness": 0.287
+   }
+  },
+  "Blackpink — The Album": {
+   "colors": {
+    "src": "/assets/img/BlackpinkThe Album.jpg",
+    "palette": [
+     [
+      "#170b0f",
+      0.795
+     ],
+     [
+      "#5f3d46",
+      0.086
+     ],
+     [
+      "#13080c",
+      0.066
+     ],
+     [
+      "#be8c98",
+      0.042
+     ],
+     [
+      "#0c0205",
+      0.011
+     ]
+    ],
+    "average": "#241519",
+    "accent": "#5f3d46",
+    "hue": 345,
+    "saturation": 0.268,
+    "lightness": 0.111
+   }
+  },
+  "Bloc Party — Silent Alarm": {
+   "colors": {
+    "src": "/assets/img/Bloc PartySilent Alarm.jpg",
+    "palette": [
+     [
+      "#ffffff",
+      0.668
+     ],
+     [
+      "#eae9e8",
+      0.118
+     ],
+     [
+      "#f9f7f6",
+      0.109
+     ],
+     [
+      "#d7d4d1",
+      0.084
+     ],
+     [
+      "#847974",
+      0.022
+     ]
+    ],
+    "average": "#f6f5f4",
+    "accent": "#d7d4d1",
+    "hue": 25,
+    "saturation": 0.074,
+    "lightness": 0.96
+   }
+  },
+  "Blue Oyster Cult — Tyranny and Mutation": {
+   "colors": {
+    "src": "/assets/img/Blue Oyster CultTyranny and Mutation.jpg",
+    "palette": [
+     [
+      "#11110e",
+      0.24
+     ],
+     [
+      "#aaa8a5",
+      0.214
+     ],
+     [
+      "#dbdbd8",
+      0.21
+     ],
+     [
+      "#454542",
+      0.175
+     ],
+     [
+      "#7c7977",
+      0.161
+     ]
+    ],
+    "average": "#767673",
+    "accent": "#7c7977",
+    "hue": 28,
+    "saturation": 0.016,
+    "lightness": 0.457
+   }
+  },
+  "Bon Iver — For Emma, Forever Ago": {
+   "colors": {
+    "src": "/assets/img/Bon IverFor Emma, Forever Ago.jpg",
+    "palette": [
+     [
+      "#a5a599",
+      0.337
+     ],
+     [
+      "#868678",
+      0.281
+     ],
+     [
+      "#deddd7",
+      0.162
+     ],
+     [
+      "#090908",
+      0.142
+     ],
+     [
+      "#48463d",
+      0.078
+     ]
+    ],
+    "average": "#88887e",
+    "accent": "#868678",
+    "hue": 62,
+    "saturation": 0.04,
+    "lightness": 0.514
+   }
+  },
+  "Bon Iver — Blood Bank": {
+   "colors": {
+    "src": "/assets/img/Bon IverBlood Bank.jpg",
+    "palette": [
+     [
+      "#fdfdfd",
+      0.458
+     ],
+     [
+      "#e7e6e3",
+      0.178
+     ],
+     [
+      "#141110",
+      0.151
+     ],
+     [
+      "#c5bfb9",
+      0.12
+     ],
+     [
+      "#8c7c72",
+      0.093
+     ]
+    ],
+    "average": "#c5c2c0",
+    "accent": "#8c7c72",
+    "hue": 24,
+    "saturation": 0.044,
+    "lightness": 0.762
+   }
+  },
+  "Bon Iver — i,i": {
+   "colors": {
+    "src": "/assets/img/Bon Iveri,i.jpg",
+    "palette": [
+     [
+      "#26201e",
+      0.308
+     ],
+     [
+      "#9e7e67",
+      0.209
+     ],
+     [
+      "#161011",
+      0.199
+     ],
+     [
+      "#5d493c",
+      0.146
+     ],
+     [
+      "#cabcc2",
+      0.138
+     ]
+    ],
+    "average": "#5a4c46",
+    "accent": "#9e7e67",
+    "hue": 26,
+    "saturation": 0.129,
+    "lightness": 0.314
+   }
+  },
+  "Boston — Boston": {
+   "colors": {
+    "src": "/assets/img/BostonBoston.jpg",
+    "palette": [
+     [
+      "#1a1517",
+      0.413
+     ],
+     [
+      "#2b2224",
+      0.283
+     ],
+     [
+      "#713531",
+      0.12
+     ],
+     [
+      "#c86342",
+      0.114
+     ],
+     [
+      "#518993",
+      0.071
+     ]
+    ],
+    "average": "#412e2c",
+    "accent": "#c86342",
+    "hue": 15,
+    "saturation": 0.197,
+    "lightness": 0.213
+   }
+  },
+  "Bright Eyes — I'm Wide Awake, It's Morning": {
+   "colors": {
+    "src": "/assets/img/Bright EyesI'm Wide Awake, It's Morning.jpg",
+    "palette": [
+     [
+      "#8b7e65",
+      0.319
+     ],
+     [
+      "#a59b86",
+      0.245
+     ],
+     [
+      "#dbd0c0",
+      0.163
+     ],
+     [
+      "#6c5540",
+      0.145
+     ],
+     [
+      "#eae1d5",
+      0.128
+     ]
+    ],
+    "average": "#a69985",
+    "accent": "#8b7e65",
+    "hue": 39,
+    "saturation": 0.159,
+    "lightness": 0.586
+   }
+  },
+  "Brockhampton — Roadrunner": {
+   "colors": {
+    "src": "/assets/img/BrockhamptonRoadrunner.jpg",
+    "palette": [
+     [
+      "#c0d0e0",
+      0.263
+     ],
+     [
+      "#1d3b43",
+      0.207
+     ],
+     [
+      "#157894",
+      0.195
+     ],
+     [
+      "#1f5462",
+      0.191
+     ],
+     [
+      "#439cbc",
+      0.143
+     ]
+    ],
+    "average": "#4c8193",
+    "accent": "#157894",
+    "hue": 193,
+    "saturation": 0.32,
+    "lightness": 0.438
+   }
+  },
+  "Carly Rae Jepsen — Emotion": {
+   "colors": {
+    "src": "/assets/img/Carly Rae JepsenEmotion.jpg",
+    "palette": [
+     [
+      "#0c0b0a",
+      0.519
+     ],
+     [
+      "#040404",
+      0.248
+     ],
+     [
+      "#2a2524",
+      0.119
+     ],
+     [
+      "#535656",
+      0.062
+     ],
+     [
+      "#a18982",
+      0.052
+     ]
+    ],
+    "average": "#1a1817",
+    "accent": "#2a2524",
+    "hue": 6,
+    "saturation": 0.064,
+    "lightness": 0.096
+   }
+  },
+  "Charli XCX — Vroom Vroom": {
+   "colors": {
+    "src": "/assets/img/Charli XCXVroom Vroom.jpg",
+    "palette": [
+     [
+      "#000000",
+      0.667
+     ],
+     [
+      "#08070b",
+      0.116
+     ],
+     [
+      "#14151c",
+      0.1
+     ],
+     [
+      "#2c2d39",
+      0.08
+     ],
+     [
+      "#5d5f6f",
+      0.036
+     ]
+    ],
+    "average": "#0a0a0d",
+    "accent": "#2c2d39",
+    "hue": 235,
+    "saturation": 0.129,
+    "lightness": 0.045
+   }
+  },
+  "Charli XCX — Pop 2": {
+   "colors": {
+    "src": "/assets/img/Charli XCXPop 2.jpg",
+    "palette": [
+     [
+      "#d5d4d4",
+      0.369
+     ],
+     [
+      "#e4e3e3",
+      0.262
+     ],
+     [
+      "#cac8c7",
+      0.161
+     ],
+     [
+      "#dbd9d8",
+      0.155
+     ],
+     [
+      "#eeeeed",
+      0.053
+     ]
+    ],
+    "average": "#dad8d8",
+    "accent": "#cac8c7",
+    "hue": 29,
+    "saturation": 0.023,
+    "lightness": 0.85
+   }
+  },
+  "Charli XCX — Charli": {
+   "colors": {
+    "src": "/assets/img/Charli XCXCharli.jpg",
+    "palette": [
+     [
+      "#877269",
+      0.323
+     ],
+     [
+      "#938c88",
+      0.319
+     ],
+     [
+      "#6d5952",
+      0.211
+     ],
+     [
+      "#d19c80",
+      0.111
+     ],
+     [
+      "#3e1e17",
+      0.037
+     ]
+    ],
+    "average": "#8b776e",
+    "accent": "#d19c80",
+    "hue": 21,
+    "saturation": 0.117,
+    "lightness": 0.487
+   }
+  },
+  "Charli XCX — How I'm Feeling Now": {
+   "colors": {
+    "src": "/assets/img/Charli XCXHow I'm Feeling Now.jpg",
+    "palette": [
+     [
+      "#c8bcc2",
+      0.263
+     ],
+     [
+      "#ddd2d6",
+      0.252
+     ],
+     [
+      "#b09fa3",
+      0.242
+     ],
+     [
+      "#9b7870",
+      0.198
+     ],
+     [
+      "#241a17",
+      0.045
+     ]
+    ],
+    "average": "#b7a6a8",
+    "accent": "#9b7870",
+    "hue": 10,
+    "saturation": 0.109,
+    "lightness": 0.684
+   }
+  },
+  "Charli XCX — Crash": {
+   "colors": {
+    "src": "/assets/img/Charli XCXCrash.jpg",
+    "palette": [
+     [
+      "#090907",
+      0.375
+     ],
+     [
+      "#322f28",
+      0.21
+     ],
+     [
+      "#a1b0c3",
+      0.162
+     ],
+     [
+      "#1c81b8",
+      0.158
+     ],
+     [
+      "#856755",
+      0.095
+     ]
+    ],
+    "average": "#394850",
+    "accent": "#1c81b8",
+    "hue": 201,
+    "saturation": 0.167,
+    "lightness": 0.269
+   }
+  },
+  "Cheap Trick — In Color": {
+   "colors": {
+    "src": "/assets/img/Cheap TrickIn Color.jpg",
+    "palette": [
+     [
+      "#0b0a0f",
+      0.404
+     ],
+     [
+      "#252c37",
+      0.231
+     ],
+     [
+      "#154869",
+      0.207
+     ],
+     [
+      "#53585c",
+      0.115
+     ],
+     [
+      "#968d87",
+      0.042
+     ]
+    ],
+    "average": "#212d39",
+    "accent": "#154869",
+    "hue": 203,
+    "saturation": 0.261,
+    "lightness": 0.176
+   }
+  },
+  "Cheech and Chong — Cheech and Chong": {
+   "colors": {
+    "src": "/assets/img/Cheech and ChongCheech and Chong.jpg",
+    "palette": [
+     [
+      "#fdeb02",
+      0.632
+     ],
+     [
+      "#b98121",
+      0.118
+     ],
+     [
+      "#824b35",
+      0.104
+     ],
+     [
+      "#d7be1d",
+      0.076
+     ],
+     [
+      "#929e92",
+      0.071
+     ]
+    ],
+    "average": "#dec517",
+    "accent": "#fdeb02",
+    "hue": 56,
+    "saturation": 0.813,
+    "lightness": 0.48
+   }
+  },
+  "Childish Gambino — Camp": {
+   "colors": {
+    "src": "/assets/img/Childish GambinoCamp.jpg",
+    "palette": [
+     [
+      "#030101",
+      0.35
+     ],
+     [
+      "#9c8b46",
+      0.238
+     ],
+     [
+      "#6d5621",
+      0.169
+     ],
+     [
+      "#2e1e13",
+      0.123
+     ],
+     [
+      "#cec08b",
+      0.119
+     ]
+    ],
+    "average": "#574b2a",
+    "accent": "#9c8b46",
+    "hue": 48,
+    "saturation": 0.351,
+    "lightness": 0.251
+   }
+  },
+  "Chrome Sparks — Chrome Sparks": {
+   "colors": {
+    "src": "/assets/img/Chrome SparksChrome Sparks.jpg",
+    "palette": [
+     [
+      "#eff0ef",
+      0.386
+     ],
+     [
+      "#ebeceb",
+      0.382
+     ],
+     [
+      "#e5e5e2",
+      0.197
+     ],
+     [
+      "#555351",
+      0.018
+     ],
+     [
+      "#a8a5a2",
+      0.016
+     ]
+    ],
+    "average": "#e8e8e7",
+    "accent": "#e5e5e2",
+    "hue": 53,
+    "saturation": 0.027,
+    "lightness": 0.907
+   }
+  },
+  "Cocteau Twins — Heaven or Las Vegas": {
+   "colors": {
+    "src": "/assets/img/Cocteau TwinsHeaven or Las Vegas.jpg",
+    "palette": [
+     [
+      "#422a52",
+      0.32
+     ],
+     [
+      "#d62928",
+      0.279
+     ],
+     [
+      "#663147",
+      0.167
+     ],
+     [
+      "#9c3b45",
+      0.128
+     ],
+     [
+      "#d57570",
+      0.106
+     ]
+    ],
+    "average": "#8c3546",
+    "accent": "#d62928",
+    "hue": 0,
+    "saturation": 0.452,
+    "lightness": 0.379
+   }
+  },
+  "Courtney Barnett — Sometimes I Sit and Think, and Sometimes I Just Sit": {
+   "colors": {
+    "src": "/assets/img/Courtney BarnettSometimes I Sit and Think, and Sometimes I Just Sit.jpg",
+    "palette": [
+     [
+      "#fefefe",
+      0.619
+     ],
+     [
+      "#eaebea",
+      0.156
+     ],
+     [
+      "#7b9e96",
+      0.123
+     ],
+     [
+      "#219d6a",
+      0.065
+     ],
+     [
+      "#cad1c1",
+      0.037
+     ]
+    ],
+    "average": "#dbe7e2",
+    "accent": "#7b9e96",
+    "hue": 166,
+    "saturation": 0.212,
+    "lightness": 0.882
+   }
+  },
+  "Daft Punk — Discovery": {
+   "colors": {
+    "src": "/assets/img/Daft PunkDiscovery.jpg",
+    "palette": [
+     [
+      "#000000",
+      0.713
+     ],
+     [
+      "#c2c0cc",
+      0.085
+     ],
+     [
+      "#6b6a75",
+      0.071
+     ],
+     [
+      "#130e13",
+      0.066
+     ],
+     [
+      "#352d35",
+      0.065
+     ]
+    ],
+    "average": "#1d1c1f",
+    "accent": "#c2c0cc",
+    "hue": 246,
+    "saturation": 0.046,
+    "lightness": 0.115
+   }
+  },
+  "Daft Punk — Random Access Memories (10th Anniversary Edition)": {
+   "colors": {
+    "src": "/assets/img/Daft PunkRAM.jpg",
+    "palette": [
+     [
+      "#010101",
+      0.599
+     ],
+     [
+      "#2b2f41",
+      0.145
+     ],
+     [
+      "#666c8a",
+      0.109
+     ],
+     [
+      "#b6bcd9",
+      0.083
+     ],
+     [
+      "#131620",
+      0.063
+     ]
+    ],
+    "average": "#22242d",
+    "accent": "#666c8a",
+    "hue": 229,
+    "saturation": 0.141,
+    "lightness": 0.155
+   }
+  },
+  "D'Angelo — Black Messiah": {
+   "colors": {
+    "src": "/assets/img/D'AngeloBlack Messiah.jpg",
+    "palette": [
+     [
+      "#0f0f0f",
+      0.445
+     ],
+     [
+      "#232323",
+      0.204
+     ],
+     [
+      "#404040",
+      0.181
+     ],
+     [
+      "#6d6d6d",
+      0.113
+     ],
+     [
+      "#b9b9b9",
+      0.056
+     ]
+    ],
+    "average": "#303030",
+    "accent": "#0f0f0f",
+    "hue": 0,
+    "saturation": 0,
+    "lightness": 0.19
+   }
+  },
+  "Deafheaven — New Bermuda": {
+   "colors": {
+    "src": "/assets/img/DeafheavenNew Bermuda.jpg",
+    "palette": [
+     [
+      "#16161a",
+      0.395
+     ],
+     [
+      "#1e1e24",
+      0.294
+     ],
+     [
+      "#363a41",
+      0.134
+     ],
+     [
+      "#5d636a",
+      0.109
+     ],
+     [
+      "#98a0a6",
+      0.068
+     ]
+    ],
+    "average": "#2d2f34",
+    "accent": "#5d636a",
+    "hue": 213,
+    "saturation": 0.075,
+    "lightness": 0.191
+   }
+  },
+  "Death Cab For Cutie — Transatlanticism": {
+   "colors": {
+    "src": "/assets/img/Death Cab For CutieTransatlanticism.jpg",
+    "palette": [
+     [
+      "#fcca79",
+      0.314
+     ],
+     [
+      "#f7c16a",
+      0.281
+     ],
+     [
+      "#211409",
+      0.241
+     ],
+     [
+      "#832b1d",
+      0.109
+     ],
+     [
+      "#c6944e",
+      0.055
+     ]
+    ],
+    "average": "#b6874d",
+    "accent": "#f7c16a",
+    "hue": 37,
+    "saturation": 0.417,
+    "lightness": 0.508
+   }
+  },
+  "Earl Sweatshirt — Doris": {
+   "colors": {
+    "src": "/assets/img/Earl SweatshirtDoris.jpg",
+    "palette": [
+     [
+      "#dcd6d6",
+      0.274
+     ],
+     [
+      "#c6bfaf",
+      0.205
+     ],
+     [
+      "#a19b93",
+      0.189
+     ],
+     [
+      "#363435",
+      0.188
+     ],
+     [
+      "#77736d",
+      0.143
+     ]
+    ],
+    "average": "#9f9a94",
+    "accent": "#c6bfaf",
+    "hue": 43,
+    "saturation": 0.053,
+    "lightness": 0.601
+   }
+  },
+  "Earl Sweatshirt — I Don't Like Shit, I Don't Go Outside": {
+   "colors": {
+    "src": "/assets/img/Earl Sweatshirt I Don't Like Shit, I Don't Go Outside.jpg",
+    "palette": [
+     [
+      "#0e0f13",
+      0.781
+     ],
+     [
+      "#111314",
+      0.152
+     ],
+     [
+      "#636364",
+      0.027
+     ],
+     [
+      "#373839",
+      0.023
+     ],
+     [
+      "#06060a",
+      0.016
+     ]
+    ],
+    "average": "#121316",
+    "accent": "#0e0f13",
+    "hue": 227,
+    "saturation": 0.106,
+    "lightness": 0.078
+   }
+  },
+  "Father John Misty — Real Love Baby / Rejected Pop Song": {
+   "colors": {
+    "src": "/assets/img/Father John MistyReal Love Baby Rejected Pop Song.jpg",
+    "palette": [
+     [
+      "#92a7d2",
+      0.32
+     ],
+     [
+      "#c1bbe0",
+      0.248
+     ],
+     [
+      "#5e96cf",
+      0.16
+     ],
+     [
+      "#dfaad1",
+      0.15
+     ],
+     [
+      "#bcbca5",
+      0.122
+     ]
+    ],
+    "average": "#a6accf",
+    "accent": "#5e96cf",
+    "hue": 210,
+    "saturation": 0.302,
+    "lightness": 0.732
+   }
+  },
+  "Father John Misty — Pure Comedy": {
+   "colors": {
+    "src": "/assets/img/Father John MistyPure Comedy.jpg",
+    "palette": [
+     [
+      "#afa9a4",
+      0.346
+     ],
+     [
+      "#d5cfc8",
+      0.219
+     ],
+     [
+      "#162950",
+      0.199
+     ],
+     [
+      "#7e7a7a",
+      0.149
+     ],
+     [
+      "#234b95",
+      0.087
+     ]
+    ],
+    "average": "#858993",
+    "accent": "#234b95",
+    "hue": 219,
+    "saturation": 0.062,
+    "lightness": 0.55
+   }
+  },
+  "Fiona Apple — Tidal": {
+   "colors": {
+    "src": "/assets/img/Fiona AppleTidal.jpg",
+    "palette": [
+     [
+      "#f4ece9",
+      0.336
+     ],
+     [
+      "#fcf7f4",
+      0.303
+     ],
+     [
+      "#e7dad6",
+      0.2
+     ],
+     [
+      "#d0b6ae",
+      0.125
+     ],
+     [
+      "#867673",
+      0.037
+     ]
+    ],
+    "average": "#ebe1dd",
+    "accent": "#d0b6ae",
+    "hue": 14,
+    "saturation": 0.271,
+    "lightness": 0.894
+   }
+  },
+  "Fiona Apple — The Idler Wheel": {
+   "colors": {
+    "src": "/assets/img/Fiona AppleThe Idler Wheel.jpg",
+    "palette": [
+     [
+      "#968160",
+      0.304
+     ],
+     [
+      "#c0ab85",
+      0.246
+     ],
+     [
+      "#e3cdac",
+      0.215
+     ],
+     [
+      "#715f45",
+      0.178
+     ],
+     [
+      "#af4d3d",
+      0.057
+     ]
+    ],
+    "average": "#ac9372",
+    "accent": "#968160",
+    "hue": 37,
+    "saturation": 0.257,
+    "lightness": 0.562
+   }
+  },
+  "Fiona Apple — Fetch the Bolt Cutters": {
+   "colors": {
+    "src": "/assets/img/Fiona AppleFetch the Bolt Cutters.jpg",
+    "palette": [
+     [
+      "#191919",
+      0.403
+     ],
+     [
+      "#0e0f0e",
+      0.288
+     ],
+     [
+      "#353031",
+      0.132
+     ],
+     [
+      "#5e5654",
+      0.124
+     ],
+     [
+      "#bcbcbb",
+      0.053
+     ]
+    ],
+    "average": "#2b2929",
+    "accent": "#5e5654",
+    "hue": 8,
+    "saturation": 0.021,
+    "lightness": 0.164
+   }
+  },
+  "FKA Twigs — LP1": {
+   "colors": {
+    "src": "/assets/img/FKA TwigsLP1.jpg",
+    "palette": [
+     [
+      "#52b7d5",
+      0.458
+     ],
+     [
+      "#161320",
+      0.174
+     ],
+     [
+      "#5d4246",
+      0.171
+     ],
+     [
+      "#cfc3d2",
+      0.1
+     ],
+     [
+      "#9b7889",
+      0.096
+     ]
+    ],
+    "average": "#5d8196",
+    "accent": "#52b7d5",
+    "hue": 194,
+    "saturation": 0.234,
+    "lightness": 0.475
+   }
+  },
+  "FKA Twigs — Magdalene": {
+   "colors": {
+    "src": "/assets/img/FKA TwigsMagdalene.jpg",
+    "palette": [
+     [
+      "#a9856d",
+      0.278
+     ],
+     [
+      "#cd6036",
+      0.245
+     ],
+     [
+      "#b18e77",
+      0.238
+     ],
+     [
+      "#882e21",
+      0.139
+     ],
+     [
+      "#2e1313",
+      0.1
+     ]
+    ],
+    "average": "#a3664e",
+    "accent": "#cd6036",
+    "hue": 16,
+    "saturation": 0.35,
+    "lightness": 0.473
+   }
+  },
+  "Flume — Flume": {
+   "colors": {
+    "src": "/assets/img/FlumeFlume.jpg",
+    "palette": [
+     [
+      "#19202a",
+      0.275
+     ],
+     [
+      "#020203",
+      0.271
+     ],
+     [
+      "#0b0e16",
+      0.266
+     ],
+     [
+      "#393f4c",
+      0.135
+     ],
+     [
+      "#89788a",
+      0.053
+     ]
+    ],
+    "average": "#191c24",
+    "accent": "#19202a",
+    "hue": 216,
+    "saturation": 0.176,
+    "lightness": 0.12
+   }
+  },
+  "Flume — Skin": {
+   "colors": {
+    "src": "/assets/img/FlumeSkin.jpg",
+    "palette": [
+     [
+      "#d9b2e4",
+      0.43
+     ],
+     [
+      "#e99fc6",
+      0.237
+     ],
+     [
+      "#d4708e",
+      0.138
+     ],
+     [
+      "#443b76",
+      0.119
+     ],
+     [
+      "#8271b1",
+      0.075
+     ]
+    ],
+    "average": "#c491c0",
+    "accent": "#d4708e",
+    "hue": 342,
+    "saturation": 0.3,
+    "lightness": 0.67
+   }
+  },
+  "Frank Ocean — Blonde": {
+   "colors": {
+    "src": "/assets/img/Frank OceanBlonde.jpg",
+    "palette": [
+     [
+      "#000000",
+      0.655
+     ],
+     [
+      "#60666d",
+      0.145
+     ],
+     [
+      "#98a0a9",
+      0.078
+     ],
+     [
+      "#101214",
+      0.066
+     ],
+     [
+      "#2f3236",
+      0.056
+     ]
+    ],
+    "average": "#1e2022",
+    "accent": "#60666d",
+    "hue": 212,
+    "saturation": 0.062,
+    "lightness": 0.124
+   }
+  },
+  "Frank Ocean — Cayendo": {
+   "colors": {
+    "src": "/assets/img/Frank OceanCayendo.jpg",
+    "palette": [
+     [
+      "#010101",
+      0.743
+     ],
+     [
+      "#ebebec",
+      0.171
+     ],
+     [
+      "#000000",
+      0.033
+     ],
+     [
+      "#858ea3",
+      0.032
+     ],
+     [
+      "#3a3a3a",
+      0.021
+     ]
+    ],
+    "average": "#2f2f30",
+    "accent": "#ebebec",
+    "hue": 276,
+    "saturation": 0.011,
+    "lightness": 0.185
+   }
+  },
+  "Frank Ocean — Dear April": {
+   "colors": {
+    "src": "/assets/img/Frank OceanDear April.jpg",
+    "palette": [
+     [
+      "#000000",
+      0.776
+     ],
+     [
+      "#eaeaeb",
+      0.165
+     ],
+     [
+      "#ada58c",
+      0.032
+     ],
+     [
+      "#606060",
+      0.013
+     ],
+     [
+      "#292929",
+      0.013
+     ]
+    ],
+    "average": "#2e2e2d",
+    "accent": "#eaeaeb",
+    "hue": 229,
+    "saturation": 0.011,
+    "lightness": 0.18
+   }
+  },
+  "Frank Ocean — Endless": {
+   "colors": {
+    "src": "/assets/img/Frank OceanEndless.jpg",
+    "palette": [
+     [
+      "#ececec",
+      0.456
+     ],
+     [
+      "#96aabb",
+      0.224
+     ],
+     [
+      "#c3d0d3",
+      0.128
+     ],
+     [
+      "#5d5e5e",
+      0.109
+     ],
+     [
+      "#202020",
+      0.083
+     ]
+    ],
+    "average": "#b3b9bd",
+    "accent": "#96aabb",
+    "hue": 208,
+    "saturation": 0.073,
+    "lightness": 0.722
+   }
+  },
+  "Frank Sinatra — Love is a Kick": {
+   "colors": {
+    "src": "/assets/img/Frank SinatraLove is a Kick.jpg",
+    "palette": [
+     [
+      "#9eb1b0",
+      0.392
+     ],
+     [
+      "#372f2a",
+      0.244
+     ],
+     [
+      "#6e4541",
+      0.19
+     ],
+     [
+      "#b06b53",
+      0.108
+     ],
+     [
+      "#777871",
+      0.066
+     ]
+    ],
+    "average": "#7b716c",
+    "accent": "#b06b53",
+    "hue": 16,
+    "saturation": 0.066,
+    "lightness": 0.453
+   }
+  },
+  "Frank Sinatra — Songs for Swingin' Lovers!": {
+   "colors": {
+    "src": "/assets/img/Frank SinatraSongs for Swingin' Lovers!.jpg",
+    "palette": [
+     [
+      "#7a320b",
+      0.51
+     ],
+     [
+      "#a46d0f",
+      0.188
+     ],
+     [
+      "#281d1e",
+      0.124
+     ],
+     [
+      "#895d45",
+      0.102
+     ],
+     [
+      "#b79775",
+      0.076
+     ]
+    ],
+    "average": "#7e471c",
+    "accent": "#7a320b",
+    "hue": 21,
+    "saturation": 0.633,
+    "lightness": 0.303
+   }
+  },
+  "Frank Sinatra — This is Sinatra!": {
+   "colors": {
+    "src": "/assets/img/Frank SinatraThis is Sinatra!.jpg",
+    "palette": [
+     [
+      "#381d1f",
+      0.285
+     ],
+     [
+      "#110a0a",
+      0.261
+     ],
+     [
+      "#a96c5e",
+      0.196
+     ],
+     [
+      "#773a34",
+      0.165
+     ],
+     [
+      "#dcbeb4",
+      0.093
+     ]
+    ],
+    "average": "#5e3b37",
+    "accent": "#a96c5e",
+    "hue": 11,
+    "saturation": 0.26,
+    "lightness": 0.292
+   }
+  },
+  "Gorillaz — Gorillaz": {
+   "colors": {
+    "src": "/assets/img/GorillazGorillaz.jpg",
+    "palette": [
+     [
+      "#ffffff",
+      0.62
+     ],
+     [
+      "#212f1c",
+      0.168
+     ],
+     [
+      "#4d6642",
+      0.14
+     ],
+     [
+      "#a79a87",
+      0.048
+     ],
+     [
+      "#e4dcd9",
+      0.024
+     ]
+    ],
+    "average": "#bcc1b7",
+    "accent": "#4d6642",
+    "hue": 101,
+    "saturation": 0.069,
+    "lightness": 0.738
+   }
+  },
+  "Gorillaz — Demon Days": {
+   "colors": {
+    "src": "/assets/img/GorillazDemon Days.jpg",
+    "palette": [
+     [
+      "#fbfbfb",
+      0.298
+     ],
+     [
+      "#020d1b",
+      0.257
+     ],
+     [
+      "#685858",
+      0.187
+     ],
+     [
+      "#3b2e2f",
+      0.139
+     ],
+     [
+      "#9ea0a3",
+      0.119
+     ]
+    ],
+    "average": "#7a787c",
+    "accent": "#020d1b",
+    "hue": 213,
+    "saturation": 0.016,
+    "lightness": 0.479
+   }
+  },
+  "Gorillaz — Plastic Beach": {
+   "colors": {
+    "src": "/assets/img/GorillazPlastic Beach.jpg",
+    "palette": [
+     [
+      "#b1b4bf",
+      0.347
+     ],
+     [
+      "#2c2e48",
+      0.197
+     ],
+     [
+      "#4c4d66",
+      0.186
+     ],
+     [
+      "#352322",
+      0.152
+     ],
+     [
+      "#7b7a88",
+      0.118
+     ]
+    ],
+    "average": "#6b6979",
+    "accent": "#2c2e48",
+    "hue": 235,
+    "saturation": 0.067,
+    "lightness": 0.443
+   }
+  },
+  "Gorillaz — Humanz": {
+   "colors": {
+    "src": "/assets/img/GorillazHumanz.jpg",
+    "palette": [
+     [
+      "#14130e",
+      0.397
+     ],
+     [
+      "#2c2720",
+      0.178
+     ],
+     [
+      "#62403b",
+      0.156
+     ],
+     [
+      "#798567",
+      0.141
+     ],
+     [
+      "#c1af8d",
+      0.128
+     ]
+    ],
+    "average": "#494235",
+    "accent": "#c1af8d",
+    "hue": 39,
+    "saturation": 0.156,
+    "lightness": 0.248
+   }
+  },
+  "Hall and Oates — Voices": {
+   "colors": {
+    "src": "/assets/img/Hall and OatesVoices.jpg",
+    "palette": [
+     [
+      "#c4bfaf",
+      0.349
+     ],
+     [
+      "#101110",
+      0.197
+     ],
+     [
+      "#a2a094",
+      0.191
+     ],
+     [
+      "#595a54",
+      0.137
+     ],
+     [
+      "#ddd7c4",
+      0.126
+     ]
+    ],
+    "average": "#8f8c81",
+    "accent": "#c4bfaf",
+    "hue": 46,
+    "saturation": 0.058,
+    "lightness": 0.532
+   }
+  },
+  "Harry Styles — Harry's House": {
+   "colors": {
+    "src": "/assets/img/Harry's House.jpg",
+    "palette": [
+     [
+      "#deceb3",
+      0.329
+     ],
+     [
+      "#ba9568",
+      0.276
+     ],
+     [
+      "#cdb592",
+      0.17
+     ],
+     [
+      "#e9e0ce",
+      0.157
+     ],
+     [
+      "#604137",
+      0.068
+     ]
+    ],
+    "average": "#cab395",
+    "accent": "#ba9568",
+    "hue": 32,
+    "saturation": 0.338,
+    "lightness": 0.688
+   }
+  },
+  "Her's — Songs of Her's": {
+   "colors": {
+    "src": "/assets/img/songsofhers.jpg",
+    "palette": [
+     [
+      "#66294e",
+      0.34
+     ],
+     [
+      "#952363",
+      0.324
+     ],
+     [
+      "#2e2137",
+      0.194
+     ],
+     [
+      "#b095b1",
+      0.083
+     ],
+     [
+      "#8f607b",
+      0.059
+     ]
+    ],
+    "average": "#73325b",
+    "accent": "#952363",
+    "hue": 327,
+    "saturation": 0.398,
+    "lightness": 0.323
+   }
+  },
+  "Her's — Invitation to Her's": {
+   "colors": {
+    "src": "/assets/img/invitationtohers.jpg",
+    "palette": [
+     [
+      "#111611",
+      0.555
+     ],
+     [
+      "#3d3f29",
+      0.138
+     ],
+     [
+      "#626346",
+      0.129
+     ],
+     [
+      "#1a221a",
+      0.109
+     ],
+     [
+      "#99847e",
+      0.07
+     ]
+    ],
+    "average": "#2c2f24",
+    "accent": "#626346",
+    "hue": 63,
+    "saturation": 0.136,
+    "lightness": 0.161
+   }
+  },
+  "Herb Albert and the Tijuana Brass — What Now My Love": {
+   "colors": {
+    "src": "/assets/img/Herb Albert and the Tijuana BrassWhat Now My Love.jpg",
+    "palette": [
+     [
+      "#775b3d",
+      0.413
+     ],
+     [
+      "#3d2b21",
+      0.313
+     ],
+     [
+      "#c1a241",
+      0.12
+     ],
+     [
+      "#a99588",
+      0.109
+     ],
+     [
+      "#d5cbb7",
+      0.045
+     ]
+    ],
+    "average": "#776042",
+    "accent": "#c1a241",
+    "hue": 45,
+    "saturation": 0.285,
+    "lightness": 0.364
+   }
+  },
+  "Huey Lewis and the News — Sports": {
+   "colors": {
+    "src": "/assets/img/Huey Lewis and the NewsSports.jpg",
+    "palette": [
+     [
+      "#291d1b",
+      0.266
+     ],
+     [
+      "#77563e",
+      0.201
+     ],
+     [
+      "#4e392a",
+      0.191
+     ],
+     [
+      "#f0eadb",
+      0.175
+     ],
+     [
+      "#b68164",
+      0.166
+     ]
+    ],
+    "average": "#7a6253",
+    "accent": "#b68164",
+    "hue": 21,
+    "saturation": 0.192,
+    "lightness": 0.401
+   }
+  },
+  "I the Mighty — Satori / Karma Never Sleeps": {
+   "colors": {
+    "src": "/assets/img/I the MightySatori Karma Never Sleeps.jpg",
+    "palette": [
+     [
+      "#442518",
+      0.293
+     ],
+     [
+      "#b3c092",
+      0.191
+     ],
+     [
+      "#7e8f7b",
+      0.182
+     ],
+     [
+      "#94aa8c",
+      0.171
+     ],
+     [
+      "#6e5339",
+      0.163
+     ]
+    ],
+    "average": "#78745a",
+    "accent": "#6e5339",
+    "hue": 29,
+    "saturation": 0.142,
+    "lightness": 0.413
+   }
+  },
+  "I the Mighty — Connector": {
+   "colors": {
+    "src": "/assets/img/I the MightyConnector.jpg",
+    "palette": [
+     [
+      "#1a1a1c",
+      0.545
+     ],
+     [
+      "#5f4a35",
+      0.274
+     ],
+     [
+      "#7d5e40",
+      0.093
+     ],
+     [
+      "#413331",
+      0.054
+     ],
+     [
+      "#161718",
+      0.034
+     ]
+    ],
+    "average": "#382f27",
+    "accent": "#7d5e40",
+    "hue": 30,
+    "saturation": 0.173,
+    "lightness": 0.187
+   }
+  },
+  "Interpol — Turn on the Bright Lights": {
+   "colors": {
+    "src": "/assets/img/InterpolTurn on the Bright Lights.jpg",
+    "palette": [
+     [
+      "#010000",
+      0.706
+     ],
+     [
+      "#f2150a",
+      0.126
+     ],
+     [
+      "#a90504",
+      0.095
+     ],
+     [
+      "#260a09",
+      0.043
+     ],
+     [
+      "#601111",
+      0.03
+     ]
+    ],
+    "average": "#340403",
+    "accent": "#f2150a",
+    "hue": 3,
+    "saturation": 0.9,
+    "lightness": 0.106
+   }
+  },
+  "J Dilla — Donuts": {
+   "colors": {
+    "src": "/assets/img/J DillaDonuts.jpg",
+    "palette": [
+     [
+      "#150f0e",
+      0.336
+     ],
+     [
+      "#040303",
+      0.253
+     ],
+     [
+      "#3a2b24",
+      0.202
+     ],
+     [
+      "#726a5d",
+      0.128
+     ],
+     [
+      "#b6b4ab",
+      0.082
+     ]
+    ],
+    "average": "#312b27",
+    "accent": "#3a2b24",
+    "hue": 19,
+    "saturation": 0.117,
+    "lightness": 0.172
+   }
+  },
+  "Jamie XX — idontknow": {
+   "colors": {
+    "src": "/assets/img/Jamie XXidontknow.jpg",
+    "palette": [
+     [
+      "#505254",
+      0.413
+     ],
+     [
+      "#020303",
+      0.264
+     ],
+     [
+      "#616567",
+      0.168
+     ],
+     [
+      "#3b3c3d",
+      0.099
+     ],
+     [
+      "#e9ebef",
+      0.056
+     ]
+    ],
+    "average": "#454648",
+    "accent": "#616567",
+    "hue": 207,
+    "saturation": 0.022,
+    "lightness": 0.277
+   }
+  },
+  "Japanese Breakfast — Psychopomp": {
+   "colors": {
+    "src": "/assets/img/Japanese BreakfastPsychopomp.jpg",
+    "palette": [
+     [
+      "#71afc1",
+      0.352
+     ],
+     [
+      "#bad0d2",
+      0.184
+     ],
+     [
+      "#1f101f",
+      0.168
+     ],
+     [
+      "#494650",
+      0.163
+     ],
+     [
+      "#7e8685",
+      0.134
+     ]
+    ],
+    "average": "#6c848f",
+    "accent": "#71afc1",
+    "hue": 194,
+    "saturation": 0.138,
+    "lightness": 0.491
+   }
+  },
+  "Japanese Breakfast — Soft Softs from Another Planet": {
+   "colors": {
+    "src": "/assets/img/Japanese BreakfastSoft Softs from Another Planet.jpg",
+    "palette": [
+     [
+      "#101c25",
+      0.579
+     ],
+     [
+      "#b34328",
+      0.141
+     ],
+     [
+      "#5d2c26",
+      0.126
+     ],
+     [
+      "#d58338",
+      0.125
+     ],
+     [
+      "#444e50",
+      0.029
+     ]
+    ],
+    "average": "#4b3229",
+    "accent": "#d58338",
+    "hue": 29,
+    "saturation": 0.29,
+    "lightness": 0.227
+   }
+  },
+  "Japanese Breakfast — Spotify Singles": {
+   "colors": {
+    "src": "/assets/img/Japanese BreakfastSpotify Singles.jpg",
+    "palette": [
+     [
+      "#4f927f",
+      0.556
+     ],
+     [
+      "#f3d08e",
+      0.165
+     ],
+     [
+      "#80b1d8",
+      0.145
+     ],
+     [
+      "#478c7a",
+      0.097
+     ],
+     [
+      "#f5713e",
+      0.037
+     ]
+    ],
+    "average": "#779f8b",
+    "accent": "#4f927f",
+    "hue": 163,
+    "saturation": 0.173,
+    "lightness": 0.545
+   }
+  },
+  "Japanese Breakfast — 2042 / Posing in Bondage": {
+   "colors": {
+    "src": "/assets/img/Japanese Breakfast2042 Posing in Bondage.jpg",
+    "palette": [
+     [
+      "#614e2b",
+      0.399
+     ],
+     [
+      "#543922",
+      0.203
+     ],
+     [
+      "#b35628",
+      0.146
+     ],
+     [
+      "#874325",
+      0.141
+     ],
+     [
+      "#de6528",
+      0.111
+     ]
+    ],
+    "average": "#7d4c28",
+    "accent": "#de6528",
+    "hue": 20,
+    "saturation": 0.519,
+    "lightness": 0.324
+   }
+  },
+  "Japanese Breakfast — Bumper - pop songs 2020": {
+   "colors": {
+    "src": "/assets/img/Japanese BreakfastBumper - pop songs 2020.jpg",
+    "palette": [
+     [
+      "#fafaf8",
+      0.396
+     ],
+     [
+      "#0c6297",
+      0.179
+     ],
+     [
+      "#eac65d",
+      0.169
+     ],
+     [
+      "#735f59",
+      0.135
+     ],
+     [
+      "#b1bcb5",
+      0.122
+     ]
+    ],
+    "average": "#b2baaf",
+    "accent": "#0c6297",
+    "hue": 203,
+    "saturation": 0.072,
+    "lightness": 0.708
+   }
+  },
+  "Japanese Breakfast — Jubilee": {
+   "colors": {
+    "src": "/assets/img/Japanese BreakfastJubilee.jpg",
+    "palette": [
+     [
+      "#ece0c2",
+      0.262
+     ],
+     [
+      "#f2ecda",
+      0.262
+     ],
+     [
+      "#c0924b",
+      0.228
+     ],
+     [
+      "#dbc48c",
+      0.173
+     ],
+     [
+      "#755e44",
+      0.075
+     ]
+    ],
+    "average": "#d8c39a",
+    "accent": "#c0924b",
+    "hue": 37,
+    "saturation": 0.439,
+    "lightness": 0.726
+   }
+  },
+  "Japanese Breakfast — Sable": {
+   "colors": {
+    "src": "/assets/img/Japanese BreakfastSable.jpg",
+    "palette": [
+     [
+      "#7ddade",
+      0.461
+     ],
+     [
+      "#f5893c",
+      0.23
+     ],
+     [
+      "#a7e2eb",
+      0.144
+     ],
+     [
+      "#e29490",
+      0.116
+     ],
+     [
+      "#f3fafa",
+      0.049
+     ]
+    ],
+    "average": "#b0c2b3",
+    "accent": "#f5893c",
+    "hue": 25,
+    "saturation": 0.127,
+    "lightness": 0.726
+   }
+  },
+  "Jay Som — I Think You're Alright / Rush": {
+   "colors": {
+    "src": "/assets/img/Jay SomI Think You're Alright Rush.jpg",
+    "palette": [
+     [
+      "#e8d42b",
+      0.422
+     ],
+     [
+      "#ebdb2b",
+      0.254
+     ],
+     [
+      "#3b392e",
+      0.134
+     ],
+     [
+      "#72766a",
+      0.125
+     ],
+     [
+      "#ac9f34",
+      0.064
+     ]
+    ],
+    "average": "#bfb234",
+    "accent": "#e8d42b",
+    "hue": 54,
+    "saturation": 0.574,
+    "lightness": 0.475
+   }
+  },
+  "Jay Som — Pirouette / O.K., Meet Me Underwater": {
+   "colors": {
+    "src": "/assets/img/Jay SomPirouette O.K., Meet Me Underwater.jpg",
+    "palette": [
+     [
+      "#fdfdf5",
+      0.342
+     ],
+     [
+      "#403f1b",
+      0.208
+     ],
+     [
+      "#e4e13b",
+      0.186
+     ],
+     [
+      "#efeeab",
+      0.165
+     ],
+     [
+      "#878655",
+      0.099
+     ]
+    ],
+    "average": "#c3c289",
+    "accent": "#e4e13b",
+    "hue": 59,
+    "saturation": 0.325,
+    "lightness": 0.651
+   }
+  },
+  "Jay Som — Turn Into": {
+   "colors": {
+    "src": "/assets/img/Jay SomTurn Into.jpg",
+    "palette": [
+     [
+      "#d0ede6",
+      0.365
+     ],
+     [
+      "#b56e83",
+      0.197
+     ],
+     [
+      "#282929",
+      0.184
+     ],
+     [
+      "#745450",
+      0.174
+     ],
+     [
+      "#be9fbb",
+      0.079
+     ]
+    ],
+    "average": "#9a8f92",
+    "accent": "#b56e83",
+    "hue": 342,
+    "saturation": 0.053,
+    "lightness": 0.583
+   }
+  },
+  "Jay Som — Everybody Works": {
+   "colors": {
+    "src": "/assets/img/Jay SomEverybody Works.jpg",
+    "palette": [
+     [
+      "#f0f1ef",
+      0.273
+     ],
+     [
+      "#18ace1",
+      0.24
+     ],
+     [
+      "#285348",
+      0.185
+     ],
+     [
+      "#d7714e",
+      0.167
+     ],
+     [
+      "#8fcddf",
+      0.134
+     ]
+    ],
+    "average": "#86a9af",
+    "accent": "#18ace1",
+    "hue": 196,
+    "saturation": 0.208,
+    "lightness": 0.606
+   }
+  },
+  "Jeff Buckley — Grace": {
+   "colors": {
+    "src": "/assets/img/Jeff BuckleyGrace.jpg",
+    "palette": [
+     [
+      "#080203",
+      0.477
+     ],
+     [
+      "#603325",
+      0.159
+     ],
+     [
+      "#a3756c",
+      0.128
+     ],
+     [
+      "#09143b",
+      0.127
+     ],
+     [
+      "#f1dcd4",
+      0.109
+     ]
+    ],
+    "average": "#443334",
+    "accent": "#603325",
+    "hue": 14,
+    "saturation": 0.142,
+    "lightness": 0.232
+   }
+  },
+  "Jeff Buckley — You and I": {
+   "colors": {
+    "src": "/assets/img/Jeff BuckleyYou and I.jpg",
+    "palette": [
+     [
+      "#020202",
+      0.478
+     ],
+     [
+      "#37251e",
+      0.172
+     ],
+     [
+      "#17100d",
+      0.159
+     ],
+     [
+      "#60463b",
+      0.152
+     ],
+     [
+      "#a18e86",
+      0.038
+     ]
+    ],
+    "average": "#231a16",
+    "accent": "#60463b",
+    "hue": 18,
+    "saturation": 0.223,
+    "lightness": 0.113
+   }
+  },
+  "Kendrick Lamar — good kid, m.A.A.D city": {
+   "colors": {
+    "src": "/assets/img/Kendrick Lamargood kid, m.A.A.D city.jpg",
+    "palette": [
+     [
+      "#506e6e",
+      0.396
+     ],
+     [
+      "#dadbdb",
+      0.201
+     ],
+     [
+      "#558ead",
+      0.184
+     ],
+     [
+      "#2d2f3b",
+      0.153
+     ],
+     [
+      "#acb2b2",
+      0.067
+     ]
+    ],
+    "average": "#6d858c",
+    "accent": "#558ead",
+    "hue": 201,
+    "saturation": 0.125,
+    "lightness": 0.489
+   }
+  },
+  "Kendrick Lamar — To Pimp a Butterfly": {
+   "colors": {
+    "src": "/assets/img/Kendrick LamarTo Pimp a Butterfly.jpg",
+    "palette": [
+     [
+      "#b6b5b5",
+      0.29
+     ],
+     [
+      "#393736",
+      0.246
+     ],
+     [
+      "#e9e9ea",
+      0.21
+     ],
+     [
+      "#686565",
+      0.133
+     ],
+     [
+      "#8e8c8c",
+      0.122
+     ]
+    ],
+    "average": "#939191",
+    "accent": "#393736",
+    "hue": 16,
+    "saturation": 0.008,
+    "lightness": 0.573
+   }
+  },
+  "Kendrick Lamar — untitled. unmastered.": {
+   "colors": {
+    "src": "/assets/img/Kendrick Lamaruntitled unmastered.jpg",
+    "palette": [
+     [
+      "#3b3b01",
+      0.461
+     ],
+     [
+      "#353402",
+      0.394
+     ],
+     [
+      "#303102",
+      0.12
+     ],
+     [
+      "#525323",
+      0.018
+     ],
+     [
+      "#88896d",
+      0.008
+     ]
+    ],
+    "average": "#383803",
+    "accent": "#3b3b01",
+    "hue": 60,
+    "saturation": 0.898,
+    "lightness": 0.116
+   }
+  },
+  "Kendrick Lamar — DAMN.": {
+   "colors": {
+    "src": "/assets/img/Kendrick LamarDAMN.jpg",
+    "palette": [
+     [
+      "#75414e",
+      0.324
+     ],
+     [
+      "#dcddea",
+      0.291
+     ],
+     [
+      "#3f2a33",
+      0.201
+     ],
+     [
+      "#b7b2be",
+      0.101
+     ],
+     [
+      "#c11c21",
+      0.083
+     ]
+    ],
+    "average": "#95727d",
+    "accent": "#c11c21",
+    "hue": 358,
+    "saturation": 0.142,
+    "lightness": 0.516
+   }
+  },
+  "Kendrick Lamar — Mr. Morale & the Big Steppers": {
+   "colors": {
+    "src": "/assets/img/Kendrick LamarMorale.jpg",
+    "palette": [
+     [
+      "#827662",
+      0.245
+     ],
+     [
+      "#674326",
+      0.215
+     ],
+     [
+      "#442c1b",
+      0.199
+     ],
+     [
+      "#131313",
+      0.182
+     ],
+     [
+      "#b2b1a1",
+      0.159
+     ]
+    ],
+    "average": "#635442",
+    "accent": "#674326",
+    "hue": 26,
+    "saturation": 0.199,
+    "lightness": 0.325
+   }
+  },
+  "Kero Kero Bonito — Intro Bonito": {
+   "colors": {
+    "src": "/assets/img/KKBIntro Bonito.jpg",
+    "palette": [
+     [
+      "#ec43a5",
+      0.665
+     ],
+     [
+      "#f9faf9",
+      0.184
+     ],
+     [
+      "#764661",
+      0.063
+     ],
+     [
+      "#a7a6a6",
+      0.056
+     ],
+     [
+      "#f648ae",
+      0.031
+     ]
+    ],
+    "average": "#e46ab1",
+    "accent": "#ec43a5",
+    "hue": 325,
+    "saturation": 0.689,
+    "lightness": 0.655
+   }
+  },
+  "Kero Kero Bonito — Flamingo": {
+   "colors": {
+    "src": "/assets/img/Kero Kero BonitoFlamingo.jpg",
+    "palette": [
+     [
+      "#ed43a6",
+      0.823
+     ],
+     [
+      "#5f2241",
+      0.061
+     ],
+     [
+      "#a94177",
+      0.05
+     ],
+     [
+      "#f647ad",
+      0.038
+     ],
+     [
+      "#f291b1",
+      0.027
+     ]
+    ],
+    "average": "#e1439e",
+    "accent": "#ed43a6",
+    "hue": 325,
+    "saturation": 0.725,
+    "lightness": 0.573
+   }
+  },
+  "Kero Kero Bonito — Bonito Generation": {
+   "colors": {
+    "src": "/assets/img/Kero Kero BonitoGraduation.jpg",
+    "palette": [
+     [
+      "#fcef1b",
+      0.419
+     ],
+     [
+      "#15bace",
+      0.241
+     ],
+     [
+      "#e0bfbf",
+      0.146
+     ],
+     [
+      "#313940",
+      0.129
+     ],
+     [
+      "#beca69",
+      0.065
+     ]
+    ],
+    "average": "#a2c268",
+    "accent": "#fcef1b",
+    "hue": 57,
+    "saturation": 0.421,
+    "lightness": 0.584
+   }
+  },
+  "Kero Kero Bonito — TOTEP": {
+   "colors": {
+    "src": "/assets/img/Kero Kero BonitoTOTEP.jpg",
+    "palette": [
+     [
+      "#141319",
+      0.409
+     ],
+     [
+      "#7f8386",
+      0.174
+     ],
+     [
+      "#555966",
+      0.17
+     ],
+     [
+      "#2f3148",
+      0.148
+     ],
+     [
+      "#b6adaa",
+      0.099
+     ]
+    ],
+    "average": "#46464e",
+    "accent": "#2f3148",
+    "hue": 235,
+    "saturation": 0.059,
+    "lightness": 0.29
+   }
+  },
+  "Kero Kero Bonito — Swimming / The Open Road": {
+   "colors": {
+    "src": "/assets/img/Kero Kero BonitoSwimming The Open Road.jpg",
+    "palette": [
+     [
+      "#d4f0fa",
+      0.262
+     ],
+     [
+      "#443132",
+      0.211
+     ],
+     [
+      "#6f545c",
+      0.205
+     ],
+     [
+      "#98d1e9",
+      0.204
+     ],
+     [
+      "#8c849d",
+      0.119
+     ]
+    ],
+    "average": "#8c95a1",
+    "accent": "#98d1e9",
+    "hue": 198,
+    "saturation": 0.1,
+    "lightness": 0.591
+   }
+  },
+  "Kero Kero Bonito — Time 'n' Place": {
+   "colors": {
+    "src": "/assets/img/Kero Kero BonitoTime 'n' Place.jpg",
+    "palette": [
+     [
+      "#86919d",
+      0.319
+     ],
+     [
+      "#63566f",
+      0.303
+     ],
+     [
+      "#dbdee6",
+      0.179
+     ],
+     [
+      "#2d2c32",
+      0.141
+     ],
+     [
+      "#d5814a",
+      0.058
+     ]
+    ],
+    "average": "#837d88",
+    "accent": "#63566f",
+    "hue": 272,
+    "saturation": 0.043,
+    "lightness": 0.513
+   }
+  },
+  "Kero Kero Bonito — Time 'n' Place (Picture Disc)": {
+   "colors": {
+    "src": "/assets/img/Kero Kero BonitoTime 'n' Place (Picture Disc).jpg",
+    "palette": [
+     [
+      "#908279",
+      0.266
+     ],
+     [
+      "#b6a596",
+      0.221
+     ],
+     [
+      "#656157",
+      0.206
+     ],
+     [
+      "#d7d1cd",
+      0.155
+     ],
+     [
+      "#3d3330",
+      0.152
+     ]
+    ],
+    "average": "#8e837b",
+    "accent": "#b6a596",
+    "hue": 28,
+    "saturation": 0.08,
+    "lightness": 0.519
+   }
+  },
+  "Kero Kero Bonito — Civilisation": {
+   "colors": {
+    "src": "/assets/img/Kero Kero BonitoCivilisation.jpg",
+    "palette": [
+     [
+      "#35362f",
+      0.272
+     ],
+     [
+      "#4c4c45",
+      0.257
+     ],
+     [
+      "#232419",
+      0.246
+     ],
+     [
+      "#75746a",
+      0.165
+     ],
+     [
+      "#abaca2",
+      0.06
+     ]
+    ],
+    "average": "#484940",
+    "accent": "#232419",
+    "hue": 64,
+    "saturation": 0.064,
+    "lightness": 0.268
+   }
+  },
+  "Kero Kero Bonito — It's Bugsnax": {
+   "colors": {
+    "src": "/assets/img/Kero Kero BonitoIt's Bugsnax.jpg",
+    "palette": [
+     [
+      "#80f8bc",
+      0.473
+     ],
+     [
+      "#d8b385",
+      0.245
+     ],
+     [
+      "#4b331d",
+      0.105
+     ],
+     [
+      "#7de8ad",
+      0.1
+     ],
+     [
+      "#9f7e57",
+      0.076
+     ]
+    ],
+    "average": "#92c894",
+    "accent": "#80f8bc",
+    "hue": 150,
+    "saturation": 0.325,
+    "lightness": 0.678
+   }
+  },
+  "Kero Kero Bonito — The Sneaker Dance": {
+   "colors": {
+    "src": "/assets/img/Kero Kero BonitoThe Sneaker Dance.jpg",
+    "palette": [
+     [
+      "#fcd305",
+      0.428
+     ],
+     [
+      "#2e4c5e",
+      0.185
+     ],
+     [
+      "#fddc11",
+      0.177
+     ],
+     [
+      "#89bbb7",
+      0.141
+     ],
+     [
+      "#9b8248",
+      0.069
+     ]
+    ],
+    "average": "#bfb335",
+    "accent": "#fcd305",
+    "hue": 50,
+    "saturation": 0.563,
+    "lightness": 0.479
+   }
+  },
+  "Kid Cudi — Man on the Moon": {
+   "colors": {
+    "src": "/assets/img/Kid CudiMan on the Moon.jpg",
+    "palette": [
+     [
+      "#ed8b6f",
+      0.35
+     ],
+     [
+      "#471c29",
+      0.21
+     ],
+     [
+      "#f7d6c8",
+      0.204
+     ],
+     [
+      "#c44336",
+      0.124
+     ],
+     [
+      "#6f458b",
+      0.113
+     ]
+    ],
+    "average": "#b9726e",
+    "accent": "#ed8b6f",
+    "hue": 13,
+    "saturation": 0.346,
+    "lightness": 0.579
+   }
+  },
+  "Linda Ronstadt — Simple Dreams": {
+   "colors": {
+    "src": "/assets/img/Linda RonstadtSimple Dreams.jpg",
+    "palette": [
+     [
+      "#1e1d22",
+      0.245
+     ],
+     [
+      "#83584f",
+      0.236
+     ],
+     [
+      "#b97b6c",
+      0.225
+     ],
+     [
+      "#503837",
+      0.177
+     ],
+     [
+      "#dcada4",
+      0.117
+     ]
+    ],
+    "average": "#785650",
+    "accent": "#b97b6c",
+    "hue": 12,
+    "saturation": 0.197,
+    "lightness": 0.392
+   }
+  },
+  "Lorde — Pure Heroine": {
+   "colors": {
+    "src": "/assets/img/LordePure Heroine.jpg",
+    "palette": [
+     [
+      "#191a1a",
+      0.451
+     ],
+     [
+      "#212121",
+      0.294
+     ],
+     [
+      "#111212",
+      0.122
+     ],
+     [
+      "#949494",
+      0.074
+     ],
+     [
+      "#585858",
+      0.059
+     ]
+    ],
+    "average": "#272828",
+    "accent": "#111212",
+    "hue": 194,
+    "saturation": 0.005,
+    "lightness": 0.154
+   }
+  },
+  "Lynyrd Skynyrd — Street Survivors": {
+   "colors": {
+    "src": "/assets/img/Lynyrd SkynyrdStreet Survivors.jpg",
+    "palette": [
+     [
+      "#442415",
+      0.321
+     ],
+     [
+      "#974116",
+      0.278
+     ],
+     [
+      "#e0d4b1",
+      0.16
+     ],
+     [
+      "#8d776d",
+      0.129
+     ],
+     [
+      "#e9bc42",
+      0.112
+     ]
+    ],
+    "average": "#90643f",
+    "accent": "#e9bc42",
+    "hue": 44,
+    "saturation": 0.394,
+    "lightness": 0.405
+   }
+  },
+  "Madvillain — Madvillainy": {
+   "colors": {
+    "src": "/assets/img/MadvillainMadvillainy.jpg",
+    "palette": [
+     [
+      "#e3e2e4",
+      0.493
+     ],
+     [
+      "#161616",
+      0.248
+     ],
+     [
+      "#4d4d4d",
+      0.113
+     ],
+     [
+      "#b0adac",
+      0.074
+     ],
+     [
+      "#96796c",
+      0.071
+     ]
+    ],
+    "average": "#969393",
+    "accent": "#e3e2e4",
+    "hue": 290,
+    "saturation": 0.015,
+    "lightness": 0.582
+   }
+  },
+  "Mae — Destination Beautiful": {
+   "colors": {
+    "src": "/assets/img/MaeDestination Beautiful.jpg",
+    "palette": [
+     [
+      "#14272b",
+      0.283
+     ],
+     [
+      "#1c7c94",
+      0.187
+     ],
+     [
+      "#80c5bd",
+      0.179
+     ],
+     [
+      "#d8f0ed",
+      0.178
+     ],
+     [
+      "#6d7549",
+      0.172
+     ]
+    ],
+    "average": "#5b8481",
+    "accent": "#1c7c94",
+    "hue": 192,
+    "saturation": 0.185,
+    "lightness": 0.438
+   }
+  },
+  "Mae — Destination B-Sides": {
+   "colors": {
+    "src": "/assets/img/MaeDestination B-Sides.jpg",
+    "palette": [
+     [
+      "#fefefe",
+      0.588
+     ],
+     [
+      "#e8e8e8",
+      0.211
+     ],
+     [
+      "#d0d0d0",
+      0.121
+     ],
+     [
+      "#464646",
+      0.041
+     ],
+     [
+      "#9c9c9c",
+      0.04
+     ]
+    ],
+    "average": "#e8e8e8",
+    "accent": "#fefefe",
+    "hue": 0,
+    "saturation": 0,
+    "lightness": 0.912
+   }
+  },
+  "Mae — The Everglow": {
+   "colors": {
+    "src": "/assets/img/MaeThe Everglow.jpg",
+    "palette": [
+     [
+      "#625c33",
+      0.237
+     ],
+     [
+      "#8d874a",
+      0.234
+     ],
+     [
+      "#ebe9d2",
+      0.208
+     ],
+     [
+      "#90a783",
+      0.175
+     ],
+     [
+      "#c0c49b",
+      0.145
+     ]
+    ],
+    "average": "#9ea077",
+    "accent": "#8d874a",
+    "hue": 55,
+    "saturation": 0.177,
+    "lightness": 0.546
+   }
+  },
+  "Mae — (m)(a)(e)": {
+   "colors": {
+    "src": "/assets/img/Mae(m)(a)(e).jpg",
+    "palette": [
+     [
+      "#f8f8f8",
+      0.456
+     ],
+     [
+      "#f6f6f5",
+      0.411
+     ],
+     [
+      "#fbfbfb",
+      0.085
+     ],
+     [
+      "#f9f9f9",
+      0.026
+     ],
+     [
+      "#e8e3dd",
+      0.022
+     ]
+    ],
+    "average": "#f7f7f7",
+    "accent": "#f6f6f5",
+    "hue": 37,
+    "saturation": 0.02,
+    "lightness": 0.968
+   }
+  },
+  "Melody's Echo Chamber — Melody's Echo Chamber": {
+   "colors": {
+    "src": "/assets/img/Melody's Echo ChamberMelody's Echo Chamber.jpg",
+    "palette": [
+     [
+      "#a6584a",
+      0.265
+     ],
+     [
+      "#df8d79",
+      0.245
+     ],
+     [
+      "#cd6e5c",
+      0.236
+     ],
+     [
+      "#7d3d40",
+      0.173
+     ],
+     [
+      "#eeadad",
+      0.081
+     ]
+    ],
+    "average": "#bc6c60",
+    "accent": "#cd6e5c",
+    "hue": 10,
+    "saturation": 0.405,
+    "lightness": 0.556
+   }
+  },
+  "Melody's Echo Chamber — Bon Voyage": {
+   "colors": {
+    "src": "/assets/img/Melody's Echo ChamberBon Voyage.jpg",
+    "palette": [
+     [
+      "#fdf7f4",
+      0.306
+     ],
+     [
+      "#f6d4dd",
+      0.222
+     ],
+     [
+      "#f1afc5",
+      0.199
+     ],
+     [
+      "#e982a9",
+      0.148
+     ],
+     [
+      "#e44a85",
+      0.126
+     ]
+    ],
+    "average": "#f3bacd",
+    "accent": "#e44a85",
+    "hue": 337,
+    "saturation": 0.702,
+    "lightness": 0.841
+   }
+  },
+  "Men I Trust — Oncle Jazz": {
+   "colors": {
+    "src": "/assets/img/Men I TrustOncle Jazz.jpg",
+    "palette": [
+     [
+      "#ffffff",
+      0.843
+     ],
+     [
+      "#f5dfd9",
+      0.054
+     ],
+     [
+      "#ecbdb4",
+      0.047
+     ],
+     [
+      "#fcf4f2",
+      0.034
+     ],
+     [
+      "#ea7467",
+      0.022
+     ]
+    ],
+    "average": "#fdf7f5",
+    "accent": "#ffffff",
+    "hue": 19,
+    "saturation": 0.648,
+    "lightness": 0.977
+   }
+  },
+  "MGMT — Oracular Spectacular": {
+   "colors": {
+    "src": "/assets/img/MGMTOracular Spectacular.jpg",
+    "palette": [
+     [
+      "#9189b3",
+      0.334
+     ],
+     [
+      "#090406",
+      0.221
+     ],
+     [
+      "#30191b",
+      0.184
+     ],
+     [
+      "#533e4b",
+      0.175
+     ],
+     [
+      "#a63740",
+      0.086
+     ]
+    ],
+    "average": "#584355",
+    "accent": "#a63740",
+    "hue": 355,
+    "saturation": 0.138,
+    "lightness": 0.304
+   }
+  },
+  "Miley Cyrus — The Climb": {
+   "colors": {
+    "src": "/assets/img/Miley CyrusThe Climb.jpg",
+    "palette": [
+     [
+      "#b5803d",
+      0.27
+     ],
+     [
+      "#d2af8e",
+      0.213
+     ],
+     [
+      "#472918",
+      0.184
+     ],
+     [
+      "#86572f",
+      0.175
+     ],
+     [
+      "#f2e9da",
+      0.158
+     ]
+    ],
+    "average": "#a8835e",
+    "accent": "#b5803d",
+    "hue": 34,
+    "saturation": 0.301,
+    "lightness": 0.514
+   }
+  },
+  "Mitski — Bury Me at Makeout Creek": {
+   "colors": {
+    "src": "/assets/img/MitskiBury Me at Makeout Creek.jpg",
+    "palette": [
+     [
+      "#fdfcfd",
+      0.604
+     ],
+     [
+      "#18161c",
+      0.293
+     ],
+     [
+      "#b1b4b6",
+      0.042
+     ],
+     [
+      "#717274",
+      0.034
+     ],
+     [
+      "#cdcfd1",
+      0.027
+     ]
+    ],
+    "average": "#b1b0b2",
+    "accent": "#18161c",
+    "hue": 258,
+    "saturation": 0.016,
+    "lightness": 0.694
+   }
+  },
+  "Mitski — Puberty 2": {
+   "colors": {
+    "src": "/assets/img/MitskiPuberty 2.jpg",
+    "palette": [
+     [
+      "#0e120b",
+      0.345
+     ],
+     [
+      "#4b4323",
+      0.28
+     ],
+     [
+      "#7c6b32",
+      0.207
+     ],
+     [
+      "#a89670",
+      0.092
+     ],
+     [
+      "#dcd7d6",
+      0.075
+     ]
+    ],
+    "average": "#534d32",
+    "accent": "#7c6b32",
+    "hue": 46,
+    "saturation": 0.25,
+    "lightness": 0.262
+   }
+  },
+  "Mitski — Be the Cowboy": {
+   "colors": {
+    "src": "/assets/img/MitskiBe the Cowboy.jpg",
+    "palette": [
+     [
+      "#d9cfd7",
+      0.349
+     ],
+     [
+      "#e4d9e4",
+      0.272
+     ],
+     [
+      "#d0b2aa",
+      0.151
+     ],
+     [
+      "#b1806b",
+      0.133
+     ],
+     [
+      "#544139",
+      0.095
+     ]
+    ],
+    "average": "#c9b5b6",
+    "accent": "#b1806b",
+    "hue": 18,
+    "saturation": 0.151,
+    "lightness": 0.75
+   }
+  },
+  "Mitski — This is Where We Fall": {
+   "colors": {
+    "src": "/assets/img/MitskiThis is Where We Fall.jpg",
+    "palette": [
+     [
+      "#2d2d2d",
+      0.397
+     ],
+     [
+      "#474647",
+      0.225
+     ],
+     [
+      "#282828",
+      0.211
+     ],
+     [
+      "#717477",
+      0.106
+     ],
+     [
+      "#b5babd",
+      0.06
+     ]
+    ],
+    "average": "#414242",
+    "accent": "#717477",
+    "hue": 212,
+    "saturation": 0.009,
+    "lightness": 0.258
+   }
+  },
+  "Mitski — Laurel Hell": {
+   "colors": {
+    "src": "/assets/img/MitskiLaurel Hell.jpg",
+    "palette": [
+     [
+      "#090909",
+      0.333
+     ],
+     [
+      "#201b1b",
+      0.236
+     ],
+     [
+      "#4a3330",
+      0.173
+     ],
+     [
+      "#8f3e3b",
+      0.135
+     ],
+     [
+      "#bb9484",
+      0.123
+     ]
+    ],
+    "average": "#422d2a",
+    "accent": "#8f3e3b",
+    "hue": 2,
+    "saturation": 0.22,
+    "lightness": 0.212
+   }
+  },
+  "Neon Genesis Evangelion — Evangelion Finally": {
+   "colors": {
+    "src": "/assets/img/Neon Genesis EvangelionEvangelion Finally.jpg",
+    "palette": [
+     [
+      "#77aa94",
+      0.427
+     ],
+     [
+      "#edb076",
+      0.208
+     ],
+     [
+      "#ca8667",
+      0.188
+     ],
+     [
+      "#e6c1a4",
+      0.104
+     ],
+     [
+      "#cd5448",
+      0.072
+     ]
+    ],
+    "average": "#b1a182",
+    "accent": "#edb076",
+    "hue": 29,
+    "saturation": 0.233,
+    "lightness": 0.601
+   }
+  },
+  "New Order — Power, Corruption & Lies": {
+   "colors": {
+    "src": "/assets/img/New OrderPower, Corruption & Lies.jpg",
+    "palette": [
+     [
+      "#5e5a52",
+      0.439
+     ],
+     [
+      "#2c2621",
+      0.172
+     ],
+     [
+      "#423b34",
+      0.146
+     ],
+     [
+      "#9a9291",
+      0.125
+     ],
+     [
+      "#c4c3c3",
+      0.118
+     ]
+    ],
+    "average": "#65605a",
+    "accent": "#5e5a52",
+    "hue": 40,
+    "saturation": 0.054,
+    "lightness": 0.375
+   }
+  },
+  "No Vacation — Intermission": {
+   "colors": {
+    "src": "/assets/img/No VacationIntermission.jpg",
+    "palette": [
+     [
+      "#99628d",
+      0.224
+     ],
+     [
+      "#45496c",
+      0.218
+     ],
+     [
+      "#737697",
+      0.196
+     ],
+     [
+      "#e3ac5e",
+      0.187
+     ],
+     [
+      "#303557",
+      0.176
+     ]
+    ],
+    "average": "#7b6776",
+    "accent": "#e3ac5e",
+    "hue": 35,
+    "saturation": 0.089,
+    "lightness": 0.442
+   }
+  },
+  "NxWorries — Yes Lawd!": {
+   "colors": {
+    "src": "/assets/img/NxWorriesYes Lawd!.jpg",
+    "palette": [
+     [
+      "#e7e2d7",
+      0.411
+     ],
+     [
+      "#d8d2c7",
+      0.295
+     ],
+     [
+      "#f4f0e6",
+      0.223
+     ],
+     [
+      "#b0aba1",
+      0.055
+     ],
+     [
+      "#1c1b1a",
+      0.016
+     ]
+    ],
+    "average": "#dfdad0",
+    "accent": "#e7e2d7",
+    "hue": 42,
+    "saturation": 0.198,
+    "lightness": 0.845
+   }
+  },
+  "Odesza — In Return": {
+   "colors": {
+    "src": "/assets/img/OdeszaIn Return.jpg",
+    "palette": [
+     [
+      "#c35851",
+      0.273
+     ],
+     [
+      "#352e3d",
+      0.26
+     ],
+     [
+      "#753d42",
+      0.194
+     ],
+     [
+      "#251817",
+      0.141
+     ],
+     [
+      "#eea780",
+      0.131
+     ]
+    ],
+    "average": "#7e4947",
+    "accent": "#c35851",
+    "hue": 3,
+    "saturation": 0.28,
+    "lightness": 0.387
+   }
+  },
+  "Odesza — Light EP": {
+   "colors": {
+    "src": "/assets/img/OdeszaLight EP.jpg",
+    "palette": [
+     [
+      "#000000",
+      0.743
+     ],
+     [
+      "#1c1813",
+      0.091
+     ],
+     [
+      "#2d291f",
+      0.085
+     ],
+     [
+      "#0c0a09",
+      0.056
+     ],
+     [
+      "#574e32",
+      0.025
+     ]
+    ],
+    "average": "#090806",
+    "accent": "#2d291f",
+    "hue": 43,
+    "saturation": 0.197,
+    "lightness": 0.03
+   }
+  },
+  "Odesza — A Moment Apart": {
+   "colors": {
+    "src": "/assets/img/OdeszaA Moment Apart.jpg",
+    "palette": [
+     [
+      "#0f1314",
+      0.301
+     ],
+     [
+      "#0f4360",
+      0.25
+     ],
+     [
+      "#206084",
+      0.227
+     ],
+     [
+      "#292f33",
+      0.158
+     ],
+     [
+      "#5a5f64",
+      0.063
+     ]
+    ],
+    "average": "#1c3a4a",
+    "accent": "#206084",
+    "hue": 201,
+    "saturation": 0.459,
+    "lightness": 0.2
+   }
+  },
+  "Pearl — Pearl (Original Motion Picture Soundtrack)": {
+   "colors": {
+    "src": "/assets/img/Pearl.jpg",
+    "palette": [
+     [
+      "#dc1a1a",
+      0.612
+     ],
+     [
+      "#b0c4e3",
+      0.167
+     ],
+     [
+      "#d35451",
+      0.102
+     ],
+     [
+      "#c89299",
+      0.065
+     ],
+     [
+      "#4f4340",
+      0.054
+     ]
+    ],
+    "average": "#cb464b",
+    "accent": "#dc1a1a",
+    "hue": 360,
+    "saturation": 0.56,
+    "lightness": 0.535
+   }
+  },
+  "Phoebe Bridgers — Stranger in the Alps": {
+   "colors": {
+    "src": "/assets/img/Phoebe BridgersStranger in the Alps.jpg",
+    "palette": [
+     [
+      "#71746a",
+      0.337
+     ],
+     [
+      "#97b7c2",
+      0.315
+     ],
+     [
+      "#23485b",
+      0.187
+     ],
+     [
+      "#dcdee1",
+      0.128
+     ],
+     [
+      "#bf9a7f",
+      0.034
+     ]
+    ],
+    "average": "#7f9093",
+    "accent": "#23485b",
+    "hue": 200,
+    "saturation": 0.084,
+    "lightness": 0.537
+   }
+  },
+  "Phoebe Bridgers — Punisher": {
+   "colors": {
+    "src": "/assets/img/Phoebe BridgersPunisher.jpg",
+    "palette": [
+     [
+      "#0b1e30",
+      0.32
+     ],
+     [
+      "#171821",
+      0.253
+     ],
+     [
+      "#082338",
+      0.177
+     ],
+     [
+      "#701121",
+      0.164
+     ],
+     [
+      "#3f1420",
+      0.086
+     ]
+    ],
+    "average": "#231a2a",
+    "accent": "#701121",
+    "hue": 350,
+    "saturation": 0.23,
+    "lightness": 0.133
+   }
+  },
+  "Phoenix — Bankrupt!": {
+   "colors": {
+    "src": "/assets/img/PhoenixBankrupt!.jpg",
+    "palette": [
+     [
+      "#aeafb2",
+      0.652
+     ],
+     [
+      "#f5b028",
+      0.174
+     ],
+     [
+      "#da5718",
+      0.088
+     ],
+     [
+      "#de6c8e",
+      0.045
+     ],
+     [
+      "#2b6821",
+      0.041
+     ]
+    ],
+    "average": "#bba185",
+    "accent": "#f5b028",
+    "hue": 40,
+    "saturation": 0.284,
+    "lightness": 0.627
+   }
+  },
+  "Pink Floyd — Dark Side of the Moon": {
+   "colors": {
+    "src": "/assets/img/Pink FloydDark Side of the Moon.jpg",
+    "palette": [
+     [
+      "#010101",
+      0.868
+     ],
+     [
+      "#000000",
+      0.052
+     ],
+     [
+      "#2e252b",
+      0.036
+     ],
+     [
+      "#3a616a",
+      0.029
+     ],
+     [
+      "#c18621",
+      0.016
+     ]
+    ],
+    "average": "#070706",
+    "accent": "#010101",
+    "hue": 209,
+    "saturation": 0.083,
+    "lightness": 0.027
+   }
+  },
+  "Poppy — I Disagree": {
+   "colors": {
+    "src": "/assets/img/PoppyI Disagree.jpg",
+    "palette": [
+     [
+      "#060606",
+      0.291
+     ],
+     [
+      "#7c7c7c",
+      0.194
+     ],
+     [
+      "#464646",
+      0.185
+     ],
+     [
+      "#aaaaaa",
+      0.176
+     ],
+     [
+      "#d6d6d6",
+      0.154
+     ]
+    ],
+    "average": "#666666",
+    "accent": "#060606",
+    "hue": 0,
+    "saturation": 0,
+    "lightness": 0.399
+   }
+  },
+  "Porter Robinson — Shepherdess / Lionhearted": {
+   "colors": {
+    "src": "/assets/img/Porter RobinsonShepherdess Lionhearted.jpg",
+    "palette": [
+     [
+      "#a3badc",
+      0.268
+     ],
+     [
+      "#9abbdc",
+      0.238
+     ],
+     [
+      "#9fb5d8",
+      0.224
+     ],
+     [
+      "#abbada",
+      0.16
+     ],
+     [
+      "#babcd9",
+      0.11
+     ]
+    ],
+    "average": "#a4b9da",
+    "accent": "#9abbdc",
+    "hue": 211,
+    "saturation": 0.428,
+    "lightness": 0.75
+   }
+  },
+  "Porter Robinson — Worlds": {
+   "colors": {
+    "src": "/assets/img/Porter RobinsonWorlds.jpg",
+    "palette": [
+     [
+      "#9eb9dd",
+      0.464
+     ],
+     [
+      "#a9badb",
+      0.27
+     ],
+     [
+      "#bcc1de",
+      0.14
+     ],
+     [
+      "#8c6e91",
+      0.063
+     ],
+     [
+      "#644061",
+      0.063
+     ]
+    ],
+    "average": "#a1aed0",
+    "accent": "#9eb9dd",
+    "hue": 214,
+    "saturation": 0.337,
+    "lightness": 0.724
+   }
+  },
+  "Porter Robinson — Shelter": {
+   "colors": {
+    "src": "/assets/img/Porter RobinsonShelter.jpg",
+    "palette": [
+     [
+      "#293b4b",
+      0.605
+     ],
+     [
+      "#83ecb6",
+      0.134
+     ],
+     [
+      "#304f51",
+      0.108
+     ],
+     [
+      "#839e7f",
+      0.086
+     ],
+     [
+      "#4e6e63",
+      0.067
+     ]
+    ],
+    "average": "#406160",
+    "accent": "#83ecb6",
+    "hue": 149,
+    "saturation": 0.201,
+    "lightness": 0.316
+   }
+  },
+  "Porter Robinson — Get Your Wish": {
+   "colors": {
+    "src": "/assets/img/Porter RobinsonGet Your Wish.jpg",
+    "palette": [
+     [
+      "#3858c4",
+      0.283
+     ],
+     [
+      "#030304",
+      0.211
+     ],
+     [
+      "#17181f",
+      0.199
+     ],
+     [
+      "#252a40",
+      0.161
+     ],
+     [
+      "#28386a",
+      0.146
+     ]
+    ],
+    "average": "#212d58",
+    "accent": "#3858c4",
+    "hue": 226,
+    "saturation": 0.456,
+    "lightness": 0.238
+   }
+  },
+  "Porter Robinson — Something Comforting": {
+   "colors": {
+    "src": "/assets/img/Porter RobinsonSomething Comforting.jpg",
+    "palette": [
+     [
+      "#030303",
+      0.365
+     ],
+     [
+      "#99bfe9",
+      0.287
+     ],
+     [
+      "#202121",
+      0.146
+     ],
+     [
+      "#3c4b49",
+      0.113
+     ],
+     [
+      "#5e7882",
+      0.089
+     ]
+    ],
+    "average": "#41505d",
+    "accent": "#99bfe9",
+    "hue": 211,
+    "saturation": 0.175,
+    "lightness": 0.309
+   }
+  },
+  "Porter Robinson — Mirror": {
+   "colors": {
+    "src": "/assets/img/Porter RobinsonMirror.jpg",
+    "palette": [
+     [
+      "#020302",
+      0.383
+     ],
+     [
+      "#191d16",
+      0.216
+     ],
+     [
+      "#3c4c32",
+      0.146
+     ],
+     [
+      "#adb3b8",
+      0.141
+     ],
+     [
+      "#707f6e",
+      0.115
+     ]
+    ],
+    "average": "#343a33",
+    "accent": "#3c4c32",
+    "hue": 95,
+    "saturation": 0.063,
+    "lightness": 0.214
+   }
+  },
+  "Porter Robinson — Look at the Sky": {
+   "colors": {
+    "src": "/assets/img/Porter RobinsonLook at the Sky.jpg",
+    "palette": [
+     [
+      "#020101",
+      0.374
+     ],
+     [
+      "#abd4e6",
+      0.276
+     ],
+     [
+      "#2d80b1",
+      0.215
+     ],
+     [
+      "#121719",
+      0.096
+     ],
+     [
+      "#354147",
+      0.039
+     ]
+    ],
+    "average": "#3d5c6b",
+    "accent": "#2d80b1",
+    "hue": 202,
+    "saturation": 0.273,
+    "lightness": 0.33
+   }
+  },
+  "Porter Robinson — Musician": {
+   "colors": {
+    "src": "/assets/img/Porter RobinsonMusician.jpg",
+    "palette": [
+     [
+      "#fefefe",
+      0.474
+     ],
+     [
+      "#3a3933",
+      0.151
+     ],
+     [
+      "#c8cbce",
+      0.138
+     ],
+     [
+      "#e9e9e9",
+      0.128
+     ],
+     [
+      "#857e71",
+      0.109
+     ]
+    ],
+    "average": "#c9c9c7",
+    "accent": "#857e71",
+    "hue": 38,
+    "saturation": 0.021,
+    "lightness": 0.783
+   }
+  },
+  "Porter Robinson — Everything Goes On": {
+   "colors": {
+    "src": "/assets/img/Porter RobinsonEverything Goes On.jpg",
+    "palette": [
+     [
+      "#dcd6d3",
+      0.485
+     ],
+     [
+      "#e2dcd9",
+      0.316
+     ],
+     [
+      "#c7c2bf",
+      0.11
+     ],
+     [
+      "#a38782",
+      0.063
+     ],
+     [
+      "#4b464f",
+      0.027
+     ]
+    ],
+    "average": "#d4cdca",
+    "accent": "#dcd6d3",
+    "hue": 20,
+    "saturation": 0.109,
+    "lightness": 0.812
+   }
+  },
+  "Porter Robinson — Nurture": {
+   "colors": {
+    "src": "/assets/img/Porter RobinsonNurture.jpg",
+    "palette": [
+     [
+      "#73a66b",
+      0.308
+     ],
+     [
+      "#91b58b",
+      0.261
+     ],
+     [
+      "#529752",
+      0.259
+     ],
+     [
+      "#338639",
+      0.131
+     ],
+     [
+      "#c2d3da",
+      0.041
+     ]
+    ],
+    "average": "#6da46b",
+    "accent": "#529752",
+    "hue": 120,
+    "saturation": 0.239,
+    "lightness": 0.531
+   }
+  },
+  "Portrayal of Guilt — Suffering is a Gift": {
+   "colors": {
+    "src": "/assets/img/Portrayal of GuiltSuffering is a Gift.jpg",
+    "palette": [
+     [
+      "#bdac97",
+      0.672
+     ],
+     [
+      "#ad9881",
+      0.144
+     ],
+     [
+      "#907e64",
+      0.083
+     ],
+     [
+      "#615240",
+      0.065
+     ],
+     [
+      "#cfbfb1",
+      0.036
+     ]
+    ],
+    "average": "#b1a08b",
+    "accent": "#bdac97",
+    "hue": 34,
+    "saturation": 0.199,
+    "lightness": 0.62
+   }
+  },
+  "Portrayal of Guilt — The End of Man Will Bring Peace to this Earth": {
+   "colors": {
+    "src": "/assets/img/Portrayal of GuiltThe End of Man Will Bring Peace to this Earth.jpg",
+    "palette": [
+     [
+      "#111c12",
+      0.402
+     ],
+     [
+      "#16474e",
+      0.187
+     ],
+     [
+      "#4b7370",
+      0.164
+     ],
+     [
+      "#7fa0a0",
+      0.127
+     ],
+     [
+      "#414e25",
+      0.12
+     ]
+    ],
+    "average": "#2f4941",
+    "accent": "#16474e",
+    "hue": 187,
+    "saturation": 0.217,
+    "lightness": 0.237
+   }
+  },
+  "Queens of the Stone Age — …Like Clockwork": {
+   "colors": {
+    "src": "/assets/img/Queens of the Stone Age…Like Clockwork.jpg",
+    "palette": [
+     [
+      "#f00442",
+      0.625
+     ],
+     [
+      "#0d0e12",
+      0.265
+     ],
+     [
+      "#585d67",
+      0.048
+     ],
+     [
+      "#d2d5d0",
+      0.039
+     ],
+     [
+      "#fa0243",
+      0.023
+     ]
+    ],
+    "average": "#ab133c",
+    "accent": "#f00442",
+    "hue": 344,
+    "saturation": 0.804,
+    "lightness": 0.373
+   }
+  },
+  "Radiohead — OK Computer": {
+   "colors": {
+    "src": "/assets/img/RadioheadOK Computer.jpg",
+    "palette": [
+     [
+      "#fdfefe",
+      0.46
+     ],
+     [
+      "#bed5e3",
+      0.174
+     ],
+     [
+      "#90adbd",
+      0.155
+     ],
+     [
+      "#e1ecf4",
+      0.138
+     ],
+     [
+      "#4e6578",
+      0.073
+     ]
+    ],
+    "average": "#d1dde4",
+    "accent": "#90adbd",
+    "hue": 202,
+    "saturation": 0.268,
+    "lightness": 0.856
+   }
+  },
+  "Radiohead — Kid A": {
+   "colors": {
+    "src": "/assets/img/RadioheadKid A.jpg",
+    "palette": [
+     [
+      "#afb3b3",
+      0.24
+     ],
+     [
+      "#0c0a0a",
+      0.236
+     ],
+     [
+      "#e2e3df",
+      0.234
+     ],
+     [
+      "#798089",
+      0.154
+     ],
+     [
+      "#3c2a29",
+      0.136
+     ]
+    ],
+    "average": "#7c7c7c",
+    "accent": "#3c2a29",
+    "hue": 1,
+    "saturation": 0.002,
+    "lightness": 0.487
+   }
+  },
+  "Radiohead — I Might Be Wrong": {
+   "colors": {
+    "src": "/assets/img/RadioheadI Might Be Wrong.jpg",
+    "palette": [
+     [
+      "#0c120d",
+      0.34
+     ],
+     [
+      "#867853",
+      0.224
+     ],
+     [
+      "#444231",
+      0.214
+     ],
+     [
+      "#bea977",
+      0.205
+     ],
+     [
+      "#d4d6d4",
+      0.017
+     ]
+    ],
+    "average": "#5b553d",
+    "accent": "#bea977",
+    "hue": 42,
+    "saturation": 0.195,
+    "lightness": 0.299
+   }
+  },
+  "Radiohead — Hail to the Thief": {
+   "colors": {
+    "src": "/assets/img/RadioheadHail to the Thief.jpg",
+    "palette": [
+     [
+      "#5a8299",
+      0.276
+     ],
+     [
+      "#97a7b3",
+      0.253
+     ],
+     [
+      "#7e4d36",
+      0.171
+     ],
+     [
+      "#c96032",
+      0.165
+     ],
+     [
+      "#254743",
+      0.135
+     ]
+    ],
+    "average": "#7b7572",
+    "accent": "#c96032",
+    "hue": 18,
+    "saturation": 0.037,
+    "lightness": 0.464
+   }
+  },
+  "Radiohead — In Rainbows": {
+   "colors": {
+    "src": "/assets/img/RadioheadIn Rainbows.jpg",
+    "palette": [
+     [
+      "#171012",
+      0.312
+     ],
+     [
+      "#d78037",
+      0.233
+     ],
+     [
+      "#802f22",
+      0.196
+     ],
+     [
+      "#90916c",
+      0.138
+     ],
+     [
+      "#3c5b62",
+      0.121
+     ]
+    ],
+    "average": "#6e4b34",
+    "accent": "#d78037",
+    "hue": 27,
+    "saturation": 0.359,
+    "lightness": 0.317
+   }
+  },
+  "Radiohead — A Moon Shaped Pool": {
+   "colors": {
+    "src": "/assets/img/RadioheadA Moon Shaped Pool.jpg",
+    "palette": [
+     [
+      "#346872",
+      0.308
+     ],
+     [
+      "#214148",
+      0.184
+     ],
+     [
+      "#1a292d",
+      0.182
+     ],
+     [
+      "#0f1011",
+      0.167
+     ],
+     [
+      "#2a555d",
+      0.159
+     ]
+    ],
+    "average": "#24444a",
+    "accent": "#346872",
+    "hue": 190,
+    "saturation": 0.349,
+    "lightness": 0.216
+   }
+  },
+  "Radiohead — OKNOTOK": {
+   "colors": {
+    "src": "/assets/img/RadioheadOKNOTOK.jpg",
+    "palette": [
+     [
+      "#f1eeea",
+      0.284
+     ],
+     [
+      "#7d6b5c",
+      0.208
+     ],
+     [
+      "#989a95",
+      0.202
+     ],
+     [
+      "#4b392f",
+      0.167
+     ],
+     [
+      "#aec4c9",
+      0.139
+     ]
+    ],
+    "average": "#a29e97",
+    "accent": "#7d6b5c",
+    "hue": 27,
+    "saturation": 0.055,
+    "lightness": 0.614
+   }
+  },
+  "Radiohead — KID A MNESIA": {
+   "colors": {
+    "src": "/assets/img/RadioheadKID A MNESIA.jpg",
+    "palette": [
+     [
+      "#0a0708",
+      0.332
+     ],
+     [
+      "#dee1df",
+      0.259
+     ],
+     [
+      "#a7b2b6",
+      0.24
+     ],
+     [
+      "#687c88",
+      0.131
+     ],
+     [
+      "#a7251e",
+      0.038
+     ]
+    ],
+    "average": "#79797b",
+    "accent": "#687c88",
+    "hue": 203,
+    "saturation": 0.01,
+    "lightness": 0.478
+   }
+  },
+  "Refused — The Shape of Punk to Come": {
+   "colors": {
+    "src": "/assets/img/RefusedThe Shape of Punk to Come.jpg",
+    "palette": [
+     [
+      "#dad7bb",
+      0.329
+     ],
+     [
+      "#bbada8",
+      0.214
+     ],
+     [
+      "#525036",
+      0.193
+     ],
+     [
+      "#918d6d",
+      0.169
+     ],
+     [
+      "#dc7137",
+      0.094
+     ]
+    ],
+    "average": "#ad9e83",
+    "accent": "#dc7137",
+    "hue": 21,
+    "saturation": 0.202,
+    "lightness": 0.597
+   }
+  },
+  "Santana — Abraxas": {
+   "colors": {
+    "src": "/assets/img/SantanaAbraxas.jpg",
+    "palette": [
+     [
+      "#7c5f52",
+      0.303
+     ],
+     [
+      "#432b2f",
+      0.24
+     ],
+     [
+      "#bd9c78",
+      0.19
+     ],
+     [
+      "#bf644e",
+      0.182
+     ],
+     [
+      "#9daecb",
+      0.085
+     ]
+    ],
+    "average": "#8a665a",
+    "accent": "#bf644e",
+    "hue": 12,
+    "saturation": 0.208,
+    "lightness": 0.447
+   }
+  },
+  "Shaq — Strait Playin": {
+   "colors": {
+    "src": "/assets/img/ShaqStrait Playin.jpg",
+    "palette": [
+     [
+      "#fefefe",
+      0.65
+     ],
+     [
+      "#020202",
+      0.202
+     ],
+     [
+      "#cececf",
+      0.085
+     ],
+     [
+      "#8f8f8f",
+      0.036
+     ],
+     [
+      "#4a4a4b",
+      0.026
+     ]
+    ],
+    "average": "#bebebe",
+    "accent": "#cececf",
+    "hue": 228,
+    "saturation": 0,
+    "lightness": 0.746
+   }
+  },
+  "Sigur Rós — Ágætis byrjun": {
+   "colors": {
+    "src": "/assets/img/Sigur RósÁgætis byrjun.jpg",
+    "palette": [
+     [
+      "#0a1627",
+      0.767
+     ],
+     [
+      "#414f5e",
+      0.076
+     ],
+     [
+      "#222e3f",
+      0.068
+     ],
+     [
+      "#73818d",
+      0.047
+     ],
+     [
+      "#091525",
+      0.043
+     ]
+    ],
+    "average": "#152132",
+    "accent": "#0a1627",
+    "hue": 217,
+    "saturation": 0.405,
+    "lightness": 0.139
+   }
+  },
+  "Sigur Rós — ( )": {
+   "colors": {
+    "src": "/assets/img/Sigur Rós( ).jpg",
+    "palette": [
+     [
+      "#ffffff",
+      0.744
+     ],
+     [
+      "#cecece",
+      0.083
+     ],
+     [
+      "#ececec",
+      0.071
+     ],
+     [
+      "#979797",
+      0.065
+     ],
+     [
+      "#333333",
+      0.037
+     ]
+    ],
+    "average": "#ebebeb",
+    "accent": "#ffffff",
+    "hue": 0,
+    "saturation": 0,
+    "lightness": 0.921
+   }
+  },
+  "Sigur Rós — Takk…": {
+   "colors": {
+    "src": "/assets/img/Sigur RósTakk.jpg",
+    "palette": [
+     [
+      "#f6e7bd",
+      0.289
+     ],
+     [
+      "#c6b191",
+      0.246
+     ],
+     [
+      "#e4cea6",
+      0.225
+     ],
+     [
+      "#948571",
+      0.166
+     ],
+     [
+      "#463e37",
+      0.075
+     ]
+    ],
+    "average": "#c9b796",
+    "accent": "#f6e7bd",
+    "hue": 44,
+    "saturation": 0.319,
+    "lightness": 0.689
+   }
+  },
+  "Sigur Rós — Kveikur": {
+   "colors": {
+    "src": "/assets/img/Sigur RósKveikur.jpg",
+    "palette": [
+     [
+      "#040001",
+      0.789
+     ],
+     [
+      "#c5c4c4",
+      0.07
+     ],
+     [
+      "#282528",
+      0.063
+     ],
+     [
+      "#100d0f",
+      0.056
+     ],
+     [
+      "#727171",
+      0.023
+     ]
+    ],
+    "average": "#171314",
+    "accent": "#040001",
+    "hue": 344,
+    "saturation": 0.08,
+    "lightness": 0.083
+   }
+  },
+  "Skrillex — Quest For Fire": {
+   "colors": {
+    "src": "/assets/img/SkrillexQuest.jpg",
+    "palette": [
+     [
+      "#948765",
+      0.255
+     ],
+     [
+      "#1e1913",
+      0.229
+     ],
+     [
+      "#0a0b0a",
+      0.218
+     ],
+     [
+      "#441f1a",
+      0.192
+     ],
+     [
+      "#6a5f48",
+      0.105
+     ]
+    ],
+    "average": "#473b2d",
+    "accent": "#948765",
+    "hue": 43,
+    "saturation": 0.226,
+    "lightness": 0.227
+   }
+  },
+  "Slayer — Reign in Blood": {
+   "colors": {
+    "src": "/assets/img/SlayerReign in Blood.jpg",
+    "palette": [
+     [
+      "#2a1e20",
+      0.26
+     ],
+     [
+      "#523430",
+      0.239
+     ],
+     [
+      "#3b2a28",
+      0.234
+     ],
+     [
+      "#68493e",
+      0.171
+     ],
+     [
+      "#866a56",
+      0.095
+     ]
+    ],
+    "average": "#4b3530",
+    "accent": "#866a56",
+    "hue": 26,
+    "saturation": 0.218,
+    "lightness": 0.241
+   }
+  },
+  "Soft Glas — How Strange": {
+   "colors": {
+    "src": "/assets/img/Soft GlasHow Strange.jpg",
+    "palette": [
+     [
+      "#0a1b11",
+      0.375
+     ],
+     [
+      "#122820",
+      0.349
+     ],
+     [
+      "#49493f",
+      0.094
+     ],
+     [
+      "#cea192",
+      0.092
+     ],
+     [
+      "#907363",
+      0.091
+     ]
+    ],
+    "average": "#31382e",
+    "accent": "#cea192",
+    "hue": 16,
+    "saturation": 0.102,
+    "lightness": 0.199
+   }
+  },
+  "Solange — A Seat at the Table": {
+   "colors": {
+    "src": "/assets/img/SolangeA Seat at the Table.jpg",
+    "palette": [
+     [
+      "#d5dac7",
+      0.337
+     ],
+     [
+      "#163b59",
+      0.313
+     ],
+     [
+      "#8c756a",
+      0.168
+     ],
+     [
+      "#4e535c",
+      0.11
+     ],
+     [
+      "#b29d8a",
+      0.073
+     ]
+    ],
+    "average": "#7b8485",
+    "accent": "#163b59",
+    "hue": 207,
+    "saturation": 0.037,
+    "lightness": 0.503
+   }
+  },
+  "Spellling — The Turning Wheel": {
+   "colors": {
+    "src": "/assets/img/SpelllingThe Turning Wheel.jpg",
+    "palette": [
+     [
+      "#080403",
+      0.357
+     ],
+     [
+      "#f2f2f2",
+      0.339
+     ],
+     [
+      "#625e5d",
+      0.118
+     ],
+     [
+      "#aca9a9",
+      0.099
+     ],
+     [
+      "#312d2d",
+      0.086
+     ]
+    ],
+    "average": "#767373",
+    "accent": "#080403",
+    "hue": 12,
+    "saturation": 0.013,
+    "lightness": 0.456
+   }
+  },
+  "St. Vincent — St. Vincent": {
+   "colors": {
+    "src": "/assets/img/St. VincentSt. Vincent.jpg",
+    "palette": [
+     [
+      "#d7d3d7",
+      0.42
+     ],
+     [
+      "#cbbec0",
+      0.27
+     ],
+     [
+      "#ecd8da",
+      0.17
+     ],
+     [
+      "#231d30",
+      0.087
+     ],
+     [
+      "#846975",
+      0.054
+     ]
+    ],
+    "average": "#c3b9be",
+    "accent": "#ecd8da",
+    "hue": 355,
+    "saturation": 0.08,
+    "lightness": 0.745
+   }
+  },
+  "Stella Donnelly — Thrush Metal": {
+   "colors": {
+    "src": "/assets/img/Stella DonnellyThrush Metal.jpg",
+    "palette": [
+     [
+      "#dfded0",
+      0.237
+     ],
+     [
+      "#bcb3a1",
+      0.235
+     ],
+     [
+      "#2e2422",
+      0.194
+     ],
+     [
+      "#614c3d",
+      0.192
+     ],
+     [
+      "#a48565",
+      0.142
+     ]
+    ],
+    "average": "#948778",
+    "accent": "#a48565",
+    "hue": 31,
+    "saturation": 0.115,
+    "lightness": 0.525
+   }
+  },
+  "Stella Donnelly — Beware of the Dogs": {
+   "colors": {
+    "src": "/assets/img/Stella DonnellyBeware of the Dogs.jpg",
+    "palette": [
+     [
+      "#dbaf76",
+      0.356
+     ],
+     [
+      "#e5c289",
+      0.217
+     ],
+     [
+      "#c59460",
+      0.217
+     ],
+     [
+      "#936645",
+      0.121
+     ],
+     [
+      "#302217",
+      0.089
+     ]
+    ],
+    "average": "#c09867",
+    "accent": "#dbaf76",
+    "hue": 34,
+    "saturation": 0.415,
+    "lightness": 0.578
+   }
+  },
+  "Sufjan Stevens — Enjoy Your Rabbit": {
+   "colors": {
+    "src": "/assets/img/Sufjan StevensEnjoy Your Rabbit.jpg",
+    "palette": [
+     [
+      "#dfeefa",
+      0.467
+     ],
+     [
+      "#fdfefe",
+      0.274
+     ],
+     [
+      "#07b2ed",
+      0.144
+     ],
+     [
+      "#a3c4dc",
+      0.074
+     ],
+     [
+      "#b61831",
+      0.04
+     ]
+    ],
+    "average": "#c2deef",
+    "accent": "#07b2ed",
+    "hue": 195,
+    "saturation": 0.578,
+    "lightness": 0.849
+   }
+  },
+  "Sufjan Stevens — Michigan": {
+   "colors": {
+    "src": "/assets/img/Sufjan StevensMichigan.jpg",
+    "palette": [
+     [
+      "#f3edd9",
+      0.444
+     ],
+     [
+      "#c8d1c2",
+      0.22
+     ],
+     [
+      "#b5a590",
+      0.154
+     ],
+     [
+      "#ab6b5e",
+      0.116
+     ],
+     [
+      "#f3f7f8",
+      0.066
+     ]
+    ],
+    "average": "#d8cdbc",
+    "accent": "#ab6b5e",
+    "hue": 11,
+    "saturation": 0.256,
+    "lightness": 0.792
+   }
+  },
+  "Sufjan Stevens — Illinois": {
+   "colors": {
+    "src": "/assets/img/Sufjan StevensIllinois.jpg",
+    "palette": [
+     [
+      "#6d7d81",
+      0.303
+     ],
+     [
+      "#435b68",
+      0.287
+     ],
+     [
+      "#e1af49",
+      0.156
+     ],
+     [
+      "#333537",
+      0.145
+     ],
+     [
+      "#a4aa9b",
+      0.109
+     ]
+    ],
+    "average": "#717669",
+    "accent": "#e1af49",
+    "hue": 40,
+    "saturation": 0.056,
+    "lightness": 0.437
+   }
+  },
+  "Sufjan Stevens — Chicago (Demo)": {
+   "colors": {
+    "src": "/assets/img/Sufjan StevensChicago (Demo).jpg",
+    "palette": [
+     [
+      "#f7fafb",
+      0.41
+     ],
+     [
+      "#019edc",
+      0.285
+     ],
+     [
+      "#ac252d",
+      0.239
+     ],
+     [
+      "#d1b3b4",
+      0.043
+     ],
+     [
+      "#ae656e",
+      0.023
+     ]
+    ],
+    "average": "#9ca6bb",
+    "accent": "#019edc",
+    "hue": 197,
+    "saturation": 0.185,
+    "lightness": 0.671
+   }
+  },
+  "Sufjan Stevens — Age of Adz": {
+   "colors": {
+    "src": "/assets/img/Sufjan StevensAge of Adz.jpg",
+    "palette": [
+     [
+      "#d5b29f",
+      0.559
+     ],
+     [
+      "#554037",
+      0.123
+     ],
+     [
+      "#1f1713",
+      0.113
+     ],
+     [
+      "#a77a69",
+      0.103
+     ],
+     [
+      "#b33026",
+      0.102
+     ]
+    ],
+    "average": "#a87f70",
+    "accent": "#b33026",
+    "hue": 4,
+    "saturation": 0.245,
+    "lightness": 0.55
+   }
+  },
+  "Sufjan Stevens — All Delighted People": {
+   "colors": {
+    "src": "/assets/img/Sufjan StevensAll Delighted People.jpg",
+    "palette": [
+     [
+      "#73594f",
+      0.285
+     ],
+     [
+      "#937b6f",
+      0.264
+     ],
+     [
+      "#453631",
+      0.188
+     ],
+     [
+      "#aea098",
+      0.171
+     ],
+     [
+      "#d3ccc9",
+      0.092
+     ]
+    ],
+    "average": "#86726a",
+    "accent": "#73594f",
+    "hue": 17,
+    "saturation": 0.118,
+    "lightness": 0.47
+   }
+  },
+  "Sufjan Stevens — Carrie and Lowell": {
+   "colors": {
+    "src": "/assets/img/Sufjan StevensCarrie and Lowell.jpg",
+    "palette": [
+     [
+      "#323738",
+      0.307
+     ],
+     [
+      "#677171",
+      0.239
+     ],
+     [
+      "#454f51",
+      0.207
+     ],
+     [
+      "#a1a393",
+      0.179
+     ],
+     [
+      "#dadcdb",
+      0.069
+     ]
+    ],
+    "average": "#626966",
+    "accent": "#a1a393",
+    "hue": 69,
+    "saturation": 0.033,
+    "lightness": 0.397
+   }
+  },
+  "Sufjan Stevens — Exploding Whale / Fourth of July (PPD Remix)": {
+   "colors": {
+    "src": "/assets/img/Sufjan StevensExploding Whale Fourth of July (PPD Remix).jpg",
+    "palette": [
+     [
+      "#859188",
+      0.274
+     ],
+     [
+      "#99a6b5",
+      0.27
+     ],
+     [
+      "#5b727d",
+      0.192
+     ],
+     [
+      "#d0c17d",
+      0.146
+     ],
+     [
+      "#977357",
+      0.118
+     ]
+    ],
+    "average": "#8f948a",
+    "accent": "#d0c17d",
+    "hue": 49,
+    "saturation": 0.043,
+    "lightness": 0.562
+   }
+  },
+  "Sufjan Stevens — The Ascension": {
+   "colors": {
+    "src": "/assets/img/Sufjan StevensThe Ascension.jpg",
+    "palette": [
+     [
+      "#313336",
+      0.234
+     ],
+     [
+      "#759b9c",
+      0.211
+     ],
+     [
+      "#ae685a",
+      0.197
+     ],
+     [
+      "#596c6c",
+      0.189
+     ],
+     [
+      "#cdad52",
+      0.169
+     ]
+    ],
+    "average": "#7a7362",
+    "accent": "#cdad52",
+    "hue": 44,
+    "saturation": 0.112,
+    "lightness": 0.43
+   }
+  },
+  "SZA — CTRL": {
+   "colors": {
+    "src": "/assets/img/SZACTRL.jpg",
+    "palette": [
+     [
+      "#636f56",
+      0.237
+     ],
+     [
+      "#1d251e",
+      0.233
+     ],
+     [
+      "#344737",
+      0.201
+     ],
+     [
+      "#969077",
+      0.192
+     ],
+     [
+      "#c8bdb1",
+      0.137
+     ]
+    ],
+    "average": "#616756",
+    "accent": "#969077",
+    "hue": 50,
+    "saturation": 0.091,
+    "lightness": 0.369
+   }
+  },
+  "SZA — Good Days": {
+   "colors": {
+    "src": "/assets/img/SZAGood Days.jpg",
+    "palette": [
+     [
+      "#4e453f",
+      0.286
+     ],
+     [
+      "#795e51",
+      0.241
+     ],
+     [
+      "#2c2726",
+      0.215
+     ],
+     [
+      "#cacfc9",
+      0.135
+     ],
+     [
+      "#9e9184",
+      0.124
+     ]
+    ],
+    "average": "#6c6059",
+    "accent": "#795e51",
+    "hue": 20,
+    "saturation": 0.096,
+    "lightness": 0.385
+   }
+  },
+  "SZA — SOS": {
+   "colors": {
+    "src": "/assets/img/SZASOS.jpg",
+    "palette": [
+     [
+      "#14364c",
+      0.341
+     ],
+     [
+      "#1b4864",
+      0.296
+     ],
+     [
+      "#112533",
+      0.207
+     ],
+     [
+      "#365a73",
+      0.126
+     ],
+     [
+      "#948e91",
+      0.03
+     ]
+    ],
+    "average": "#1e3f55",
+    "accent": "#1b4864",
+    "hue": 203,
+    "saturation": 0.483,
+    "lightness": 0.224
+   }
+  },
+  "Ta-Ku — Songs to Break Up To": {
+   "colors": {
+    "src": "/assets/img/Ta-KuSongs to Break Up To.jpg",
+    "palette": [
+     [
+      "#1d1622",
+      0.345
+     ],
+     [
+      "#100e1a",
+      0.291
+     ],
+     [
+      "#392830",
+      0.186
+     ],
+     [
+      "#5e4246",
+      0.135
+     ],
+     [
+      "#947573",
+      0.042
+     ]
+    ],
+    "average": "#2c212a",
+    "accent": "#5e4246",
+    "hue": 351,
+    "saturation": 0.146,
+    "lightness": 0.151
+   }
+  },
+  "Ta-Ku — Songs to Make Up To": {
+   "colors": {
+    "src": "/assets/img/Ta-KuSongs to Make Up To.jpg",
+    "palette": [
+     [
+      "#1d1a1a",
+      0.243
+     ],
+     [
+      "#342929",
+      0.218
+     ],
+     [
+      "#52403e",
+      0.218
+     ],
+     [
+      "#74615e",
+      0.202
+     ],
+     [
+      "#a5928c",
+      0.118
+     ]
+    ],
+    "average": "#4f4240",
+    "accent": "#a5928c",
+    "hue": 15,
+    "saturation": 0.104,
+    "lightness": 0.282
+   }
+  },
+  "Ta-Ku — (m)edian": {
+   "colors": {
+    "src": "/assets/img/Ta-Ku(m)edian.jpg",
+    "palette": [
+     [
+      "#13171c",
+      0.35
+     ],
+     [
+      "#1b2025",
+      0.293
+     ],
+     [
+      "#312e2e",
+      0.184
+     ],
+     [
+      "#4e4848",
+      0.131
+     ],
+     [
+      "#8b8484",
+      0.043
+     ]
+    ],
+    "average": "#28292c",
+    "accent": "#1b2025",
+    "hue": 210,
+    "saturation": 0.052,
+    "lightness": 0.165
+   }
+  },
+  "Talking Heads — Speaking in Tongues": {
+   "colors": {
+    "src": "/assets/img/Talking HeadsSpeaking in Tongues.jpg",
+    "palette": [
+     [
+      "#588ec5",
+      0.295
+     ],
+     [
+      "#eaac1a",
+      0.289
+     ],
+     [
+      "#a7b07b",
+      0.212
+     ],
+     [
+      "#d8694f",
+      0.147
+     ],
+     [
+      "#cfc3c7",
+      0.057
+     ]
+    ],
+    "average": "#ac9c72",
+    "accent": "#eaac1a",
+    "hue": 42,
+    "saturation": 0.259,
+    "lightness": 0.562
+   }
+  },
+  "Taylor Swift — Folklore": {
+   "colors": {
+    "src": "/assets/img/Taylor SwiftFolklore.jpg",
+    "palette": [
+     [
+      "#e8e8e8",
+      0.31
+     ],
+     [
+      "#464646",
+      0.235
+     ],
+     [
+      "#6d6d6d",
+      0.16
+     ],
+     [
+      "#bfbfbf",
+      0.154
+     ],
+     [
+      "#979797",
+      0.141
+     ]
+    ],
+    "average": "#9c9c9c",
+    "accent": "#e8e8e8",
+    "hue": 0,
+    "saturation": 0,
+    "lightness": 0.614
+   }
+  },
+  "Tegan and Sara — So Jealous": {
+   "colors": {
+    "src": "/assets/img/Tegan and SaraSo Jealous.jpg",
+    "palette": [
+     [
+      "#000000",
+      0.79
+     ],
+     [
+      "#c40605",
+      0.082
+     ],
+     [
+      "#770607",
+      0.058
+     ],
+     [
+      "#3f1818",
+      0.038
+     ],
+     [
+      "#1a0405",
+      0.033
+     ]
+    ],
+    "average": "#1a0202",
+    "accent": "#c40605",
+    "hue": 0,
+    "saturation": 0.866,
+    "lightness": 0.055
+   }
+  },
+  "Tegan and Sara — The Con": {
+   "colors": {
+    "src": "/assets/img/Tegan and SaraThe Con.jpg",
+    "palette": [
+     [
+      "#120807",
+      0.38
+     ],
+     [
+      "#cfbda6",
+      0.322
+     ],
+     [
+      "#b5a18b",
+      0.161
+     ],
+     [
+      "#857464",
+      0.093
+     ],
+     [
+      "#35221d",
+      0.044
+     ]
+    ],
+    "average": "#756659",
+    "accent": "#cfbda6",
+    "hue": 34,
+    "saturation": 0.137,
+    "lightness": 0.405
+   }
+  },
+  "Tegan and Sara — Love You to Death": {
+   "colors": {
+    "src": "/assets/img/Tegan and SaraLove You to Death.jpg",
+    "palette": [
+     [
+      "#211832",
+      0.417
+     ],
+     [
+      "#eee0e1",
+      0.233
+     ],
+     [
+      "#d7a9a4",
+      0.177
+     ],
+     [
+      "#bd7a7f",
+      0.092
+     ],
+     [
+      "#794757",
+      0.082
+     ]
+    ],
+    "average": "#866d79",
+    "accent": "#bd7a7f",
+    "hue": 356,
+    "saturation": 0.106,
+    "lightness": 0.477
+   }
+  },
+  "The Avalanches — Since I Left You": {
+   "colors": {
+    "src": "/assets/img/The AvalanchesSince I Left You.jpg",
+    "palette": [
+     [
+      "#234b5c",
+      0.38
+     ],
+     [
+      "#195667",
+      0.345
+     ],
+     [
+      "#323f48",
+      0.192
+     ],
+     [
+      "#49686c",
+      0.055
+     ],
+     [
+      "#788d8c",
+      0.028
+     ]
+    ],
+    "average": "#27505e",
+    "accent": "#195667",
+    "hue": 193,
+    "saturation": 0.417,
+    "lightness": 0.261
+   }
+  },
+  "The Avalanches — Wildflower": {
+   "colors": {
+    "src": "/assets/img/The AvalanchesWildflower.jpg",
+    "palette": [
+     [
+      "#ebd2a6",
+      0.302
+     ],
+     [
+      "#0f1015",
+      0.27
+     ],
+     [
+      "#da5038",
+      0.232
+     ],
+     [
+      "#5d778c",
+      0.132
+     ],
+     [
+      "#703526",
+      0.065
+     ]
+    ],
+    "average": "#91695a",
+    "accent": "#da5038",
+    "hue": 9,
+    "saturation": 0.237,
+    "lightness": 0.46
+   }
+  },
+  "The Avalanches — We Will Always Love You": {
+   "colors": {
+    "src": "/assets/img/The AvalanchesWe Will Always Love You.jpg",
+    "palette": [
+     [
+      "#171a48",
+      0.32
+     ],
+     [
+      "#bbdfd6",
+      0.279
+     ],
+     [
+      "#83c8d3",
+      0.184
+     ],
+     [
+      "#2f4486",
+      0.139
+     ],
+     [
+      "#447fbd",
+      0.078
+     ]
+    ],
+    "average": "#607f9b",
+    "accent": "#2f4486",
+    "hue": 225,
+    "saturation": 0.237,
+    "lightness": 0.491
+   }
+  },
+  "The Cure — Disintegration": {
+   "colors": {
+    "src": "/assets/img/The CureDisintegration.jpg",
+    "palette": [
+     [
+      "#09080d",
+      0.27
+     ],
+     [
+      "#1a1c1e",
+      0.23
+     ],
+     [
+      "#b1c8c9",
+      0.176
+     ],
+     [
+      "#6b8480",
+      0.175
+     ],
+     [
+      "#3b4746",
+      0.149
+     ]
+    ],
+    "average": "#434e4f",
+    "accent": "#6b8480",
+    "hue": 171,
+    "saturation": 0.079,
+    "lightness": 0.286
+   }
+  },
+  "The Neighbourhood — Chip Chrome & The Mono-Tones": {
+   "colors": {
+    "src": "/assets/img/The NeighbourhoodChip.jpg",
+    "palette": [
+     [
+      "#f6fbfb",
+      0.452
+     ],
+     [
+      "#1ab39b",
+      0.206
+     ],
+     [
+      "#4bd4c8",
+      0.156
+     ],
+     [
+      "#a0e3e1",
+      0.12
+     ],
+     [
+      "#26595b",
+      0.066
+     ]
+    ],
+    "average": "#96d8d1",
+    "accent": "#1ab39b",
+    "hue": 171,
+    "saturation": 0.463,
+    "lightness": 0.718
+   }
+  },
+  "The Police — Zenyatta Mondatta": {
+   "colors": {
+    "src": "/assets/img/PoliceZenyatta Mondatta.jpg",
+    "palette": [
+     [
+      "#e4583d",
+      0.253
+     ],
+     [
+      "#1d1816",
+      0.217
+     ],
+     [
+      "#f3a339",
+      0.19
+     ],
+     [
+      "#8c5b66",
+      0.17
+     ],
+     [
+      "#29528f",
+      0.17
+     ]
+    ],
+    "average": "#8d5848",
+    "accent": "#f3a339",
+    "hue": 34,
+    "saturation": 0.321,
+    "lightness": 0.418
+   }
+  },
+  "The Shins — Chutes Too Narrow": {
+   "colors": {
+    "src": "/assets/img/ShinsChutes Too Narrow.jpg",
+    "palette": [
+     [
+      "#d8e3d6",
+      0.337
+     ],
+     [
+      "#a8d080",
+      0.263
+     ],
+     [
+      "#918f7b",
+      0.235
+     ],
+     [
+      "#edd476",
+      0.104
+     ],
+     [
+      "#e79730",
+      0.061
+     ]
+    ],
+    "average": "#bec496",
+    "accent": "#edd476",
+    "hue": 47,
+    "saturation": 0.283,
+    "lightness": 0.678
+   }
+  },
+  "The Smashing Pumpkins — Siamese Dream": {
+   "colors": {
+    "src": "/assets/img/The Smashing PumpkinsSiamese Dream.jpg",
+    "palette": [
+     [
+      "#e677ae",
+      0.257
+     ],
+     [
+      "#e55c26",
+      0.257
+     ],
+     [
+      "#854888",
+      0.251
+     ],
+     [
+      "#4a3382",
+      0.16
+     ],
+     [
+      "#b6609c",
+      0.076
+     ]
+    ],
+    "average": "#b15779",
+    "accent": "#e55c26",
+    "hue": 17,
+    "saturation": 0.364,
+    "lightness": 0.518
+   }
+  },
+  "The Smashing Pumpkins — Mellon Collie and the Infinite Sadness": {
+   "colors": {
+    "src": "/assets/img/The Smashing PumpkinsMellon Collie and the Infinite Sadness.jpg",
+    "palette": [
+     [
+      "#1f2c28",
+      0.444
+     ],
+     [
+      "#655532",
+      0.169
+     ],
+     [
+      "#413d2a",
+      0.158
+     ],
+     [
+      "#8b6c39",
+      0.151
+     ],
+     [
+      "#ae883f",
+      0.078
+     ]
+    ],
+    "average": "#4b462f",
+    "accent": "#8b6c39",
+    "hue": 38,
+    "saturation": 0.236,
+    "lightness": 0.239
+   }
+  },
+  "The Smile — A Light for Attracting Attention": {
+   "colors": {
+    "src": "/assets/img/The SmileA Light for Attracting Attention.jpg",
+    "palette": [
+     [
+      "#4d6c97",
+      0.306
+     ],
+     [
+      "#bfa378",
+      0.276
+     ],
+     [
+      "#9c6744",
+      0.155
+     ],
+     [
+      "#e4e4e0",
+      0.145
+     ],
+     [
+      "#8f9eb2",
+      0.118
+     ]
+    ],
+    "average": "#96918f",
+    "accent": "#4d6c97",
+    "hue": 215,
+    "saturation": 0.033,
+    "lightness": 0.575
+   }
+  },
+  "The Strokes — Is This It (UK Cover)": {
+   "colors": {
+    "src": "/assets/img/The StrokesIs This It (UK Cover).jpg",
+    "palette": [
+     [
+      "#eaeae8",
+      0.736
+     ],
+     [
+      "#1b1a17",
+      0.125
+     ],
+     [
+      "#cdc9c4",
+      0.074
+     ],
+     [
+      "#8a8681",
+      0.039
+     ],
+     [
+      "#f3f3f2",
+      0.026
+     ]
+    ],
+    "average": "#cbcac8",
+    "accent": "#1b1a17",
+    "hue": 44,
+    "saturation": 0.027,
+    "lightness": 0.789
+   }
+  },
+  "The Strokes — Is This It (US Cover)": {
+   "colors": {
+    "src": "/assets/img/The StrokesIs This It (US Cover).jpg",
+    "palette": [
+     [
+      "#f7c33b",
+      0.257
+     ],
+     [
+      "#347678",
+      0.236
+     ],
+     [
+      "#399daf",
+      0.214
+     ],
+     [
+      "#c7944c",
+      0.149
+     ],
+     [
+      "#83795a",
+      0.144
+     ]
+    ],
+    "average": "#889769",
+    "accent": "#f7c33b",
+    "hue": 43,
+    "saturation": 0.179,
+    "lightness": 0.503
+   }
+  },
+  "The Strokes — Room on Fire": {
+   "colors": {
+    "src": "/assets/img/The StrokesRoom on Fire.jpg",
+    "palette": [
+     [
+      "#4e3830",
+      0.261
+     ],
+     [
+      "#1e211d",
+      0.255
+     ],
+     [
+      "#824a38",
+      0.203
+     ],
+     [
+      "#070705",
+      0.196
+     ],
+     [
+      "#cf7740",
+      0.086
+     ]
+    ],
+    "average": "#493126",
+    "accent": "#cf7740",
+    "hue": 23,
+    "saturation": 0.319,
+    "lightness": 0.218
+   }
+  },
+  "The Strokes — Comedown Machine": {
+   "colors": {
+    "src": "/assets/img/The StrokesComedown Machine.jpg",
+    "palette": [
+     [
+      "#c12718",
+      0.513
+     ],
+     [
+      "#b32115",
+      0.251
+     ],
+     [
+      "#c3a289",
+      0.147
+     ],
+     [
+      "#971b11",
+      0.045
+     ],
+     [
+      "#bd6650",
+      0.044
+     ]
+    ],
+    "average": "#bc3a2a",
+    "accent": "#c12718",
+    "hue": 6,
+    "saturation": 0.635,
+    "lightness": 0.451
+   }
+  },
+  "The Tallest Man on Earth — The Wild Hunt": {
+   "colors": {
+    "src": "/assets/img/The Tallest Man on EarthThe Wild Hunt.jpg",
+    "palette": [
+     [
+      "#38211d",
+      0.333
+     ],
+     [
+      "#8f9ab3",
+      0.293
+     ],
+     [
+      "#b3b8cf",
+      0.22
+     ],
+     [
+      "#e1d6e3",
+      0.119
+     ],
+     [
+      "#525261",
+      0.034
+     ]
+    ],
+    "average": "#827d8a",
+    "accent": "#8f9ab3",
+    "hue": 221,
+    "saturation": 0.054,
+    "lightness": 0.516
+   }
+  },
+  "The Tallest Man on Earth — Dark Bird is Home": {
+   "colors": {
+    "src": "/assets/img/The Tallest Man on EarthDark Bird is Home.jpg",
+    "palette": [
+     [
+      "#100f0e",
+      0.234
+     ],
+     [
+      "#7d8385",
+      0.209
+     ],
+     [
+      "#3e362f",
+      0.202
+     ],
+     [
+      "#625d51",
+      0.181
+     ],
+     [
+      "#9ea2a4",
+      0.174
+     ]
+    ],
+    "average": "#575754",
+    "accent": "#625d51",
+    "hue": 44,
+    "saturation": 0.022,
+    "lightness": 0.336
+   }
+  },
+  "The Weeknd — The Highlights": {
+   "colors": {
+    "src": "/assets/img/The Highlights.jpg",
+    "palette": [
+     [
+      "#020101",
+      0.516
+     ],
+     [
+      "#1b0503",
+      0.241
+     ],
+     [
+      "#341513",
+      0.138
+     ],
+     [
+      "#7b120f",
+      0.063
+     ],
+     [
+      "#9c8b81",
+      0.042
+     ]
+    ],
+    "average": "#1d0b0a",
+    "accent": "#341513",
+    "hue": 4,
+    "saturation": 0.484,
+    "lightness": 0.077
+   }
+  },
+  "The World is a Beautiful Place & I Am No Longer Afraid to Die — Whenever, If Ever": {
+   "colors": {
+    "src": "/assets/img/The World is a Beautiful Place & I Am No Longer Afraid to DieWhenever, If Ever.jpg",
+    "palette": [
+     [
+      "#7f8654",
+      0.348
+     ],
+     [
+      "#55573b",
+      0.234
+     ],
+     [
+      "#34342a",
+      0.218
+     ],
+     [
+      "#abb97d",
+      0.13
+     ],
+     [
+      "#dcdcd0",
+      0.07
+     ]
+    ],
+    "average": "#717653",
+    "accent": "#7f8654",
+    "hue": 69,
+    "saturation": 0.173,
+    "lightness": 0.394
+   }
+  },
+  "Thom Yorke — Anima": {
+   "colors": {
+    "src": "/assets/img/Thom YorkeAnima.jpg",
+    "palette": [
+     [
+      "#8e7864",
+      0.34
+     ],
+     [
+      "#a38b74",
+      0.24
+     ],
+     [
+      "#6c5443",
+      0.163
+     ],
+     [
+      "#dc5615",
+      0.161
+     ],
+     [
+      "#44352a",
+      0.096
+     ]
+    ],
+    "average": "#936a50",
+    "accent": "#dc5615",
+    "hue": 19,
+    "saturation": 0.295,
+    "lightness": 0.445
+   }
+  },
+  "Travis Scott — Utopia": {
+   "colors": {
+    "src": "/assets/img/Travis ScottUtopia.jpg",
+    "palette": [
+     [
+      "#09070a",
+      0.773
+     ],
+     [
+      "#070608",
+      0.134
+     ],
+     [
+      "#251d1f",
+      0.043
+     ],
+     [
+      "#4c4041",
+      0.031
+     ],
+     [
+      "#877a79",
+      0.019
+     ]
+    ],
+    "average": "#0f0c0f",
+    "accent": "#09070a",
+    "hue": 281,
+    "saturation": 0.103,
+    "lightness": 0.053
+   }
+  },
+  "Tyler the Creator — Flower Boy": {
+   "colors": {
+    "src": "/assets/img/Tyler the CreatorFlower Boy.jpg",
+    "palette": [
+     [
+      "#fa9a29",
+      0.326
+     ],
+     [
+      "#4b3e22",
+      0.28
+     ],
+     [
+      "#b7571f",
+      0.211
+     ],
+     [
+      "#edc789",
+      0.098
+     ],
+     [
+      "#a58d74",
+      0.085
+     ]
+    ],
+    "average": "#b27535",
+    "accent": "#fa9a29",
+    "hue": 32,
+    "saturation": 0.543,
+    "lightness": 0.453
+   }
+  },
+  "Tyler the Creator — IGOR": {
+   "colors": {
+    "src": "/assets/img/Tyler the CreatorIGOR.jpg",
+    "palette": [
+     [
+      "#f0afc3",
+      0.501
+     ],
+     [
+      "#373431",
+      0.267
+     ],
+     [
+      "#54504f",
+      0.106
+     ],
+     [
+      "#7b7475",
+      0.069
+     ],
+     [
+      "#a7999d",
+      0.056
+     ]
+    ],
+    "average": "#a27e88",
+    "accent": "#f0afc3",
+    "hue": 341,
+    "saturation": 0.16,
+    "lightness": 0.565
+   }
+  },
+  "Vampire Weekend — Vampire Weekend": {
+   "colors": {
+    "src": "/assets/img/Vampire WeekendVampire Weekend.jpg",
+    "palette": [
+     [
+      "#f4841a",
+      0.327
+     ],
+     [
+      "#fbd2bf",
+      0.259
+     ],
+     [
+      "#c06813",
+      0.175
+     ],
+     [
+      "#f39d6a",
+      0.145
+     ],
+     [
+      "#692f05",
+      0.095
+     ]
+    ],
+    "average": "#df8f4d",
+    "accent": "#f4841a",
+    "hue": 29,
+    "saturation": 0.698,
+    "lightness": 0.589
+   }
+  },
+  "Vampire Weekend — Contra": {
+   "colors": {
+    "src": "/assets/img/Vampire WeekendContra.jpg",
+    "palette": [
+     [
+      "#e0cfb0",
+      0.244
+     ],
+     [
+      "#78535a",
+      0.242
+     ],
+     [
+      "#b5958b",
+      0.193
+     ],
+     [
+      "#f4f3f2",
+      0.189
+     ],
+     [
+      "#2d121d",
+      0.132
+     ]
+    ],
+    "average": "#ab938d",
+    "accent": "#e0cfb0",
+    "hue": 38,
+    "saturation": 0.15,
+    "lightness": 0.611
+   }
+  },
+  "Vampire Weekend — Modern Vampires of the City": {
+   "colors": {
+    "src": "/assets/img/Vampire WeekendModern Vampires of the City.jpg",
+    "palette": [
+     [
+      "#fafafb",
+      0.337
+     ],
+     [
+      "#333333",
+      0.234
+     ],
+     [
+      "#d5d6d6",
+      0.155
+     ],
+     [
+      "#6a6b6b",
+      0.153
+     ],
+     [
+      "#a5a5a5",
+      0.121
+     ]
+    ],
+    "average": "#a6a6a6",
+    "accent": "#d5d6d6",
+    "hue": 156,
+    "saturation": 0.002,
+    "lightness": 0.65
+   }
+  },
+  "Vampire Weekend — Father of the Bride": {
+   "colors": {
+    "src": "/assets/img/Vampire WeekendFather of the Bride.jpg",
+    "palette": [
+     [
+      "#fefefe",
+      0.704
+     ],
+     [
+      "#195d7d",
+      0.137
+     ],
+     [
+      "#f17736",
+      0.083
+     ],
+     [
+      "#d4d6d8",
+      0.045
+     ],
+     [
+      "#85969b",
+      0.03
+     ]
+    ],
+    "average": "#d8d8d7",
+    "accent": "#f17736",
+    "hue": 21,
+    "saturation": 0.013,
+    "lightness": 0.846
+   }
+  },
+  "Vince Staples — Vince Staples": {
+   "colors": {
+    "src": "/assets/img/Vince Staples.jpg",
+    "palette": [
+     [
+      "#4b4a46",
+      0.332
+     ],
+     [
+      "#c1baab",
+      0.194
+     ],
+     [
+      "#a6a093",
+      0.181
+     ],
+     [
+      "#68655f",
+      0.15
+     ],
+     [
+      "#88847a",
+      0.144
+     ]
+    ],
+    "average": "#807c73",
+    "accent": "#c1baab",
+    "hue": 41,
+    "saturation": 0.053,
+    "lightness": 0.475
+   }
+  },
+  "Vivaldi — The Four Seasons": {
+   "colors": {
+    "src": "/assets/img/VivaldiThe Four Seasons.jpg",
+    "palette": [
+     [
+      "#898b72",
+      0.247
+     ],
+     [
+      "#f1f2ec",
+      0.233
+     ],
+     [
+      "#708b96",
+      0.227
+     ],
+     [
+      "#abae9f",
+      0.187
+     ],
+     [
+      "#505345",
+      0.106
+     ]
+    ],
+    "average": "#9ca49a",
+    "accent": "#708b96",
+    "hue": 198,
+    "saturation": 0.048,
+    "lightness": 0.623
+   }
+  },
+  "Washed Out — Within and Without": {
+   "colors": {
+    "src": "/assets/img/Washed OutWithin and Without.jpg",
+    "palette": [
+     [
+      "#d3d5d3",
+      0.307
+     ],
+     [
+      "#ca9978",
+      0.307
+     ],
+     [
+      "#91674c",
+      0.161
+     ],
+     [
+      "#f5f7f7",
+      0.15
+     ],
+     [
+      "#1e1815",
+      0.075
+     ]
+    ],
+    "average": "#bda899",
+    "accent": "#ca9978",
+    "hue": 24,
+    "saturation": 0.217,
+    "lightness": 0.67
+   }
+  },
+  "Wilco — Yankee Hotel Foxtrot": {
+   "colors": {
+    "src": "/assets/img/WilcoYankee Hotel Foxtrot.jpg",
+    "palette": [
+     [
+      "#cbb697",
+      0.656
+     ],
+     [
+      "#41392e",
+      0.169
+     ],
+     [
+      "#635948",
+      0.109
+     ],
+     [
+      "#d0bb9c",
+      0.034
+     ],
+     [
+      "#9c8c75",
+      0.032
+     ]
+    ],
+    "average": "#a7957c",
+    "accent": "#cbb697",
+    "hue": 36,
+    "saturation": 0.197,
+    "lightness": 0.569
+   }
+  },
+  "Wilco — Star Wars": {
+   "colors": {
+    "src": "/assets/img/WilcoStar Wars.jpg",
+    "palette": [
+     [
+      "#2d353a",
+      0.538
+     ],
+     [
+      "#b9b4aa",
+      0.223
+     ],
+     [
+      "#574c4c",
+      0.095
+     ],
+     [
+      "#e4dfd6",
+      0.073
+     ],
+     [
+      "#9e8484",
+      0.072
+     ]
+    ],
+    "average": "#666665",
+    "accent": "#2d353a",
+    "hue": 204,
+    "saturation": 0.003,
+    "lightness": 0.398
+   }
+  }
+ },
+ "artists": {}
+}

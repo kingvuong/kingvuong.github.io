@@ -1,0 +1,60 @@
+# Kevin's Collection
+
+An interactive browser for my vinyl collection, live at https://kingvuong.github.io.
+
+- **Shelf**: the IKEA KALLAX (4x2, on its underframe) in 3D. Pick a cubby and flip through it record by record; each one slides out and turns to face you, with a 30-second soundbite.
+- **Records**: every record with search, filters (cubby, genre family, decade) and sorting (shelf order, year, recently added, length, popularity, cover colour).
+- **Artists** and **Genres**: bios, related artists already on the shelf, ones that aren't yet, genre families and tags.
+- **Connections**: a map of artists or albums linked by shared genres and Deezer's related artists.
+- **Stats**: how the collection grew, genres, release years, cubby contents, mainstream vs deep cuts, countries, labels, covers by colour.
+- **Edit**: add, move, fix or remove records from the site; changes are saved to this repository.
+
+There is no build step. It's plain HTML, CSS and JavaScript (three.js for the shelf, d3 for charts, both in `assets/vendor/`).
+
+## Where things live
+
+| Path | What it is |
+| --- | --- |
+| `_data/collection.csv` | **The collection.** One row per record: Artist, Album, Location (cubby 1-8, or e.g. `Wall`), Art, Spotify. Row order within a cubby is the order on the shelf, left to right. |
+| `assets/img/` | Full-size covers (`<Artist><Album>.jpg`, 600x600). |
+| `assets/thumbs/` | Small webp copies, made automatically. |
+| `data/enriched.json` | Album info looked up automatically: year, genres, tracks with 30-second previews, label, length, popularity, Wikipedia summaries, cover colours, date added. Don't edit by hand. |
+| `data/overrides.json` | Fixes for wrong matches (see below). |
+| `scripts/` | The scripts that make thumbnails and look up album info. |
+| `.github/workflows/enrich.yml` | Runs those scripts whenever the collection changes. |
+
+Cubbies are numbered like `assets/img/legend.png`: 1-4 across the top row, 5-8 across the bottom. Cubby 3 holds 7-inch singles, so the 3D shelf draws those smaller.
+
+## Adding a record
+
+**From the site:** open **Edit**, connect a GitHub token once (the page walks through it), then **Add a record**. Search fills in the name and cover. Pick a cubby and save.
+
+**By hand:** add a row to `_data/collection.csv`, put the cover in `assets/img/`, push. Either way, the "Fill in album info" GitHub Action looks the new record up a few minutes later and commits the results.
+
+## Fixing a wrong match
+
+If a record picked up the wrong album info, add an entry to `data/overrides.json` keyed by `Artist — Album` exactly as in the spreadsheet (note the long dash):
+
+```json
+{
+  "albums": {
+    "Some Artist — Some Album": { "itunes": 123456789, "deezer": false, "mb": "<musicbrainz release-group id>", "wiki": "Wikipedia page title" }
+  },
+  "artists": {
+    "Some Artist": { "deezer": 123456, "mb": "<musicbrainz artist id>", "wiki": "Wikipedia page title" }
+  }
+}
+```
+
+Numbers and ids pin the match; `false` means "this source has no match, stop looking". Then delete that record's entry from `data/enriched.json` (or run the workflow with **refresh** ticked) so it's looked up again.
+
+## Running locally
+
+```sh
+npm install          # only needed for the scripts
+npx http-server .    # then open http://localhost:8080
+node scripts/images.mjs    # thumbnails + cover colours
+node scripts/enrich.mjs    # album info (takes ~30 min the first time, seconds after)
+```
+
+Album info comes from the Apple iTunes Search API, Deezer, MusicBrainz and Wikipedia. Previews are Apple's 30-second clips.
