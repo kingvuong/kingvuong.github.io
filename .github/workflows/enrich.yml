@@ -33,6 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref }} # the branch as it is now, including earlier runs' results
           fetch-depth: 0 # full history, used for each record's "date added"
       - uses: actions/setup-node@v4
         with:
@@ -42,14 +43,16 @@ jobs:
       - name: Thumbnails and cover colours
         run: node scripts/images.mjs
       - name: Look up album info
-        run: node scripts/enrich.mjs ${{ inputs.refresh && '--refresh' || '' }} 2>&1 | tee data/enrich-log.txt
+        # Progress is saved as it goes, so a slow run still commits what it found.
+        run: timeout 70m node scripts/enrich.mjs ${{ inputs.refresh && '--refresh' || '' }} 2>&1 | tee data/enrich-log.txt || true
       - name: Commit results
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
           git add data assets/thumbs
           if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
-          git commit -m "Update album info [skip ci]"
+          git commit -m "Update album info"
           for i in 1 2 3; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
             sleep 5

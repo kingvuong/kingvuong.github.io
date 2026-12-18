@@ -1,0 +1,299 @@
+// Editing the collection from the site: add records, move them between cubbies,
+// fix details, remove them. Changes queue up in this browser and are saved to
+// GitHub in one commit.
+import { CUBBIES, locationLabel, parseCSV, toCSV, artURL } from '../data.js';
+import { esc, h, toast, coverImg, debounce } from '../ui.js';
+import { jsonp } from '../audio.js';
+import {
+  pendingOps, pushOp, clearOps, undoOp, describeOps, getToken, setToken, hasToken, checkToken, saveOps, REPO,
+} from '../github.js';
+
+// ------------------------------------------------------------------ the Edit page
+export function mount(el, app) {
+  const render = () => {
+    const ops = pendingOps();
+    el.innerHTML = `<div class="page">
+      <div class="page-head"><h1>Edit the collection</h1>
+        <p class="lede">Add records, move them between cubbies, or fix their details. Changes wait here until you save them to GitHub, which updates the live site in about a minute. Album info, thumbnails and colours for new records fill in on their own a few minutes after that.</p></div>
+
+      <div class="panels">
+        <section class="panel">
+          <h2>Add a record</h2>
+          <p class="sub">Search Apple Music to fill in the name and cover, or type it in yourself.</p>
+          <button class="btn primary" data-add>Add a record</button>
+        </section>
+        <section class="panel">
+          <h2>Move or fix a record</h2>
+          <p class="sub">Open any record and choose “Edit or move”, or use the cubby buttons while flipping through the 3D shelf.</p>
+          <button class="btn" data-find>Find a record</button>
+        </section>
+      </div>
+
+      <section class="panel" style="margin-bottom:16px">
+        <h2>Unsaved changes</h2>
+        ${ops.length ? `<ul class="ops">${describeOps(ops).split('\n').filter((l) => /^(- |Add |Move |Edit |Remove )/.test(l)).map((l) => `<li>${esc(l.replace(/^- /, ''))}</li>`).join('') || `<li>${esc(describeOps(ops).split('\n')[0])}</li>`}</ul>
+          <div class="modal-actions" style="justify-content:flex-start">
+            <button class="btn primary" data-save ${hasToken() ? '' : 'disabled'}>Save to GitHub</button>
+            <button class="btn ghost" data-undo>Undo last</button>
+            <button class="btn ghost" data-csv>Download spreadsheet</button>
+            <button class="btn danger" data-discard>Discard all</button>
+          </div>
+          <p class="note" data-status></p>` : '<p class="sub">Nothing waiting to be saved.</p>'}
+      </section>
+
+      <section class="panel">
+        <h2>GitHub connection</h2>
+        ${hasToken() ? `<p class="ok" data-tokstate>Connected. Checking…</p>
+          <div class="modal-actions" style="justify-content:flex-start"><button class="btn ghost" data-forget>Disconnect this browser</button></div>`
+        : `<p class="sub">Saving needs a GitHub token that can write to this site's repository. It is stored only in this browser.</p>
+          <ol class="steps">
+            <li>Open <a class="more" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">new fine-grained token</a> on GitHub.</li>
+            <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>${esc(REPO.owner)}/${esc(REPO.repo)}</b>.</li>
+            <li>Under <b>Permissions → Repository permissions</b>, set <b>Contents</b> to <b>Read and write</b>.</li>
+            <li>Generate it and paste it here.</li>
+          </ol>
+          <div class="row one"><label class="field"><span>Token</span><input type="password" data-token placeholder="github_pat_…" autocomplete="off"></label></div>
+          <div class="modal-actions" style="justify-content:flex-start"><button class="btn primary" data-connect>Connect</button></div>
+          <p class="note">Without a token you can still make changes here and download the spreadsheet.</p>`}
+      </section>
+    </div>`;
+    if (hasToken()) {
+      checkToken().then((r) => { const s = el.querySelector('[data-tokstate]'); if (s) s.textContent = `Connected to ${r.full_name}. Saves go to the ${REPO.branch} branch.`; })
+        .catch((e) => { const s = el.querySelector('[data-tokstate]'); if (s) { s.className = 'warn'; s.textContent = e.message; } });
+    }
+  };
+
+  el.addEventListener('click', async (e) => {
+    const t = e.target;
+    if (t.closest('[data-add]')) openAdd(app);
+    else if (t.closest('[data-find]')) app.openSearch();
+    else if (t.closest('[data-undo]')) undoOp();
+    else if (t.closest('[data-discard]')) {
+      const b = t.closest('[data-discard]');
+      if (b.dataset.sure) { clearOps(); } else { b.dataset.sure = '1'; b.textContent = 'Click again to discard'; }
+    } else if (t.closest('[data-csv]')) downloadCSV(app);
+    else if (t.closest('[data-forget]')) { setToken(''); render(); }
+    else if (t.closest('[data-connect]')) {
+      const v = el.querySelector('[data-token]').value.trim();
+      if (!v) return;
+      setToken(v);
+      try { await checkToken(); toast('Connected to GitHub.'); render(); app.reload(); }
+      catch (err) { setToken(''); toast(err.message, 7000); }
+    } else if (t.closest('[data-save]')) {
+      const b = t.closest('[data-save]');
+      const status = el.querySelector('[data-status]');
+      b.disabled = true;
+      try {
+        await saveOps(parseCSV, toCSV, (s) => (status.textContent = s + '…'));
+        toast('Saved to GitHub. The live site updates in about a minute.', 6000);
+      } catch (err) { status.textContent = `Couldn't save: ${err.message}`; b.disabled = false; }
+    }
+  });
+  render();
+  const cleanup = () => {};
+  return cleanup;
+}
+
+async function downloadCSV(app) {
+  let csv;
+  try { csv = await fetch('/_data/collection.csv', { cache: 'no-cache' }).then((r) => r.text()); } catch { return; }
+  const { head, rows } = parseCSV(csv);
+  const { applyOps } = await import('../github.js');
+  const out = toCSV(head, applyOps(rows, pendingOps()).map(({ _preview, ...r }) => r));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([out], { type: 'text/csv' }));
+  a.download = 'collection.csv';
+  a.click();
+  toast('Downloaded. Replace _data/collection.csv with it, and add any new covers to assets/img/.', 7000);
+}
+
+// ------------------------------------------------------------------ modal helpers
+function modal(html) {
+  const el = h(`<div class="modal" role="dialog" aria-modal="true"><div class="modal-box">${html}</div></div>`);
+  document.body.appendChild(el);
+  const close = () => { el.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  document.addEventListener('keydown', onKey);
+  el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('[data-cancel]')) close(); });
+  setTimeout(() => el.querySelector('input,button')?.focus(), 30);
+  return { el, close };
+}
+
+function cubbyPicker(app, current) {
+  const counts = Object.fromEntries(CUBBIES.map((c) => [c, app.model.records.filter((r) => r.location === c).length]));
+  return `<div class="cubby-pick" data-cubbies>${['1', '2', '3', '4', '5', '6', '7', '8'].map((c) =>
+    `<button type="button" data-cubby="${c}" class="${current === c ? 'on' : ''}">Cubby ${c}<small>${counts[c] ? `${counts[c]} records` : 'empty'}</small></button>`).join('')}</div>
+    <label class="field wall-pick"><span>Or somewhere else (e.g. Wall)</span><input data-loc-other value="${/^[1-8]$/.test(current || '') ? '' : esc(current || '')}" placeholder="Wall"></label>`;
+}
+function wireCubbies(root, onChange) {
+  const other = root.querySelector('[data-loc-other]');
+  let value = root.querySelector('[data-cubby].on')?.dataset.cubby || other.value.trim();
+  root.querySelector('[data-cubbies]').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-cubby]');
+    if (!b) return;
+    root.querySelectorAll('[data-cubby]').forEach((x) => x.classList.toggle('on', x === b));
+    other.value = '';
+    value = b.dataset.cubby;
+    onChange?.(value);
+  });
+  other.addEventListener('input', () => {
+    if (other.value.trim()) { root.querySelectorAll('[data-cubby]').forEach((x) => x.classList.remove('on')); value = other.value.trim(); }
+    onChange?.(value);
+  });
+  return () => value;
+}
+
+/** Turn an image (File, Blob or URL) into a 600x600 JPEG, base64-encoded. */
+async function toJpegBase64(src) {
+  const url = typeof src === 'string' ? src : URL.createObjectURL(src);
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.src = url;
+  await img.decode();
+  const c = document.createElement('canvas');
+  c.width = c.height = 600;
+  const g = c.getContext('2d');
+  const s = Math.min(img.naturalWidth, img.naturalHeight);
+  g.drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, 600, 600);
+  const data = c.toDataURL('image/jpeg', 0.86);
+  return data.split(',')[1];
+}
+
+const safeName = (s) => s.replace(/[\\/:*?"<>|#%]/g, '').trim();
+
+function coverDrop(root, onImage) {
+  const drop = root.querySelector('[data-drop]');
+  const file = root.querySelector('[data-file]');
+  const set = async (f) => {
+    try { const b64 = await toJpegBase64(f); onImage(b64); }
+    catch { toast("Couldn't read that image."); }
+  };
+  file.addEventListener('change', () => file.files[0] && set(file.files[0]));
+  drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('drag'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('drag'));
+  drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('drag'); const f = e.dataTransfer.files[0]; if (f) set(f); });
+  root.addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files || [])][0]; if (f) set(f); });
+}
+
+// ------------------------------------------------------------------ add
+export function openAdd(app) {
+  const { el, close } = modal(`
+    <h2>Add a record</h2>
+    <p class="note">Search, pick the match, check the details, choose where it lives.</p>
+    <label class="field"><span>Search Apple Music</span><input type="search" data-q placeholder="Artist and album" autocomplete="off"></label>
+    <div class="picker" data-results></div>
+    <div class="row"><label class="field"><span>Artist</span><input data-artist required></label>
+      <label class="field"><span>Album</span><input data-album required></label></div>
+    <div class="cover-drop" data-drop>
+      <div class="ph" data-preview></div>
+      <div><b>Cover</b><p class="note" style="margin:4px 0 8px">Picked from search, or drop, paste, or choose an image.</p>
+        <input type="file" accept="image/*" data-file></div>
+    </div>
+    <div class="row one"><label class="field"><span>Spotify album link (optional)</span><input data-spotify placeholder="https://open.spotify.com/album/…"></label></div>
+    <p class="note"><a class="more" data-spsearch target="_blank" rel="noopener" href="https://open.spotify.com/search">Find it on Spotify</a>, then use Share → Copy album link.</p>
+    <div style="margin-top:12px"><span class="note">Where does it go?</span>${cubbyPicker(app, null)}</div>
+    <div class="modal-actions"><button class="btn ghost" data-cancel>Cancel</button><button class="btn primary" data-ok>Add record</button></div>`);
+  const $ = (s) => el.querySelector(s);
+  let image = null;
+  const getLoc = wireCubbies(el);
+  const setPreview = (src) => { $('[data-preview]').outerHTML = `<img data-preview src="${src}" alt="Cover preview">`; };
+  coverDrop(el, (b64) => { image = b64; setPreview(`data:image/jpeg;base64,${b64}`); });
+  const updateSp = () => { $('[data-spsearch]').href = `https://open.spotify.com/search/${encodeURIComponent(`${$('[data-artist]').value} ${$('[data-album]').value}`.trim())}/albums`; };
+  $('[data-artist]').addEventListener('input', updateSp);
+  $('[data-album]').addEventListener('input', updateSp);
+
+  let results = [];
+  $('[data-q]').addEventListener('input', debounce(async (e) => {
+    const q = e.target.value.trim();
+    if (q.length < 2) { $('[data-results]').innerHTML = ''; return; }
+    try {
+      const r = await jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=album&limit=12&country=US`);
+      results = r.results || [];
+      $('[data-results]').innerHTML = results.map((x, i) => `<button type="button" class="pick" data-i="${i}"><img src="${esc(x.artworkUrl100)}" alt=""><b>${esc(x.collectionName)}</b>${esc(x.artistName)} · ${(x.releaseDate || '').slice(0, 4)}</button>`).join('') || '<p class="note">No matches. Type the details below.</p>';
+    } catch { $('[data-results]').innerHTML = '<p class="note">Search is unavailable right now. Type the details below.</p>'; }
+  }, 300));
+  $('[data-results]').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-i]');
+    if (!b) return;
+    const x = results[+b.dataset.i];
+    el.querySelectorAll('.pick').forEach((p) => p.classList.toggle('on', p === b));
+    $('[data-artist]').value = x.artistName;
+    $('[data-album]').value = x.collectionName.replace(/\s+-\s+(Single|EP)$/i, '');
+    updateSp();
+    const art = x.artworkUrl100.replace('100x100bb', '600x600bb');
+    setPreview(art);
+    try { image = await toJpegBase64(art); }
+    catch { image = null; toast("Couldn't grab that cover automatically. Drop an image in instead.", 6000); }
+  });
+
+  $('[data-ok]').addEventListener('click', () => {
+    const Artist = $('[data-artist]').value.trim(), Album = $('[data-album]').value.trim();
+    const Location = getLoc();
+    const Spotify = $('[data-spotify]').value.trim().split('?')[0];
+    if (!Artist || !Album) return toast('Fill in the artist and album.');
+    if (!Location) return toast('Pick a cubby (or type a place).');
+    let Art = `/assets/img/${safeName(Artist)}${safeName(Album)}.jpg`;
+    const taken = new Set(app.model.records.map((r) => r.artPath));
+    for (let n = 2; taken.has(Art); n++) Art = `/assets/img/${safeName(Artist)}${safeName(Album)} ${n}.jpg`;
+    if (!image) Art = '';
+    try {
+      pushOp({ t: 'add', row: { Artist, Album, Location, Art, Spotify }, image });
+    } catch (err) { return toast(err.message, 6000); }
+    close();
+    toast(`Added ${Album}. Save when you're done.`);
+  });
+}
+
+// ------------------------------------------------------------------ edit / move / delete
+export function openEditor(app, rec) {
+  const { el, close } = modal(`
+    <h2>Edit record</h2>
+    <div class="cover-drop" data-drop>
+      ${coverImg(rec, { cls: '', lazy: false }).replace('<img ', '<img data-preview ')}
+      <div><b>${esc(rec.album)}</b><p class="note" style="margin:4px 0 8px">To replace the cover, drop, paste, or choose an image.</p>
+        <input type="file" accept="image/*" data-file></div>
+    </div>
+    <div class="row"><label class="field"><span>Artist</span><input data-artist value="${esc(rec.artist)}"></label>
+      <label class="field"><span>Album</span><input data-album value="${esc(rec.album)}"></label></div>
+    <div class="row one"><label class="field"><span>Spotify album link</span><input data-spotify value="${esc(rec.spotify)}" placeholder="https://open.spotify.com/album/…"></label></div>
+    <div style="margin-top:12px"><span class="note">Where it lives (now: ${esc(locationLabel(rec.location))})</span>${cubbyPicker(app, rec.location)}</div>
+    <div class="modal-actions">
+      <button class="btn danger left" data-del>Remove from collection</button>
+      <button class="btn ghost" data-cancel>Cancel</button><button class="btn primary" data-ok>Done</button></div>`);
+  const $ = (s) => el.querySelector(s);
+  let image = null;
+  coverDrop(el, (b64) => { image = b64; $('[data-preview]').src = `data:image/jpeg;base64,${b64}`; });
+  const getLoc = wireCubbies(el);
+
+  $('[data-del]').addEventListener('click', (e) => {
+    const b = e.currentTarget;
+    if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Click again to remove'; return; }
+    pushOp({ t: 'delete', key: rec.key, copy: rec.copy });
+    close();
+    app.closeDrawer?.();
+    toast(`Removed ${rec.album}. Save when you're done.`);
+  });
+  $('[data-ok]').addEventListener('click', () => {
+    const row = {};
+    const Artist = $('[data-artist]').value.trim(), Album = $('[data-album]').value.trim();
+    const Spotify = $('[data-spotify]').value.trim().split('?')[0];
+    const Location = getLoc() || rec.location;
+    if (Artist && Artist !== rec.artist) row.Artist = Artist;
+    if (Album && Album !== rec.album) row.Album = Album;
+    if (Spotify !== rec.spotify.split('?')[0]) row.Spotify = Spotify;
+    const onlyMove = !Object.keys(row).length && !image && Location !== rec.location;
+    if (Location !== rec.location) row.Location = Location;
+    let Art = rec.artPath;
+    if (image && !Art) Art = `/assets/img/${safeName(Artist || rec.artist)}${safeName(Album || rec.album)}.jpg`;
+    if (image) row.Art = Art;
+    if (!Object.keys(row).length) return close();
+    try {
+      if (onlyMove) pushOp({ t: 'move', key: rec.key, copy: rec.copy, to: Location });
+      else pushOp({ t: 'edit', key: rec.key, copy: rec.copy, row, image, ...(image ? { row: { ...row, Art } } : {}) });
+    } catch (err) { return toast(err.message, 6000); }
+    close();
+    // the record's id changes if its name changed; follow it
+    if (row.Artist || row.Album) app.closeDrawer?.();
+    toast(onlyMove ? `Moved to ${locationLabel(Location).toLowerCase()}. Save when you're done.` : 'Changed. Save when you\'re done.');
+  });
+}

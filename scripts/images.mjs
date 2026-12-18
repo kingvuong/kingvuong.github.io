@@ -2,7 +2,8 @@
 // Makes small webp thumbnails of every cover (assets/thumbs/) and pulls out each
 // cover's main colours into data/enriched.json. Needs `npm install` (sharp).
 import sharp from 'sharp';
-import { existsSync, mkdirSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { readRecords, readJSON, writeJSON, albumKey, ENRICHED_PATH } from './lib.mjs';
 
 const THUMB_DIR = 'assets/thumbs';
@@ -60,14 +61,15 @@ for (const r of records) {
   const src = '.' + r.Art;
   if (!r.Art || !existsSync(src)) { console.log(`no cover: ${r.Artist} — ${r.Album}`); continue; }
   const out = thumbPath(r.Art);
-  const srcTime = statSync(src).mtimeMs;
-  if (!existsSync(out) || statSync(out).mtimeMs < srcTime) {
+  const key = albumKey(r.Artist, r.Album);
+  const e = (db.albums[key] ||= {});
+  const hash = createHash('sha1').update(readFileSync(src)).digest('hex').slice(0, 12);
+  const changed = e.colors?.hash !== hash;
+  if (!existsSync(out) || (changed && e.colors?.hash)) {
     await sharp(src).resize(320, 320, { fit: 'cover' }).webp({ quality: 78 }).toFile(out);
     made++;
   }
-  const key = albumKey(r.Artist, r.Album);
-  const e = (db.albums[key] ||= {});
-  if (e.colors && e.colors.src === r.Art && !process.argv.includes('--refresh')) continue;
+  if (!changed && !process.argv.includes('--refresh')) continue;
   const { data } = await sharp(src).resize(48, 48, { fit: 'cover' }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const pal = palette(data);
   const avg = [0, 1, 2].map((ch) => pal.reduce((s, p) => s + p.c[ch] * p.w, 0));
@@ -79,6 +81,7 @@ for (const r of records) {
   const [h, s, l] = rgbToHsl(avg);
   e.colors = {
     src: r.Art,
+    hash,
     palette: pal.map((p) => [hex(p.c), +p.w.toFixed(3)]),
     average: hex(avg),
     accent: hex(accent.c),

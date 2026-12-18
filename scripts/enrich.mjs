@@ -41,26 +41,34 @@ const pace = {
   wiki: pacer(120),
 };
 
-async function getJSON(url, source, tries = 5) {
+// If a source keeps refusing us, stop asking it for the rest of this run; the
+// records it missed are tried again next time.
+const failures = { itunes: 0, deezer: 0, mb: 0, wiki: 0 };
+const BREAKER = 6;
+
+async function getJSON(url, source, tries = 4) {
+  if (failures[source] >= BREAKER) throw new Error(`${source} skipped for this run`);
   for (let i = 0; i < tries; i++) {
     await pace[source]();
     try {
       const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
       if (res.status === 404) return null;
       if (res.status === 429 || res.status === 403 || res.status === 503 || res.status >= 500) {
-        const wait = 5000 * (i + 1) * (source === 'itunes' ? 4 : 1);
+        const wait = 5000 * (i + 1) * (source === 'itunes' ? 3 : 1);
         log(`  ${source} ${res.status}, waiting ${wait / 1000}s`);
         await sleep(wait);
         continue;
       }
       const json = await res.json();
       if (json?.error?.code === 4) { await sleep(5000); continue; } // Deezer quota
+      failures[source] = 0;
       return json;
     } catch (e) {
       log(`  ${source} error ${e.message}`);
       await sleep(3000 * (i + 1));
     }
   }
+  if (++failures[source] === BREAKER) log(`  ${source} keeps failing; skipping it for the rest of this run`);
   throw new Error(`${source} failed: ${url}`);
 }
 
