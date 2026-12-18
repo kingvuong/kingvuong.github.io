@@ -1,15 +1,7 @@
-mb      · Carly Rae Jepsen — Emotion
   mb 503, waiting 5s
   mb 503, waiting 10s
-  mb 503, waiting 15s
   mb 503, waiting 5s
-mb      ✓ Sigur Rós — ( )
-  mb 503, waiting 5s
-  mb 503, waiting 5s
-  mb 503, waiting 10s
-  mb 503, waiting 15s
-  mb 503, waiting 20s
-  ! mb failed: https://musicbrainz.org/ws/2/release-group/?query=releasegroup%3A(How%20Strange)&fmt=json&limit=25
+mb      · Soft Glas — How Strange
 dzArtist · Beethoven
 mbArtist · Carly Rae Jepsen
 dzArtist · Miley Cyrus
