@@ -78,7 +78,7 @@ const stale = (entry) => !entry || REFRESH || (entry.none && !entry.skipped && (
 /** Drop matches made under looser rules that don't pass the current ones. */
 function revalidate(rec, name, e) {
   if (!e || e.none || (e.v || 1) >= MATCH_VERSION || overrides.albums[albumKey(rec.Artist, rec.Album)]?.[name]) return e;
-  const titleOK = similarity(searchTitle(rec.Album), cleanTitle(e.title)) >= MIN_TITLE;
+  const titleOK = Math.max(...titlesOf(rec).map((t) => similarity(t, cleanTitle(e.title)))) >= MIN_TITLE;
   const artistOK = !e.artist || similarity(rec.Artist, e.artist) >= MIN_ARTIST;
   if (titleOK && artistOK) return { ...e, v: MATCH_VERSION };
   log(`${name.padEnd(7)} ✗ dropping "${e.title}"${e.artist ? ` by ${e.artist}` : ''} for ${rec.Artist} — ${rec.Album}`);
@@ -93,7 +93,7 @@ function pickBest(cands, artist, album, getArtist, getAlbum, min = 0.7) {
   let best = null, bestScore = 0;
   for (const c of cands) {
     const a = similarity(artist, getArtist(c));
-    const b = similarity(album, cleanTitle(getAlbum(c)));
+    const b = Math.max(...[].concat(album).map((t) => similarity(t, cleanTitle(getAlbum(c)))));
     if (a < MIN_ARTIST || b < MIN_TITLE) continue;
     const s = a * 0.4 + b * 0.6;
     if (s > bestScore) { best = c; bestScore = s; }
@@ -110,10 +110,13 @@ const MATCH_VERSION = 2;
 
 // Strip things that confuse searches: "(UK Cover)", "(Picture Disc)" etc.
 const searchTitle = (album) => album.replace(/\s*\((?:UK|US) Cover\)|\s*\(Picture Disc\)/gi, '').trim();
+// The title plus any other names it goes by (overrides "aka"), e.g. ( ) / Svigaplatan
+const titlesOf = (rec) => [searchTitle(rec.Album), ...[].concat(overrides.albums[albumKey(rec.Artist, rec.Album)]?.aka || [])];
 
 // ---------------------------------------------------------------- iTunes
 async function itunes(rec, ov) {
   const album = searchTitle(rec.Album);
+  const titles = titlesOf(rec);
   let hit = null;
   if (ov?.itunes === false) return { none: true, checked: today, skipped: true };
   if (ov?.itunes) {
@@ -121,10 +124,10 @@ async function itunes(rec, ov) {
     hit = r?.results?.[0];
   } else {
     let anyResults = false;
-    for (const term of [`${rec.Artist} ${album}`, album, `${rec.Artist}`]) {
+    for (const term of [...titles.map((t) => `${rec.Artist} ${t}`), album, `${rec.Artist}`]) {
       const r = await getJSON(`https://itunes.apple.com/search?term=${enc(term)}&entity=album&limit=50&country=US`, 'itunes');
       if (r?.resultCount) anyResults = true;
-      hit = pickBest(r?.results || [], rec.Artist, album, (c) => c.artistName, (c) => c.collectionName);
+      hit = pickBest(r?.results || [], rec.Artist, titles, (c) => c.artistName, (c) => c.collectionName);
       if (hit) break;
     }
     // Apple sometimes answers a busy client with empty results; try again next run.
@@ -160,10 +163,11 @@ async function deezer(rec, ov) {
   if (ov?.deezer === false) return { none: true, checked: today, skipped: true };
   let id = ov?.deezer;
   if (!id) {
-    const q1 = `artist:"${rec.Artist.replace(/"/g, '')}" album:"${album.replace(/"/g, '')}"`;
-    for (const q of [q1, `${rec.Artist} ${album}`, album]) {
-      const r = await getJSON(`https://api.deezer.com/search/album?q=${enc(q)}&limit=25`, 'deezer');
-      const hit = pickBest(r?.data || [], rec.Artist, album, (c) => c.artist?.name, (c) => c.title);
+    const titles = titlesOf(rec);
+    const qs = titles.flatMap((t) => [`artist:"${rec.Artist.replace(/"/g, '')}" album:"${t.replace(/"/g, '')}"`, `${rec.Artist} ${t}`]);
+    for (const q of [...qs, album, `artist:"${rec.Artist.replace(/"/g, '')}"`]) {
+      const r = await getJSON(`https://api.deezer.com/search/album?q=${enc(q)}&limit=50`, 'deezer');
+      const hit = pickBest(r?.data || [], rec.Artist, titles, (c) => c.artist?.name, (c) => c.title);
       if (hit) { id = hit.id; break; }
     }
   }
@@ -201,14 +205,17 @@ async function musicbrainz(rec, ov) {
   if (ov?.mb) {
     rg = { id: ov.mb };
   } else {
-    const q = `releasegroup:(${lucene(album)}) AND artist:(${lucene(rec.Artist)})`;
-    let r = await getJSON(`https://musicbrainz.org/ws/2/release-group/?query=${enc(q)}&fmt=json&limit=15`, 'mb');
-    rg = pickBest(r?.['release-groups'] || [], rec.Artist, album,
-      (c) => (c['artist-credit'] || []).map((x) => x.name + (x.joinphrase || '')).join(''), (c) => c.title);
-    if (!rg) {
-      r = await getJSON(`https://musicbrainz.org/ws/2/release-group/?query=${enc(`releasegroup:(${lucene(album)})`)}&fmt=json&limit=25`, 'mb');
-      rg = pickBest(r?.['release-groups'] || [], rec.Artist, album,
-        (c) => (c['artist-credit'] || []).map((x) => x.name + (x.joinphrase || '')).join(''), (c) => c.title);
+    const titles = titlesOf(rec);
+    const credit = (c) => (c['artist-credit'] || []).map((x) => x.name + (x.joinphrase || '')).join('');
+    const queries = [
+      ...titles.filter((t) => norm(t)).map((t) => [`releasegroup:(${lucene(t)}) AND artist:(${lucene(rec.Artist)})`, 15]),
+      ...titles.filter((t) => norm(t)).map((t) => [`releasegroup:(${lucene(t)})`, 25]),
+      [`artist:(${lucene(rec.Artist)})`, 100], // last resort: everything by the artist
+    ];
+    for (const [q, limit] of queries) {
+      const r = await getJSON(`https://musicbrainz.org/ws/2/release-group/?query=${enc(q)}&fmt=json&limit=${limit}`, 'mb');
+      rg = pickBest(r?.['release-groups'] || [], rec.Artist, titles, credit, (c) => c.title);
+      if (rg) break;
     }
   }
   if (!rg) return { none: true, checked: today, v: MATCH_VERSION };

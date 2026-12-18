@@ -1,0 +1,41 @@
+name: Deploy site
+
+# Publishes the site to GitHub Pages whenever main changes, and again after the
+# album info workflow commits new data (its commits can't trigger this directly).
+# Needs Settings → Pages → Source set to "GitHub Actions".
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ['Fill in album info']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # the latest main, including any album info just committed
+      - name: Leave out files the site doesn't need
+        run: rm -rf node_modules scripts package.json package-lock.json data/enrich-log.txt .github
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4

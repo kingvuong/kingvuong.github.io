@@ -21,7 +21,8 @@ There is no build step. It's plain HTML, CSS and JavaScript (three.js for the sh
 | `data/enriched.json` | Album info looked up automatically: year, genres, tracks with 30-second previews, label, length, popularity, Wikipedia summaries, cover colours, date added. Don't edit by hand. |
 | `data/overrides.json` | Fixes for wrong matches (see below). |
 | `scripts/` | The scripts that make thumbnails and look up album info. |
-| `.github/workflows/enrich.yml` | Runs those scripts whenever the collection changes. |
+| `.github/workflows/enrich.yml` | Runs those scripts whenever the collection changes on main. |
+| `.github/workflows/deploy.yml` | Publishes the site whenever main changes, and after new album info is committed. Needs **Settings → Pages → Source: GitHub Actions**. |
 
 Cubbies are numbered like `assets/img/legend.png`: 1-4 across the top row, 5-8 across the bottom. Cubby 3 holds 7-inch singles, so the 3D shelf draws those smaller.
 
@@ -46,7 +47,7 @@ If a record picked up the wrong album info, add an entry to `data/overrides.json
 }
 ```
 
-Numbers and ids pin the match; `false` means "this source has no match, stop looking". Then delete that record's entry from `data/enriched.json` (or run the workflow with **refresh** ticked) so it's looked up again.
+Numbers and ids pin the match; `false` means "this source has no match, stop looking". `"aka": "Other Title"` gives another name to search for (e.g. Sigur Rós's *( )* is also called *Svigaplatan*). Then delete that record's entry from `data/enriched.json` (or run the workflow with **refresh** ticked) so it's looked up again.
 
 ## Running locally
 

@@ -67,8 +67,10 @@ function bigrams(s) {
 
 /** Dice coefficient on character bigrams, 0..1. */
 export function similarity(a, b) {
+  const rawA = String(a || '').replace(/\s+/g, ''), rawB = String(b || '').replace(/\s+/g, '');
   a = norm(a); b = norm(b);
-  if (!a || !b) return 0;
+  // Titles made only of punctuation, like Sigur Rós's "( )"
+  if (!a || !b) return rawA && rawA === rawB ? 1 : 0;
   if (a === b) return 1;
   const A = bigrams(a), B = bigrams(b);
   const m = new Map();
