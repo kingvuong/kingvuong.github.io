@@ -1,0 +1,4257 @@
+{
+ "generated": "2026-12-19",
+ "since": "2025-12-19",
+ "news": [
+  {
+   "artist": "Beabadobee",
+   "title": "Bananas 4 Cats",
+   "type": "album",
+   "date": "2027-02-19",
+   "cover": "https://coverartarchive.org/release-group/ae6736d7-4002-4197-88b9-74dfc04b900b/front-250",
+   "url": "https://musicbrainz.org/release-group/ae6736d7-4002-4197-88b9-74dfc04b900b",
+   "mb": "ae6736d7-4002-4197-88b9-74dfc04b900b",
+   "upcoming": true
+  },
+  {
+   "artist": "Phoebe Bridgers",
+   "title": "lost demos",
+   "type": "album",
+   "date": "2026-12-16",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4dc6f22473a3a41a0f031439c3f499d8/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1169771452",
+   "deezer": 1169771452,
+   "upcoming": false
+  },
+  {
+   "artist": "Kid Cudi",
+   "title": "VISIONS IN THE NIGHT",
+   "type": "album",
+   "date": "2026-12-11",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8b1bd336b5c11a277699f11bc261e23a/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1162751682",
+   "deezer": 1162751682,
+   "upcoming": false
+  },
+  {
+   "artist": "Pink Floyd",
+   "title": "Live from the Memorial Coliseum, Portland, OR (May 12, 1977)",
+   "type": "album",
+   "date": "2026-12-11",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/b1ca26d6fec670c0c76162ff8660aabd/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1164434272",
+   "deezer": 1164434272,
+   "upcoming": false
+  },
+  {
+   "artist": "Wilco",
+   "title": "Mermaid Avenue: The Complete Sessions",
+   "type": "album",
+   "date": "2026-12-11",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/6ed302e9e991d252897e493dda57539d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1162089172",
+   "deezer": 1162089172,
+   "upcoming": false
+  },
+  {
+   "artist": "The Weeknd",
+   "title": "My Only Vice [From GTAVI: Original Score]",
+   "type": "single",
+   "date": "2026-12-10",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/c36aebabbef3b161da9ea29ad272c1fc/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1166332962",
+   "deezer": 1166332962,
+   "upcoming": false
+  },
+  {
+   "artist": "The Shins",
+   "title": "The Living End",
+   "type": "single",
+   "date": "2026-12-04",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/23b591e1384ebd077290ffff1c5da5be/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1154379571",
+   "deezer": 1154379571,
+   "mb": "875462d3-af15-4a61-bfb1-ed6d402641f7",
+   "upcoming": false
+  },
+  {
+   "artist": "Wilco",
+   "title": "She Came Along To Me (Alternate Version)",
+   "type": "single",
+   "date": "2026-12-04",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/6ed302e9e991d252897e493dda57539d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1156724231",
+   "deezer": 1156724231,
+   "upcoming": false
+  },
+  {
+   "artist": "Pink Floyd",
+   "title": "Dogs (Early Version Rough Mix)",
+   "type": "ep",
+   "date": "2026-12-03",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/61e92469287c71dc0506f7f51ed4e212/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1155983131",
+   "deezer": 1155983131,
+   "mb": "7e39887e-8ac1-4d61-8705-3cbe1fd52b5b",
+   "upcoming": false
+  },
+  {
+   "artist": "SZA",
+   "title": "MSG",
+   "type": "single",
+   "date": "2026-12-03",
+   "cover": "https://coverartarchive.org/release-group/3e1db65e-3aec-4f50-8072-e34fcef8a664/front-250",
+   "url": "https://musicbrainz.org/release-group/3e1db65e-3aec-4f50-8072-e34fcef8a664",
+   "mb": "3e1db65e-3aec-4f50-8072-e34fcef8a664",
+   "upcoming": false
+  },
+  {
+   "artist": "Billy Joel",
+   "title": "Holidays",
+   "type": "ep",
+   "date": "2026-11-27",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/1f3280078f0237dce4c01ae0693d5acb/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1151339591",
+   "deezer": 1151339591,
+   "upcoming": false
+  },
+  {
+   "artist": "Bjork",
+   "title": "Björk Orkestral with the Hamrahlíð Choir (Live at Harpa Hall, Reykjavík)",
+   "type": "album",
+   "date": "2026-11-27",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/92671df75161a20ef5d1efd8a0195b66/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1115063272",
+   "deezer": 1115063272,
+   "upcoming": false
+  },
+  {
+   "artist": "Carly Rae Jepsen",
+   "title": "Run Away With Me",
+   "type": "single",
+   "date": "2026-11-24",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8a6c25f54ac3fb01d30e1ca2d067e189/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1154160031",
+   "deezer": 1154160031,
+   "upcoming": false
+  },
+  {
+   "artist": "D'Angelo",
+   "title": "Kamikazi",
+   "type": "single",
+   "date": "2026-11-23",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/23d8ff5a1ac0cdc5a69e5b6100b24c62/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1150158471",
+   "deezer": 1150158471,
+   "mb": "32c17fe7-3594-4efc-969b-8f0e30a68aca",
+   "upcoming": false
+  },
+  {
+   "artist": "Billy Joel",
+   "title": "Summer, Highland Falls (Alternate acoustic version)",
+   "type": "single",
+   "date": "2026-11-20",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/959693c62a20060239b5f920a2f7ea53/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1145792361",
+   "deezer": 1145792361,
+   "mb": "3e9ce240-ab4c-4267-a343-dce37db0417f",
+   "upcoming": false
+  },
+  {
+   "artist": "Anderson .Paak",
+   "title": "Hell Nah",
+   "type": "single",
+   "date": "2026-11-19",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/1a450bd648457a1a89606a20b40f9a93/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1057384082",
+   "deezer": 1057384082,
+   "upcoming": false
+  },
+  {
+   "artist": "Beabadobee",
+   "title": "No Punctuation",
+   "type": "single",
+   "date": "2026-11-19",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/bd117df9e456f7d026356b942e21ba64/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1146246911",
+   "deezer": 1146246911,
+   "mb": "44e74fb3-f3be-4b5f-a0ba-e9010f6e1940",
+   "upcoming": false
+  },
+  {
+   "artist": "Phoebe Bridgers",
+   "title": "Anything",
+   "type": "ep",
+   "date": "2026-11-19",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/c378db839d3c532ebb9c37f157053815/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1150389421",
+   "deezer": 1150389421,
+   "mb": "21ad1751-4684-4f2f-b22b-24487e1a21a3",
+   "upcoming": false
+  },
+  {
+   "artist": "J Dilla",
+   "title": "WELCOME",
+   "type": "single",
+   "date": "2026-11-13",
+   "cover": "https://coverartarchive.org/release-group/ccc93080-e6ca-48f5-92ec-efd4d205bf35/front-250",
+   "url": "https://musicbrainz.org/release-group/ccc93080-e6ca-48f5-92ec-efd4d205bf35",
+   "mb": "ccc93080-e6ca-48f5-92ec-efd4d205bf35",
+   "upcoming": false
+  },
+  {
+   "artist": "Skrillex",
+   "title": "W1000",
+   "type": "single",
+   "date": "2026-11-13",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/1ae080728c0e12ad91b68cc30017b26e/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1143516791",
+   "deezer": 1143516791,
+   "mb": "3d1e2ec5-ee94-414c-800c-0894da723476",
+   "upcoming": false
+  },
+  {
+   "artist": "Vivaldi",
+   "title": "Wintersleep (part two)",
+   "type": "album",
+   "date": "2026-11-13",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/e9163d67046153b530e64878782d6a3d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1062577561",
+   "deezer": 1062577561,
+   "upcoming": false
+  },
+  {
+   "artist": "Wilco",
+   "title": "All You Fascists (Alternate Version)",
+   "type": "single",
+   "date": "2026-11-13",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/6ed302e9e991d252897e493dda57539d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1139941471",
+   "deezer": 1139941471,
+   "upcoming": false
+  },
+  {
+   "artist": "Porter Robinson",
+   "title": "SMILE! :D plus+",
+   "type": "album",
+   "date": "2026-11-06",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/d5655896246afd8a5b1f9cec818b173c/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1137148341",
+   "deezer": 1137148341,
+   "upcoming": false
+  },
+  {
+   "artist": "Sufjan Stevens",
+   "title": "Worst Christmas Ever!",
+   "type": "album",
+   "date": "2026-11-06",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2705af0017768b6411a25302cb7de488/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1110618312",
+   "deezer": 1110618312,
+   "upcoming": false
+  },
+  {
+   "artist": "Talking Heads",
+   "title": "Heaven (Live at Berklee Performance Center, Boston, MA, 8/24/1979)",
+   "type": "single",
+   "date": "2026-11-06",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f6f2378bbd773dbfa99a238fbb4c6a9a/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1133465111",
+   "deezer": 1133465111,
+   "upcoming": false
+  },
+  {
+   "artist": "Tegan and Sara",
+   "title": "I Love Christmas",
+   "type": "single",
+   "date": "2026-11-06",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/b3c966c7c39e1aabacbbfad96a0962d3/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1127888611",
+   "deezer": 1127888611,
+   "mb": "2f8e67b6-6c32-4470-af1a-e8af987256f4",
+   "upcoming": false
+  },
+  {
+   "artist": "Tegan and Sara",
+   "title": "A December to Remember",
+   "type": "single",
+   "date": "2026-11-06",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/6aeb330b3186df8b301bf19a7c12e9e7/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1127890331",
+   "deezer": 1127890331,
+   "mb": "a19d35a6-93a8-48ca-947d-e901d9cbbcc4",
+   "upcoming": false
+  },
+  {
+   "artist": "The Neighbourhood",
+   "title": "Why'd You Have To Leave?",
+   "type": "single",
+   "date": "2026-11-06",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/bfb0f2f271c8a7451d6deb0b90250732/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1125736192",
+   "deezer": 1125736192,
+   "mb": "db8368b9-aa6a-4d67-b46b-713851ce4e53",
+   "upcoming": false
+  },
+  {
+   "artist": "Pink Floyd",
+   "title": "Sheep (Original Radio Edit)",
+   "type": "single",
+   "date": "2026-11-05",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/983f7f31e13206d1b54b22229236259e/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1126818221",
+   "deezer": 1126818221,
+   "mb": "fd6054f7-d749-446c-8230-9d3caecd1c78",
+   "upcoming": false
+  },
+  {
+   "artist": "Travis Scott",
+   "title": "Ya Hit (feat. Drake, Travis Scott & Loe Shimmy)",
+   "type": "single",
+   "date": "2026-11-04",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/6827ecc0a50602dd688b2e75d068bd20/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1140094811",
+   "deezer": 1140094811,
+   "mb": "a6fffe16-26b8-459c-8fcb-2bfcd66a9fe6",
+   "upcoming": false
+  },
+  {
+   "artist": "Sufjan Stevens",
+   "title": "On This Christmas (It Only Gets Better)",
+   "type": "single",
+   "date": "2026-11-02",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2705af0017768b6411a25302cb7de488/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1052624382",
+   "deezer": 1052624382,
+   "mb": "32b3f768-befd-49a6-a17c-ac3dc43dd4cf",
+   "upcoming": false
+  },
+  {
+   "artist": "The Weeknd",
+   "title": "Hong Kong",
+   "type": "single",
+   "date": "2026-10-31",
+   "cover": "https://coverartarchive.org/release-group/b109222a-f012-426f-8d2e-7b31e2f35ce6/front-250",
+   "url": "https://musicbrainz.org/release-group/b109222a-f012-426f-8d2e-7b31e2f35ce6",
+   "mb": "b109222a-f012-426f-8d2e-7b31e2f35ce6",
+   "upcoming": false
+  },
+  {
+   "artist": "Mae",
+   "title": "messy comme lola",
+   "type": "single",
+   "date": "2026-10-30",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/044cc304e644b3eec170db684ee500d6/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1117756692",
+   "deezer": 1117756692,
+   "upcoming": false
+  },
+  {
+   "artist": "Queens of the Stone Age",
+   "title": "Perfecth",
+   "type": "album",
+   "date": "2026-10-30",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4ebc1d2003d8eb6c6ba304eb6154b6d7/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1116702872",
+   "deezer": 1116702872,
+   "mb": "b835704b-05f4-4572-ae8f-d0bb9d8a8f95",
+   "upcoming": false
+  },
+  {
+   "artist": "The Smashing Pumpkins",
+   "title": "Lull",
+   "type": "ep",
+   "date": "2026-10-30",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/b6ce14ea3f62bbb8ce5eb46211042058/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1128546131",
+   "deezer": 1128546131,
+   "upcoming": false
+  },
+  {
+   "artist": "Bjork",
+   "title": "Where Is the Line (Live at Harpa Hall, Reykjavík)",
+   "type": "single",
+   "date": "2026-10-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/92671df75161a20ef5d1efd8a0195b66/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1128988121",
+   "deezer": 1128988121,
+   "upcoming": false
+  },
+  {
+   "artist": "Queens of the Stone Age",
+   "title": "Run Away From the Mob",
+   "type": "single",
+   "date": "2026-10-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4ebc1d2003d8eb6c6ba304eb6154b6d7/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1120648182",
+   "deezer": 1120648182,
+   "mb": "fcb95ca5-c5db-4717-b23f-2919b116aab4",
+   "upcoming": false
+  },
+  {
+   "artist": "Talking Heads",
+   "title": "The Name of This Band Member is Chris",
+   "type": "album",
+   "date": "2026-10-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/7fb198cd861afcaa35bff0b39ebe8086/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1122923202",
+   "deezer": 1122923202,
+   "upcoming": false
+  },
+  {
+   "artist": "Anderson .Paak",
+   "title": "Heavy Is The Crown",
+   "type": "album",
+   "date": "2026-10-23",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/c5f38c9d18cc89bff9140341f286fd6b/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1126522431",
+   "deezer": 1126522431,
+   "mb": "89d1a299-a5c2-4751-bd03-1b803ef3c27a",
+   "upcoming": false
+  },
+  {
+   "artist": "Billy Joel",
+   "title": "Handball (Live at The Palmer Auditorium, New London, CT - December 5, 1976)",
+   "type": "single",
+   "date": "2026-10-23",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/959693c62a20060239b5f920a2f7ea53/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1123651662",
+   "deezer": 1123651662,
+   "upcoming": false
+  },
+  {
+   "artist": "Porter Robinson",
+   "title": "Easier to Love You (Vertile Remix)",
+   "type": "single",
+   "date": "2026-10-23",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/0f508386f2784f745aa9689670c5aa44/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1121851722",
+   "deezer": 1121851722,
+   "upcoming": false
+  },
+  {
+   "artist": "Wilco",
+   "title": "Hesitating Beauty (Solo Version)",
+   "type": "single",
+   "date": "2026-10-23",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/6ed302e9e991d252897e493dda57539d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1122876742",
+   "deezer": 1122876742,
+   "upcoming": false
+  },
+  {
+   "artist": "Anderson .Paak",
+   "title": "58th Floor - A COLORS SHOW",
+   "type": "single",
+   "date": "2026-10-22",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/5f475d6e4cb8d0becc0cb447c4fb3f69/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1122152942",
+   "deezer": 1122152942,
+   "mb": "09f94788-68f2-4cf7-8b41-b84aeda13f15",
+   "upcoming": false
+  },
+  {
+   "artist": "Talking Heads",
+   "title": "The Name of This Band Member is David",
+   "type": "album",
+   "date": "2026-10-21",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/be3ac450c910a2f5b9a7d6d100d3f152/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1126899501",
+   "deezer": 1126899501,
+   "upcoming": false
+  },
+  {
+   "artist": "The Avalanches",
+   "title": "No Bad Memories",
+   "type": "album",
+   "date": "2026-10-16",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/636c69416eb6a6b9e9493d4671f4bd66/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1059322172",
+   "deezer": 1059322172,
+   "mb": "54be6365-1bc0-4825-b87e-505a2b48fade",
+   "upcoming": false
+  },
+  {
+   "artist": "The Smashing Pumpkins",
+   "title": "Black Stars (From The Hunger Games: Sunrise on the Reaping - The Album)",
+   "type": "single",
+   "date": "2026-10-16",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/ac276a8bb3f6e7045b3579258499b8bb/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1117329372",
+   "deezer": 1117329372,
+   "mb": "106d40bb-628c-4104-8ed2-98d32ea5f7f3",
+   "upcoming": false
+  },
+  {
+   "artist": "Skrillex",
+   "title": "Starlight (Skrillex & ring noord Remix)",
+   "type": "single",
+   "date": "2026-10-15",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/7f3a4cbf82ba57df492986ea343def3c/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1116236212",
+   "deezer": 1116236212,
+   "upcoming": false
+  },
+  {
+   "artist": "SZA",
+   "title": "Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Original Score]",
+   "type": "single",
+   "date": "2026-10-15",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8772a255e44ebb7acdb7d6ca5030ed5f/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1119445672",
+   "deezer": 1119445672,
+   "upcoming": false
+  },
+  {
+   "artist": "American Football",
+   "title": "Wake Her Up / Boys Don't Cry (SiriusXM Session)",
+   "type": "single",
+   "date": "2026-10-14",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/ef75bf2a9f705691a981e1a5ce0280e1/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1109787302",
+   "deezer": 1109787302,
+   "mb": "26247dff-b2ea-4090-88e0-c8f87dcaae8c",
+   "upcoming": false
+  },
+  {
+   "artist": "Talking Heads",
+   "title": "The Name of This Band Member is Jerry",
+   "type": "album",
+   "date": "2026-10-14",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/cad64082a7e7c4ff9bcd7237f34123ca/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1121087932",
+   "deezer": 1121087932,
+   "upcoming": false
+  },
+  {
+   "artist": "Bloc Party",
+   "title": "Now We Can't Be Friends Remixes",
+   "type": "single",
+   "date": "2026-10-09",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fcf33e6619d71cc85da341fb767a7624/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1080124752",
+   "deezer": 1080124752,
+   "upcoming": false
+  },
+  {
+   "artist": "The Tallest Man on Earth",
+   "title": "Just Beyond Endless Mountain",
+   "type": "album",
+   "date": "2026-10-09",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/b8031dfb33743c4d2724e21d3023ba4d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1030492132",
+   "deezer": 1030492132,
+   "mb": "25b19d3b-fc81-4391-b91a-8a58c975c688",
+   "upcoming": false
+  },
+  {
+   "artist": "Vince Staples",
+   "title": "Tulsa, OK",
+   "type": "single",
+   "date": "2026-10-09",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/261a620fe40b274961d66015b79b635f/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1111729482",
+   "deezer": 1111729482,
+   "mb": "f2c2c81d-d4a4-48a8-8f32-a24911cc213f",
+   "upcoming": false
+  },
+  {
+   "artist": "Wilco",
+   "title": "Aginst Th’ Law (Alternate Version)",
+   "type": "single",
+   "date": "2026-10-08",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/6ed302e9e991d252897e493dda57539d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1111125452",
+   "deezer": 1111125452,
+   "upcoming": false
+  },
+  {
+   "artist": "Talking Heads",
+   "title": "The Name of This Band Member is Tina",
+   "type": "album",
+   "date": "2026-10-07",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fc79b54b2b500dfbaf47ff2c034205e2/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1115755892",
+   "deezer": 1115755892,
+   "upcoming": false
+  },
+  {
+   "artist": "Beatles",
+   "title": "Rubber Soul (2026 Mix)",
+   "type": "album",
+   "date": "2026-10-02",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/e6b1f1fe4b354609ba357015a52c9921/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1109129282",
+   "deezer": 1109129282,
+   "upcoming": false
+  },
+  {
+   "artist": "Deafheaven",
+   "title": "At Work In The Fields Of The Bomb",
+   "type": "ep",
+   "date": "2026-10-02",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/7b7b4a44c7b29a88e4bebbcbdbd460f5/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1117546742",
+   "deezer": 1117546742,
+   "mb": "67d9fff1-498d-4805-8215-afe32dd1d9f0",
+   "upcoming": false
+  },
+  {
+   "artist": "Miley Cyrus",
+   "title": "Different Religion",
+   "type": "single",
+   "date": "2026-09-30",
+   "cover": "https://coverartarchive.org/release-group/9297c9f0-af50-4a6a-84ce-b2b44bfb07ee/front-250",
+   "url": "https://musicbrainz.org/release-group/9297c9f0-af50-4a6a-84ce-b2b44bfb07ee",
+   "mb": "9297c9f0-af50-4a6a-84ce-b2b44bfb07ee",
+   "upcoming": false
+  },
+  {
+   "artist": "Billy Joel",
+   "title": "James (Band Demo, June 12, 1975)",
+   "type": "single",
+   "date": "2026-09-29",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/959693c62a20060239b5f920a2f7ea53/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1100400262",
+   "deezer": 1100400262,
+   "upcoming": false
+  },
+  {
+   "artist": "Father John Misty",
+   "title": "The X-panded Universe",
+   "type": "single",
+   "date": "2026-09-29",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fc142d307f54dd96dd04ccf4cba9e8d7/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1068099921",
+   "deezer": 1068099921,
+   "mb": "054e9e90-531c-475b-bca4-fd6b355880f2",
+   "upcoming": false
+  },
+  {
+   "artist": "Phoebe Bridgers",
+   "title": "On Video",
+   "type": "single",
+   "date": "2026-09-25",
+   "cover": "https://coverartarchive.org/release-group/970ff3e5-2e8a-47ca-9410-74f970394dfe/front-250",
+   "url": "https://musicbrainz.org/release-group/970ff3e5-2e8a-47ca-9410-74f970394dfe",
+   "mb": "970ff3e5-2e8a-47ca-9410-74f970394dfe",
+   "upcoming": false
+  },
+  {
+   "artist": "Taylor Swift",
+   "title": "The Life of a Showgirl: The Encore",
+   "type": "album",
+   "date": "2026-09-25",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/3b43f946f6478daf5233a41414c34067/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1103662682",
+   "deezer": 1103662682,
+   "upcoming": false
+  },
+  {
+   "artist": "Taylor Swift",
+   "title": "Patient Zero",
+   "type": "single",
+   "date": "2026-09-25",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/6acdea458bb7fa6aa765ad5b50e7be6c/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1120356772",
+   "deezer": 1120356772,
+   "mb": "fff13428-882c-40dc-ae63-e11221d50bb5",
+   "upcoming": false
+  },
+  {
+   "artist": "Tegan and Sara",
+   "title": "Our Year (Felix Cartal Club Mix)",
+   "type": "single",
+   "date": "2026-09-25",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/59580bae01c3daa2b08c7639ee4953bd/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1148918831",
+   "deezer": 1148918831,
+   "mb": "d5804e2c-3e63-474b-906d-6e2aa377bd2b",
+   "upcoming": false
+  },
+  {
+   "artist": "Charli XCX",
+   "title": "Danceteria Afterhours",
+   "type": "single",
+   "date": "2026-09-24",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/67f32c463e5c091191dd12bae9ee2563/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1079838392",
+   "deezer": 1079838392,
+   "upcoming": false
+  },
+  {
+   "artist": "Queens of the Stone Age",
+   "title": "Where The Goth Girls At?",
+   "type": "single",
+   "date": "2026-09-23",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4ebc1d2003d8eb6c6ba304eb6154b6d7/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1068912401",
+   "deezer": 1068912401,
+   "mb": "4862ade3-446f-4feb-bfdb-4e68515d3e76",
+   "upcoming": false
+  },
+  {
+   "artist": "Beabadobee",
+   "title": "Pylon",
+   "type": "album",
+   "date": "2026-09-18",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8068009e376b8d7ff0cb1f0801298695/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1079760932",
+   "deezer": 1079760932,
+   "mb": "074aa5b0-712e-4d6c-8d14-8aedc43e84fd",
+   "upcoming": false
+  },
+  {
+   "artist": "Carly Rae Jepsen",
+   "title": "Day and Night",
+   "type": "album",
+   "date": "2026-09-18",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/c5367e0cec11cfab6c682c2bf8a67eed/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1076048342",
+   "deezer": 1076048342,
+   "upcoming": false
+  },
+  {
+   "artist": "Porter Robinson",
+   "title": "Perfect Pinterest Garden (Ninajirachi & underscores Remix)",
+   "type": "single",
+   "date": "2026-09-18",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/68856fffc6c7568e72d87de5bb48af21/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1079889982",
+   "deezer": 1079889982,
+   "upcoming": false
+  },
+  {
+   "artist": "Beach House",
+   "title": "April Suzanne",
+   "type": "single",
+   "date": "2026-09-16",
+   "cover": "https://coverartarchive.org/release-group/b00d0aa8-2b92-4da4-b04a-febffb8d8ce3/front-250",
+   "url": "https://musicbrainz.org/release-group/b00d0aa8-2b92-4da4-b04a-febffb8d8ce3",
+   "mb": "b00d0aa8-2b92-4da4-b04a-febffb8d8ce3",
+   "upcoming": false
+  },
+  {
+   "artist": "Anderson .Paak",
+   "title": "A Good Day",
+   "type": "single",
+   "date": "2026-09-15",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/c5f38c9d18cc89bff9140341f286fd6b/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1064796071",
+   "deezer": 1064796071,
+   "mb": "55810f68-1c8f-4b58-abae-0a4f6d3fecb0",
+   "upcoming": false
+  },
+  {
+   "artist": "Deafheaven",
+   "title": "Deafheaven / Bosse-De-Nage (2026 Mix)",
+   "type": "single",
+   "date": "2026-09-15",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/9736999d9fa1f2b9798c00aecf3f0b24/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1068054471",
+   "deezer": 1068054471,
+   "upcoming": false
+  },
+  {
+   "artist": "Beatles",
+   "title": "Norwegian Wood (This Bird Has Flown) (Second Version - Take 2)",
+   "type": "single",
+   "date": "2026-09-14",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/e6b1f1fe4b354609ba357015a52c9921/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1078321992",
+   "deezer": 1078321992,
+   "upcoming": false
+  },
+  {
+   "artist": "Bloc Party",
+   "title": "Anatomy Of A Brief Romance",
+   "type": "album",
+   "date": "2026-09-11",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/d8771126784442919a19ba41b007a0d0/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/969081331",
+   "deezer": 969081331,
+   "mb": "04bc07f6-5a06-43bb-a252-e543b2e59d3b",
+   "upcoming": false
+  },
+  {
+   "artist": "Chrome Sparks",
+   "title": "Ball of Light",
+   "type": "album",
+   "date": "2026-09-11",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/131c092287f19bd242c677a3aed7c65d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1040614132",
+   "deezer": 1040614132,
+   "mb": "b0cfdab2-1638-430e-97be-fcaaaf432178",
+   "upcoming": false
+  },
+  {
+   "artist": "Skrillex",
+   "title": "Essa ta quente",
+   "type": "single",
+   "date": "2026-09-08",
+   "cover": "https://coverartarchive.org/release-group/b5b5ce69-4fb0-43f6-9543-1670f887eb1b/front-250",
+   "url": "https://musicbrainz.org/release-group/b5b5ce69-4fb0-43f6-9543-1670f887eb1b",
+   "mb": "b5b5ce69-4fb0-43f6-9543-1670f887eb1b",
+   "upcoming": false
+  },
+  {
+   "artist": "The Avalanches",
+   "title": "Far Away",
+   "type": "single",
+   "date": "2026-09-08",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/cbf8a8c639989a3c579465be63ed63bb/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1073153122",
+   "deezer": 1073153122,
+   "mb": "72b397b1-152a-43cc-9016-c54cf623bf53",
+   "upcoming": false
+  },
+  {
+   "artist": "Bloc Party",
+   "title": "Lagoon Blue",
+   "type": "single",
+   "date": "2026-09-07",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/d8771126784442919a19ba41b007a0d0/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1071428462",
+   "deezer": 1071428462,
+   "mb": "1f11e228-379a-49b3-bbe7-f82bea270058",
+   "upcoming": false
+  },
+  {
+   "artist": "Cheech and Chong",
+   "title": "Santa Claus And His Old Lady",
+   "type": "single",
+   "date": "2026-09-04",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/5c08e5fed95bf18e6cea3290415e41ca/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1070517572",
+   "deezer": 1070517572,
+   "upcoming": false
+  },
+  {
+   "artist": "Huey Lewis and the News",
+   "title": "Fore! The Good Times",
+   "type": "album",
+   "date": "2026-09-04",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2fe9c3b7d1a96c31bace4ab6cf16213a/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1068607971",
+   "deezer": 1068607971,
+   "upcoming": false
+  },
+  {
+   "artist": "Vivaldi",
+   "title": "The Source",
+   "type": "album",
+   "date": "2026-09-04",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/e40c2f9dee32d705226fc0c2b371e1db/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1017145551",
+   "deezer": 1017145551,
+   "upcoming": false
+  },
+  {
+   "artist": "Miley Cyrus",
+   "title": "Bass Persuades",
+   "type": "album",
+   "date": "2026-09-03",
+   "cover": "https://coverartarchive.org/release-group/3526d8b7-0536-4fc9-b42d-c147c7626882/front-250",
+   "url": "https://musicbrainz.org/release-group/3526d8b7-0536-4fc9-b42d-c147c7626882",
+   "mb": "3526d8b7-0536-4fc9-b42d-c147c7626882",
+   "upcoming": false
+  },
+  {
+   "artist": "Travis Scott",
+   "title": "GASS",
+   "type": "single",
+   "date": "2026-09-03",
+   "cover": "https://coverartarchive.org/release-group/25c7aaac-b556-45df-9152-36b801ca2fa6/front-250",
+   "url": "https://musicbrainz.org/release-group/25c7aaac-b556-45df-9152-36b801ca2fa6",
+   "mb": "25c7aaac-b556-45df-9152-36b801ca2fa6",
+   "upcoming": false
+  },
+  {
+   "artist": "Anderson .Paak",
+   "title": "Night In The Bay",
+   "type": "single",
+   "date": "2026-08-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fca9c5012b0463320a932f15080c1cb6/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1063164741",
+   "deezer": 1063164741,
+   "upcoming": false
+  },
+  {
+   "artist": "Interpol",
+   "title": "This Mirror Weighs a Ton",
+   "type": "album",
+   "date": "2026-08-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/5b5fd451786ea4dda1b85984d9cfa4ac/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/981299781",
+   "deezer": 981299781,
+   "mb": "5a2717f1-cc28-42d7-aea6-00a7bb2c4355",
+   "upcoming": false
+  },
+  {
+   "artist": "Earl Sweatshirt",
+   "title": "I Know That Man (feat. Earl Sweatshirt)",
+   "type": "single",
+   "date": "2026-08-27",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/b0c4ed80c89bbaad8224a90ce108e0d8/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1063844511",
+   "deezer": 1063844511,
+   "upcoming": false
+  },
+  {
+   "artist": "Tyler the Creator",
+   "title": "Look Like My Mama",
+   "type": "single",
+   "date": "2026-08-27",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/0e10ecb44fd3678085b5798b9a369eab/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1060033612",
+   "deezer": 1060033612,
+   "mb": "45d20b3f-e63b-45a4-802a-f326a05d1d4c",
+   "upcoming": false
+  },
+  {
+   "artist": "Beatles",
+   "title": "Day Tripper (Songwriting Work Tape)",
+   "type": "single",
+   "date": "2026-08-26",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/e6b1f1fe4b354609ba357015a52c9921/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1060934422",
+   "deezer": 1060934422,
+   "upcoming": false
+  },
+  {
+   "artist": "J Dilla",
+   "title": "DILLAGENCE II",
+   "type": "album",
+   "date": "2026-08-25",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/ea831edb410f86a6e2e3adc966a10146/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1058461962",
+   "deezer": 1058461962,
+   "mb": "3bbae6e8-c10e-46b3-b5ca-7988d35e21c0",
+   "upcoming": false
+  },
+  {
+   "artist": "Queens of the Stone Age",
+   "title": "Insignificant Other",
+   "type": "single",
+   "date": "2026-08-25",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4ebc1d2003d8eb6c6ba304eb6154b6d7/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1044887252",
+   "deezer": 1044887252,
+   "mb": "ed3acc27-c986-4185-b125-aa6b98328eca",
+   "upcoming": false
+  },
+  {
+   "artist": "J Dilla",
+   "title": "Back Pain, Chest Pain, Head Pain",
+   "type": "single",
+   "date": "2026-08-24",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/3e2457b07a81f497edaba8d74eb4eefd/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1138723601",
+   "deezer": 1138723601,
+   "upcoming": false
+  },
+  {
+   "artist": "Carly Rae Jepsen",
+   "title": "Motivation",
+   "type": "single",
+   "date": "2026-08-21",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/051dc8970c15793c94858a7f0945d528/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1055789502",
+   "deezer": 1055789502,
+   "upcoming": false
+  },
+  {
+   "artist": "Skrillex",
+   "title": "CONTRABAND",
+   "type": "single",
+   "date": "2026-08-21",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/6040cfd36df8341e532aef11938c9c37/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1060144422",
+   "deezer": 1060144422,
+   "mb": "2fc35700-bada-40de-98a1-d5904efeb6fa",
+   "upcoming": false
+  },
+  {
+   "artist": "Beabadobee",
+   "title": "Memories",
+   "type": "single",
+   "date": "2026-08-20",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8068009e376b8d7ff0cb1f0801298695/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1043299712",
+   "deezer": 1043299712,
+   "mb": "55738590-0311-40c6-8ae9-c7946b460a0a",
+   "upcoming": false
+  },
+  {
+   "artist": "Bloc Party",
+   "title": "Pigwig",
+   "type": "single",
+   "date": "2026-08-17",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8e63a427f590359df4779ec47fa2b5f6/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1034839222",
+   "deezer": 1034839222,
+   "mb": "67d59b97-2f52-40de-9fd3-98f2eb20e09b",
+   "upcoming": false
+  },
+  {
+   "artist": "Phoebe Bridgers",
+   "title": "Lost Weekend",
+   "type": "album",
+   "date": "2026-08-14",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/01971eab99b872cd6afb0110a5b8931d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1050716582",
+   "deezer": 1050716582,
+   "mb": "706578f8-fb48-47f2-806d-a047dc408332",
+   "upcoming": false
+  },
+  {
+   "artist": "Skrillex",
+   "title": "Mirage",
+   "type": "single",
+   "date": "2026-08-14",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/7e54aa7d47e4837e07fdfbff631bfa1b/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1047401432",
+   "deezer": 1047401432,
+   "mb": "68f1784a-41f7-47e9-b661-94e9fe723757",
+   "upcoming": false
+  },
+  {
+   "artist": "J Dilla",
+   "title": "Talk Ya Shit",
+   "type": "single",
+   "date": "2026-08-13",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/459fdccd5e1a7219609d00cc3e69b356/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1052875262",
+   "deezer": 1052875262,
+   "mb": "39029ddb-c3dd-4228-8d1a-6081266febaf",
+   "upcoming": false
+  },
+  {
+   "artist": "The Tallest Man on Earth",
+   "title": "Deliver Me from Trying",
+   "type": "single",
+   "date": "2026-08-11",
+   "cover": "https://coverartarchive.org/release-group/8f3452a6-4713-4568-ae97-712949dfa15b/front-250",
+   "url": "https://musicbrainz.org/release-group/8f3452a6-4713-4568-ae97-712949dfa15b",
+   "mb": "8f3452a6-4713-4568-ae97-712949dfa15b",
+   "upcoming": false
+  },
+  {
+   "artist": "Carly Rae Jepsen",
+   "title": "Don’t Leave Me on the Dance Floor",
+   "type": "single",
+   "date": "2026-08-07",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/773058fe957c2e4d15b2459d20c8494c/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1045371602",
+   "deezer": 1045371602,
+   "upcoming": false
+  },
+  {
+   "artist": "The Avalanches",
+   "title": "Can't Get Over Losing You",
+   "type": "single",
+   "date": "2026-08-06",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/5af4f8c41e63fc924ed94ae1dc23d8d7/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1050237582",
+   "deezer": 1050237582,
+   "mb": "10adebc7-5ebd-47d0-b463-30e3f09e2d5b",
+   "upcoming": false
+  },
+  {
+   "artist": "J Dilla",
+   "title": "SPAZZZ",
+   "type": "single",
+   "date": "2026-08-05",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/242044e73fbd07cdb46bb32cc377df92/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/924004871",
+   "deezer": 924004871,
+   "mb": "35b10e72-7590-43e8-a0f4-b8a5d22b1fd7",
+   "upcoming": false
+  },
+  {
+   "artist": "Chrome Sparks",
+   "title": "Sleeper",
+   "type": "single",
+   "date": "2026-07-31",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/214b08ab02dc10dac39b9e9c6a4a446d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1023622351",
+   "deezer": 1023622351,
+   "mb": "1189fe4f-040e-4ddb-9f9f-5038e2075662",
+   "upcoming": false
+  },
+  {
+   "artist": "Beatles",
+   "title": "Michelle (Take 1)",
+   "type": "single",
+   "date": "2026-07-29",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/e6b1f1fe4b354609ba357015a52c9921/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1038765492",
+   "deezer": 1038765492,
+   "upcoming": false
+  },
+  {
+   "artist": "Bloc Party",
+   "title": "Now We Can't Be Friends",
+   "type": "single",
+   "date": "2026-07-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/456ee1ceb703d57e7ccc5f71c27a5a1b/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1029681832",
+   "deezer": 1029681832,
+   "upcoming": false
+  },
+  {
+   "artist": "Earl Sweatshirt",
+   "title": "nonchalant",
+   "type": "single",
+   "date": "2026-07-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/204a66b5f959ba99aa66fbe300198cc6/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1006076181",
+   "deezer": 1006076181,
+   "upcoming": false
+  },
+  {
+   "artist": "Vivaldi",
+   "title": "Vivaldi",
+   "type": "album",
+   "date": "2026-07-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/6950aa383d86b98e77ce9283d36317d2/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1037004342",
+   "deezer": 1037004342,
+   "upcoming": false
+  },
+  {
+   "artist": "Charli XCX",
+   "title": "Music, Fashion, Film",
+   "type": "album",
+   "date": "2026-07-24",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/3a72ff0b4250bdc6d93f381b6f095287/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1034857732",
+   "deezer": 1034857732,
+   "mb": "15010f36-5433-4a29-9b68-26c13fb4c7ec",
+   "upcoming": false
+  },
+  {
+   "artist": "The Strokes",
+   "title": "Reality Awaits",
+   "type": "album",
+   "date": "2026-07-24",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/47378e1fa6deeac44c86a815f5b07b3d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1035417912",
+   "deezer": 1035417912,
+   "mb": "b9df3445-4699-4221-9994-734c1c912468",
+   "upcoming": false
+  },
+  {
+   "artist": "Avenged Sevenfold",
+   "title": "STATICA",
+   "type": "ep",
+   "date": "2026-07-23",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/47d5693a46ec59583060bb809b9d83ba/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1036598382",
+   "deezer": 1036598382,
+   "mb": "251c12ba-b301-4f0c-8242-d4a660f70432",
+   "upcoming": false
+  },
+  {
+   "artist": "The Avalanches",
+   "title": "Blue Shadows",
+   "type": "single",
+   "date": "2026-07-23",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2e3b7d1edb2908a9137e110f2b4cc51b/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1035363192",
+   "deezer": 1035363192,
+   "mb": "489a3fa9-3c11-42df-9393-ebc12b67073f",
+   "upcoming": false
+  },
+  {
+   "artist": "Tyler the Creator",
+   "title": "Sandwitches",
+   "type": "single",
+   "date": "2026-07-23",
+   "cover": "https://coverartarchive.org/release-group/e57c7d47-27a5-48ca-9ab5-f8ada6c55914/front-250",
+   "url": "https://musicbrainz.org/release-group/e57c7d47-27a5-48ca-9ab5-f8ada6c55914",
+   "mb": "e57c7d47-27a5-48ca-9ab5-f8ada6c55914",
+   "upcoming": false
+  },
+  {
+   "artist": "Charli XCX",
+   "title": "Camera",
+   "type": "single",
+   "date": "2026-07-21",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/3edc6215c0fb75f76bc73e6c19afb64b/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1031915462",
+   "deezer": 1031915462,
+   "mb": "80086025-b228-4eea-b9a6-c7576fbb5307",
+   "upcoming": false
+  },
+  {
+   "artist": "Bright Eyes",
+   "title": "Wonderful Life",
+   "type": "single",
+   "date": "2026-07-17",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/1c00cd947d1c6bc5482b18c1a19bd7c7/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1025670812",
+   "deezer": 1025670812,
+   "mb": "93c44cfb-db98-4f44-9179-203d22ddaf2c",
+   "upcoming": false
+  },
+  {
+   "artist": "New Order",
+   "title": "(The Best of & The Rest of) New Order",
+   "type": "album",
+   "date": "2026-07-17",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fc0b38c84d31cf4ddf96d417767c2020/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/985505811",
+   "deezer": 985505811,
+   "upcoming": false
+  },
+  {
+   "artist": "New Order",
+   "title": "The Rest of New Order",
+   "type": "album",
+   "date": "2026-07-17",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/dd37bd445aa88d5b56e20c84fca43ad9/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1022380131",
+   "deezer": 1022380131,
+   "upcoming": false
+  },
+  {
+   "artist": "New Order",
+   "title": "The Best of New Order (2025 Remaster)",
+   "type": "album",
+   "date": "2026-07-17",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/76c2ee5b14b72d3f63b02db95b3b0599/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1022381941",
+   "deezer": 1022381941,
+   "upcoming": false,
+   "reissue": true
+  },
+  {
+   "artist": "Carly Rae Jepsen",
+   "title": "After All",
+   "type": "single",
+   "date": "2026-07-16",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/6bf8f486c37c93d1375e4ac924a21ebf/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1025205172",
+   "deezer": 1025205172,
+   "upcoming": false
+  },
+  {
+   "artist": "Beabadobee",
+   "title": "Switchblade",
+   "type": "single",
+   "date": "2026-07-14",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8068009e376b8d7ff0cb1f0801298695/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1019426551",
+   "deezer": 1019426551,
+   "mb": "667dab68-e5f0-40a8-8bf1-7ac99e35cebe",
+   "upcoming": false
+  },
+  {
+   "artist": "Queens of the Stone Age",
+   "title": "Easy Street",
+   "type": "single",
+   "date": "2026-07-14",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/1207dddf49902d5d63a5d4f21bc93540/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1011823731",
+   "deezer": 1011823731,
+   "mb": "7c23a13b-6c4e-4946-9868-d9af55284b39",
+   "upcoming": false
+  },
+  {
+   "artist": "Childish Gambino",
+   "title": "Running",
+   "type": "single",
+   "date": "2026-07-10",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/6b5d0279530cb448d723fc84ed8e215b/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1004982101",
+   "deezer": 1004982101,
+   "mb": "24d654ca-c78a-46ef-b11d-7b408648fb17",
+   "upcoming": false
+  },
+  {
+   "artist": "New Order",
+   "title": "Blue Monday (Hawtin Mix - Alternate Version 2)",
+   "type": "ep",
+   "date": "2026-07-10",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fc0b38c84d31cf4ddf96d417767c2020/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/994020461",
+   "deezer": 994020461,
+   "mb": "aef3cd7d-5c83-4f23-8dd6-03e07c9970f4",
+   "upcoming": false
+  },
+  {
+   "artist": "Jay Som",
+   "title": "1+1 = 0",
+   "type": "single",
+   "date": "2026-07-09",
+   "cover": "https://coverartarchive.org/release-group/49284b53-f8b5-443d-a293-8effcc0c3cc6/front-250",
+   "url": "https://musicbrainz.org/release-group/49284b53-f8b5-443d-a293-8effcc0c3cc6",
+   "mb": "49284b53-f8b5-443d-a293-8effcc0c3cc6",
+   "upcoming": false
+  },
+  {
+   "artist": "Interpol",
+   "title": "Iron City",
+   "type": "single",
+   "date": "2026-07-08",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/5b5fd451786ea4dda1b85984d9cfa4ac/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1008749311",
+   "deezer": 1008749311,
+   "mb": "16dab7a2-fd2b-4ac2-b2bf-c829694846fc",
+   "upcoming": false
+  },
+  {
+   "artist": "Bloc Party",
+   "title": "Love Bombs",
+   "type": "single",
+   "date": "2026-07-01",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4592b0fbb56175d50df8157909767a77/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/997043021",
+   "deezer": 997043021,
+   "mb": "2c02ebde-ecdc-496a-8387-9a411d94c16a",
+   "upcoming": false
+  },
+  {
+   "artist": "Skrillex",
+   "title": "Rumpta",
+   "type": "single",
+   "date": "2026-07-01",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/0f50bfa8f667d4b1dce04c1f6175ef6d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/995945201",
+   "deezer": 995945201,
+   "mb": "a1d8ffcd-a2bf-459c-8136-dfd5d585e7ef",
+   "upcoming": false
+  },
+  {
+   "artist": "Carly Rae Jepsen",
+   "title": "On Wires",
+   "type": "single",
+   "date": "2026-06-26",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f749634141daaa50f025121a5f1820f5/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1009348971",
+   "deezer": 1009348971,
+   "upcoming": false
+  },
+  {
+   "artist": "SZA",
+   "title": "is it cool? (feat. SZA)",
+   "type": "single",
+   "date": "2026-06-26",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/c64458bda012cdf305dc92a07626a51d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1014380601",
+   "deezer": 1014380601,
+   "mb": "41953313-f7b2-4e9f-a555-65e753405c7d",
+   "upcoming": false
+  },
+  {
+   "artist": "Charli XCX",
+   "title": "Wink Wink",
+   "type": "single",
+   "date": "2026-06-25",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/b6baf32670043044bd8b92a69f76665d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1011886121",
+   "deezer": 1011886121,
+   "mb": "08071d30-f639-4326-a8a2-2adcd44314e0",
+   "upcoming": false
+  },
+  {
+   "artist": "Phoebe Bridgers",
+   "title": "Lost Boys (Acoustic)",
+   "type": "album",
+   "date": "2026-06-25",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/7a65ad6e77e6bacfbf26ef50c0da2b9b/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1026238102",
+   "deezer": 1026238102,
+   "mb": "48eb1a64-5440-4b62-8910-d080cdadf0b2",
+   "upcoming": false
+  },
+  {
+   "artist": "Beabadobee",
+   "title": "Sun Has Set",
+   "type": "single",
+   "date": "2026-06-24",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8068009e376b8d7ff0cb1f0801298695/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1004487521",
+   "deezer": 1004487521,
+   "mb": "975c9c33-9cd7-470d-9de1-c5925962ae36",
+   "upcoming": false
+  },
+  {
+   "artist": "Anderson .Paak",
+   "title": "WHERE I'M FROM (feat. Anderson .Paak & STALONE)",
+   "type": "single",
+   "date": "2026-06-23",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/66d2c8211fba55a8441987c62ce68c36/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1014827081",
+   "deezer": 1014827081,
+   "upcoming": false
+  },
+  {
+   "artist": "Tyler the Creator",
+   "title": "THAT GUY",
+   "type": "single",
+   "date": "2026-06-23",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/11af3278417236be437a12dea39665b3/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1011730211",
+   "deezer": 1011730211,
+   "upcoming": false
+  },
+  {
+   "artist": "Vivaldi",
+   "title": "#nowplaying Vivaldi",
+   "type": "album",
+   "date": "2026-06-23",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/1bcb9c263a8a9dd1bc896a6ce9b45826/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1008682411",
+   "deezer": 1008682411,
+   "upcoming": false
+  },
+  {
+   "artist": "FKA Twigs",
+   "title": "On Your Mind (feat. Lil Yachty)",
+   "type": "single",
+   "date": "2026-06-19",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/36847d9f06cbe6e816d0ecfbdf9a0a91/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1008394091",
+   "deezer": 1008394091,
+   "mb": "c5835153-a253-4f14-8b8f-a2e873262ada",
+   "upcoming": false
+  },
+  {
+   "artist": "Tyler the Creator",
+   "title": "ON THE LOW",
+   "type": "single",
+   "date": "2026-06-19",
+   "cover": "https://coverartarchive.org/release-group/edcd55f9-4381-4710-909e-9e0ae9e844c6/front-250",
+   "url": "https://musicbrainz.org/release-group/edcd55f9-4381-4710-909e-9e0ae9e844c6",
+   "mb": "edcd55f9-4381-4710-909e-9e0ae9e844c6",
+   "upcoming": false
+  },
+  {
+   "artist": "New Order",
+   "title": "True Faith-94 (Eschreamer Mix) (2025 Remaster)",
+   "type": "single",
+   "date": "2026-06-12",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fc0b38c84d31cf4ddf96d417767c2020/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/994020551",
+   "deezer": 994020551,
+   "upcoming": false,
+   "reissue": true
+  },
+  {
+   "artist": "Interpol",
+   "title": "This Mirror Weighs a Ton/See Out Loud",
+   "type": "single",
+   "date": "2026-06-09",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/5b5fd451786ea4dda1b85984d9cfa4ac/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/982371841",
+   "deezer": 982371841,
+   "mb": "ce5cd3fd-8258-4ae7-b35b-19d1644e946c",
+   "upcoming": false
+  },
+  {
+   "artist": "Death Cab For Cutie",
+   "title": "I Built You A Tower",
+   "type": "album",
+   "date": "2026-06-05",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/7fd8d3a7a6c6d08410c6817bfe1b318b/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/988259421",
+   "deezer": 988259421,
+   "mb": "554b417d-8885-41e6-86c7-ae935e62d571",
+   "upcoming": false
+  },
+  {
+   "artist": "Pink Floyd",
+   "title": "8-Tracks",
+   "type": "album",
+   "date": "2026-06-05",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f868a3931618ce5e7ee9d2e74740fe6f/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/993721011",
+   "deezer": 993721011,
+   "upcoming": false
+  },
+  {
+   "artist": "Skrillex",
+   "title": "SOMA",
+   "type": "album",
+   "date": "2026-06-05",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/7cf94d9b00f1789abf20229fc5f78732/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/997106921",
+   "deezer": 997106921,
+   "mb": "88c5c028-0a80-401f-9340-562c70992140",
+   "upcoming": false
+  },
+  {
+   "artist": "Taylor Swift",
+   "title": "I Knew It, I Knew You (From \"Toy Story 5\")",
+   "type": "single",
+   "date": "2026-06-05",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/251e3d9c43e9b35f9ab6e8c96b6db5bb/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1001550551",
+   "deezer": 1001550551,
+   "upcoming": false
+  },
+  {
+   "artist": "Vince Staples",
+   "title": "Cry Baby",
+   "type": "album",
+   "date": "2026-06-05",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2392637dfa7d4daabcba1cc604e74148/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/993652651",
+   "deezer": 993652651,
+   "mb": "c61a29d8-6311-4b4a-96ab-e5f1b2294dab",
+   "upcoming": false
+  },
+  {
+   "artist": "Skrillex",
+   "title": "Tranki",
+   "type": "single",
+   "date": "2026-06-04",
+   "cover": "https://coverartarchive.org/release-group/ed55abb8-8a3d-4ebc-b820-29e6cb1c6a70/front-250",
+   "url": "https://musicbrainz.org/release-group/ed55abb8-8a3d-4ebc-b820-29e6cb1c6a70",
+   "mb": "ed55abb8-8a3d-4ebc-b820-29e6cb1c6a70",
+   "upcoming": false
+  },
+  {
+   "artist": "Death Cab For Cutie",
+   "title": "Stone Over Water",
+   "type": "single",
+   "date": "2026-06-02",
+   "cover": "https://coverartarchive.org/release-group/2db26ee5-6392-485d-873b-4c67a9f0bdc1/front-250",
+   "url": "https://musicbrainz.org/release-group/2db26ee5-6392-485d-873b-4c67a9f0bdc1",
+   "mb": "2db26ee5-6392-485d-873b-4c67a9f0bdc1",
+   "upcoming": false
+  },
+  {
+   "artist": "Vince Staples",
+   "title": "Cotton",
+   "type": "single",
+   "date": "2026-06-02",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2392637dfa7d4daabcba1cc604e74148/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/991236511",
+   "deezer": 991236511,
+   "mb": "5ca07cf9-099d-43cb-8212-a8b0dfba8880",
+   "upcoming": false
+  },
+  {
+   "artist": "Jamie XX",
+   "title": "Every Single Weekend",
+   "type": "single",
+   "date": "2026-06-01",
+   "cover": "https://coverartarchive.org/release-group/4bf193a4-e0bd-4078-8073-06dc09a636ad/front-250",
+   "url": "https://musicbrainz.org/release-group/4bf193a4-e0bd-4078-8073-06dc09a636ad",
+   "mb": "4bf193a4-e0bd-4078-8073-06dc09a636ad",
+   "upcoming": false
+  },
+  {
+   "artist": "The Avalanches",
+   "title": "Every Single Weekend",
+   "type": "single",
+   "date": "2026-06-01",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/6bf7cc4fc7f02e7710e242880ac3bee3/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/995370761",
+   "deezer": 995370761,
+   "mb": "4bf193a4-e0bd-4078-8073-06dc09a636ad",
+   "upcoming": false
+  },
+  {
+   "artist": "Anderson .Paak",
+   "title": "K-POPS! (Music from and inspired by K-POPS! Motion Picture)",
+   "type": "album",
+   "date": "2026-05-29",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/848c5ca5d7e122ed1006efe6262db7fa/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/989095161",
+   "deezer": 989095161,
+   "upcoming": false
+  },
+  {
+   "artist": "Skrillex",
+   "title": "Thistle",
+   "type": "single",
+   "date": "2026-05-29",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/30a3821f5744c248d0ec3b7df81e427a/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/991791791",
+   "deezer": 991791791,
+   "mb": "44270c71-5565-4488-b52a-c843e3b41328",
+   "upcoming": false
+  },
+  {
+   "artist": "The Tallest Man on Earth",
+   "title": "Colors",
+   "type": "single",
+   "date": "2026-05-27",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/1521ff423a8472845f1d957005020ddc/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/973164131",
+   "deezer": 973164131,
+   "mb": "a09ff5d9-48c9-4d73-82db-95206a3ab093",
+   "upcoming": false
+  },
+  {
+   "artist": "Charli XCX",
+   "title": "SS26",
+   "type": "single",
+   "date": "2026-05-21",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/6780176e8d0d0b9e6619d50e82295a21/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/986605171",
+   "deezer": 986605171,
+   "mb": "a754e1bf-1c77-455d-8392-76d96da7e98a",
+   "upcoming": false
+  },
+  {
+   "artist": "Vince Staples",
+   "title": "White Flag",
+   "type": "single",
+   "date": "2026-05-21",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2392637dfa7d4daabcba1cc604e74148/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/982464921",
+   "deezer": 982464921,
+   "mb": "59b3cfb1-c963-4274-9b9c-b8e852a14d0b",
+   "upcoming": false
+  },
+  {
+   "artist": "New Order",
+   "title": "Spooky (Sub Sub 12'' Remix)",
+   "type": "single",
+   "date": "2026-05-20",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fc0b38c84d31cf4ddf96d417767c2020/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/982902081",
+   "deezer": 982902081,
+   "upcoming": false
+  },
+  {
+   "artist": "The Smashing Pumpkins",
+   "title": "Zodeon at Crystal Hall",
+   "type": "album",
+   "date": "2026-05-15",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/40cac64738a39dc049d71b868cf48a3c/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/968335161",
+   "deezer": 968335161,
+   "upcoming": false
+  },
+  {
+   "artist": "Vivaldi",
+   "title": "Vivaldi: Cello Concertos, RV 400, 401 & 424",
+   "type": "album",
+   "date": "2026-05-15",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4d4d39388430133e0b0f0a923a2948ad/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/978559681",
+   "deezer": 978559681,
+   "upcoming": false
+  },
+  {
+   "artist": "The Avalanches",
+   "title": "Together (Remixes)",
+   "type": "single",
+   "date": "2026-05-14",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/b40d6416cedddb3e5ac3515827ee7725/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1108054192",
+   "deezer": 1108054192,
+   "mb": "026003e1-7c4d-4242-a0b2-ed9874ea058e",
+   "upcoming": false
+  },
+  {
+   "artist": "Bloc Party",
+   "title": "Coming On Strong",
+   "type": "single",
+   "date": "2026-05-13",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/9ca04c270606941e4e719e6f181420db/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/973878051",
+   "deezer": 973878051,
+   "mb": "b4b48000-e5db-4cf4-9d12-f23411879fa6",
+   "upcoming": false
+  },
+  {
+   "artist": "The Strokes",
+   "title": "Falling out of Love",
+   "type": "single",
+   "date": "2026-05-13",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4746797e8f9af2d7c2a05e1c46791ea4/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/980645171",
+   "deezer": 980645171,
+   "mb": "80f31143-a0d0-4ec5-b60f-c4bd0e151605",
+   "upcoming": false
+  },
+  {
+   "artist": "Anderson .Paak",
+   "title": "Aftertaste (Inspired by the Original Motion Picture K-POPS!)",
+   "type": "single",
+   "date": "2026-05-08",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/c8ede39d700f797f6c828b1d47c4d7e1/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/975601001",
+   "deezer": 975601001,
+   "upcoming": false
+  },
+  {
+   "artist": "Charli XCX",
+   "title": "Rock Music",
+   "type": "single",
+   "date": "2026-05-08",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/541d16866655847bdb95125f0d0b14c4/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/977071531",
+   "deezer": 977071531,
+   "mb": "1df532e0-62f4-4fda-a2c8-9a4f6aaad304",
+   "upcoming": false
+  },
+  {
+   "artist": "Vivaldi",
+   "title": "Hummel, L. Mozart, Telemann & Vivaldi: Trumpet Concertos",
+   "type": "album",
+   "date": "2026-05-08",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/dff97137f1291df4092f26f6dc1e7b6d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/976658051",
+   "deezer": 976658051,
+   "upcoming": false
+  },
+  {
+   "artist": "Father John Misty",
+   "title": "The Payoff",
+   "type": "single",
+   "date": "2026-05-07",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/0c6aba96125dd1906c84953c8600403a/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/956467821",
+   "deezer": 956467821,
+   "mb": "21d3d9c2-6d9a-44ca-a088-2386adc8cb2e",
+   "upcoming": false
+  },
+  {
+   "artist": "Arcade Fire",
+   "title": "Open Your Heart or Die Trying",
+   "type": "album",
+   "date": "2026-05-01",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/52118a082c8eb9af6d6d8d4102a5b26f/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/962952081",
+   "deezer": 962952081,
+   "upcoming": false
+  },
+  {
+   "artist": "Skrillex",
+   "title": "Smoke",
+   "type": "single",
+   "date": "2026-05-01",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/b0e36c19df5addc2370deb89f3316603/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/972538351",
+   "deezer": 972538351,
+   "mb": "664dbee8-8902-44b2-9c5a-c6ce1d6675a3",
+   "upcoming": false
+  },
+  {
+   "artist": "SZA",
+   "title": "BOY IN RED",
+   "type": "single",
+   "date": "2026-04-30",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/12df043ea6365cfa7320958abd27839d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/971631931",
+   "deezer": 971631931,
+   "mb": "4142d883-5893-4a8f-a3d0-6c57e2fc43d9",
+   "upcoming": false
+  },
+  {
+   "artist": "Death Cab For Cutie",
+   "title": "Punching the Flowers",
+   "type": "single",
+   "date": "2026-04-28",
+   "cover": "https://coverartarchive.org/release-group/2a544779-2255-42c1-9d3c-673ca1730b5f/front-250",
+   "url": "https://musicbrainz.org/release-group/2a544779-2255-42c1-9d3c-673ca1730b5f",
+   "mb": "2a544779-2255-42c1-9d3c-673ca1730b5f",
+   "upcoming": false
+  },
+  {
+   "artist": "Vince Staples",
+   "title": "Blackberry Marmalade",
+   "type": "single",
+   "date": "2026-04-25",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2392637dfa7d4daabcba1cc604e74148/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/965946531",
+   "deezer": 965946531,
+   "mb": "f3cb09c6-56bd-4c86-be95-4ad04d1bf20a",
+   "upcoming": false
+  },
+  {
+   "artist": "Portrayal of Guilt",
+   "title": "...Beginning of the End",
+   "type": "album",
+   "date": "2026-04-24",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/a1d0cafd3d922b6a1e0acaa9b722250d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/912107651",
+   "deezer": 912107651,
+   "mb": "1ead1954-a701-4eee-95ca-76344c8c5d65",
+   "upcoming": false
+  },
+  {
+   "artist": "Vivaldi",
+   "title": "Musiques de cinéma",
+   "type": "album",
+   "date": "2026-04-24",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/9d1217f2c1f170f9c0e45e21a6e26046/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/954039851",
+   "deezer": 954039851,
+   "upcoming": false
+  },
+  {
+   "artist": "Wilco",
+   "title": "Wilco Live (Yellow)",
+   "type": "album",
+   "date": "2026-04-24",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/7dde1b2e67393a7a854feefcad120878/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/957381961",
+   "deezer": 957381961,
+   "upcoming": false
+  },
+  {
+   "artist": "Portrayal of Guilt",
+   "title": "Total Black",
+   "type": "single",
+   "date": "2026-04-20",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/a1d0cafd3d922b6a1e0acaa9b722250d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/912107681",
+   "deezer": 912107681,
+   "mb": "ea8a9e22-40b0-4948-a788-304855f35344",
+   "upcoming": false
+  },
+  {
+   "artist": "Spellling",
+   "title": "Ammunition",
+   "type": "single",
+   "date": "2026-04-14",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4abe0f2f46ba72257d61c9c091228fc4/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/907839292",
+   "deezer": 907839292,
+   "mb": "a424d31b-f4e0-4b2f-95e4-9cf417290b4e",
+   "upcoming": false
+  },
+  {
+   "artist": "Porter Robinson",
+   "title": "WannaCry",
+   "type": "single",
+   "date": "2026-04-11",
+   "cover": "https://coverartarchive.org/release-group/0e52bdca-09c7-4012-b9e8-b39879d2928b/front-250",
+   "url": "https://musicbrainz.org/release-group/0e52bdca-09c7-4012-b9e8-b39879d2928b",
+   "mb": "0e52bdca-09c7-4012-b9e8-b39879d2928b",
+   "upcoming": false
+  },
+  {
+   "artist": "Sufjan Stevens",
+   "title": "Dreams",
+   "type": "single",
+   "date": "2026-04-10",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/45294faa7d7f96d4fec7b5403a637425/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/903116622",
+   "deezer": 903116622,
+   "mb": "0456fcda-fa25-4f30-bf5d-aabf348958ea",
+   "upcoming": false
+  },
+  {
+   "artist": "American Football",
+   "title": "No Feeling",
+   "type": "single",
+   "date": "2026-04-08",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/62139d95d1424e051632edd56f013b17/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/933726451",
+   "deezer": 933726451,
+   "mb": "e58a8b12-84ae-44f1-acbd-8e7c8f6242a5",
+   "upcoming": false
+  },
+  {
+   "artist": "The Strokes",
+   "title": "Going Shopping",
+   "type": "single",
+   "date": "2026-04-07",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/b949bbe194b60a1d4ee457560cc3fcc2/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/955542531",
+   "deezer": 955542531,
+   "mb": "28129d85-0d45-44b6-a10b-1ead53b0a400",
+   "upcoming": false
+  },
+  {
+   "artist": "Bon Iver",
+   "title": "VOLUMES: ONE (SELECTIONS FROM MUSIC CONCERTS 2019-2023 BON IVER 6 PIECE BAND)",
+   "type": "album",
+   "date": "2026-04-03",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/ea60d8e83bc79a7b227675107af197ec/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/912670461",
+   "deezer": 912670461,
+   "upcoming": false
+  },
+  {
+   "artist": "Earl Sweatshirt",
+   "title": "POMPEII // UTILITY",
+   "type": "album",
+   "date": "2026-04-03",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/86f2fe60d7d798d26a1ad31474d65cca/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/901991652",
+   "deezer": 901991652,
+   "mb": "37555d75-e56f-4d10-8c29-f10f067baae6",
+   "upcoming": false
+  },
+  {
+   "artist": "Vivaldi",
+   "title": "Boccherini: Cello Concerto, G. 482 - Music by Handel, Vivaldi & Paganini",
+   "type": "album",
+   "date": "2026-04-03",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2a73e382152aaf82b998f49af8ae888f/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/949712311",
+   "deezer": 949712311,
+   "upcoming": false
+  },
+  {
+   "artist": "Taylor Swift",
+   "title": "Elizabeth Taylor",
+   "type": "single",
+   "date": "2026-03-31",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/35c40586d95b117b03060b29b9e43eb7/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/950714891",
+   "deezer": 950714891,
+   "upcoming": false
+  },
+  {
+   "artist": "Earl Sweatshirt",
+   "title": "Home on the Range // Back Home",
+   "type": "ep",
+   "date": "2026-03-30",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/86f2fe60d7d798d26a1ad31474d65cca/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/945504671",
+   "deezer": 945504671,
+   "upcoming": false
+  },
+  {
+   "artist": "Mae",
+   "title": "solo dans la fête",
+   "type": "single",
+   "date": "2026-03-27",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/422500e83e40499c117d8c9225f00b4c/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/943869721",
+   "deezer": 943869721,
+   "upcoming": false
+  },
+  {
+   "artist": "Skrillex",
+   "title": "Duro",
+   "type": "single",
+   "date": "2026-03-27",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/042f34fec467643f5bb8a64cec5b6d14/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/945849901",
+   "deezer": 945849901,
+   "mb": "d9cf92f9-96ef-4ee1-8c5f-cbedb94e590e",
+   "upcoming": false
+  },
+  {
+   "artist": "Earl Sweatshirt",
+   "title": "Leadbelly (feat. MIKE)",
+   "type": "single",
+   "date": "2026-03-25",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/0cbda750fc6725398ae8379ede94adae/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/901991562",
+   "deezer": 901991562,
+   "mb": "602e21cc-7707-4d0f-b4f4-a5937cc7f438",
+   "upcoming": false
+  },
+  {
+   "artist": "Courtney Barnett",
+   "title": "Creature of Habit",
+   "type": "album",
+   "date": "2026-03-24",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/0bae89a10d378c2b28cdfb70da101000/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/946165771",
+   "deezer": 946165771,
+   "mb": "86bd7034-660d-4f1d-96bf-1a70b81394ab",
+   "upcoming": false
+  },
+  {
+   "artist": "Courtney Barnett",
+   "title": "One Thing At A Time",
+   "type": "single",
+   "date": "2026-03-24",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/cc384099ed4a6389accecbe6637b6951/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/945850251",
+   "deezer": 945850251,
+   "upcoming": false
+  },
+  {
+   "artist": "Harry Styles",
+   "title": "Talking About My American Girls",
+   "type": "single",
+   "date": "2026-03-24",
+   "cover": "https://coverartarchive.org/release-group/68bbfbe1-fa9b-4471-b134-f1b4ecdba5c8/front-250",
+   "url": "https://musicbrainz.org/release-group/68bbfbe1-fa9b-4471-b134-f1b4ecdba5c8",
+   "mb": "68bbfbe1-fa9b-4471-b134-f1b4ecdba5c8",
+   "upcoming": false
+  },
+  {
+   "artist": "Portrayal of Guilt",
+   "title": "Object of Pain / Death From Above",
+   "type": "single",
+   "date": "2026-03-24",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/a1d0cafd3d922b6a1e0acaa9b722250d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/912107671",
+   "deezer": 912107671,
+   "mb": "ee8b44d4-5115-4bb0-8fd5-53511d6a6a0b",
+   "upcoming": false
+  },
+  {
+   "artist": "St. Vincent",
+   "title": "LIVE IN LONDON! (BBC Proms at the Royal Albert Hall)",
+   "type": "album",
+   "date": "2026-03-20",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/be319be418095b5c23ce64cfd22572b2/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/939458261",
+   "deezer": 939458261,
+   "upcoming": false
+  },
+  {
+   "artist": "Kid Cudi",
+   "title": "HAVE U BN 2 HEAVEN @ NITE?",
+   "type": "ep",
+   "date": "2026-03-19",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/6ddd697697dd388ab789148e0ecce21b/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/942402021",
+   "deezer": 942402021,
+   "mb": "3bf9c5a2-7211-4919-ba09-b81f3f4d977f",
+   "upcoming": false
+  },
+  {
+   "artist": "Skrillex",
+   "title": "SURFBOARD",
+   "type": "single",
+   "date": "2026-03-19",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/45952e1970171ab491b3f069e31cb095/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/937141461",
+   "deezer": 937141461,
+   "mb": "3476aef1-6ad8-4ed9-b3d7-327c52ace829",
+   "upcoming": false
+  },
+  {
+   "artist": "Anderson .Paak",
+   "title": "Ay ay ay",
+   "type": "single",
+   "date": "2026-03-18",
+   "cover": "https://coverartarchive.org/release-group/bfe205a8-c08b-4eef-be01-a3eeb566996a/front-250",
+   "url": "https://musicbrainz.org/release-group/bfe205a8-c08b-4eef-be01-a3eeb566996a",
+   "mb": "bfe205a8-c08b-4eef-be01-a3eeb566996a",
+   "upcoming": false
+  },
+  {
+   "artist": "Death Cab For Cutie",
+   "title": "Riptides",
+   "type": "single",
+   "date": "2026-03-16",
+   "cover": "https://coverartarchive.org/release-group/782d74d0-7378-4abb-b97e-69a556b87382/front-250",
+   "url": "https://musicbrainz.org/release-group/782d74d0-7378-4abb-b97e-69a556b87382",
+   "mb": "782d74d0-7378-4abb-b97e-69a556b87382",
+   "upcoming": false
+  },
+  {
+   "artist": "Beabadobee",
+   "title": "All I Did Was Dream of You",
+   "type": "single",
+   "date": "2026-03-12",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4e3e287293e593dac462146d3c92afda/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/932209631",
+   "deezer": 932209631,
+   "mb": "c999d427-08a8-4b5b-9e70-f1bd6c5a46ae",
+   "upcoming": false
+  },
+  {
+   "artist": "Kid Cudi",
+   "title": "RIDE RIDE",
+   "type": "single",
+   "date": "2026-03-12",
+   "cover": "https://coverartarchive.org/release-group/1ee702fe-19a7-410b-8360-1861dbade3ce/front-250",
+   "url": "https://musicbrainz.org/release-group/1ee702fe-19a7-410b-8360-1861dbade3ce",
+   "mb": "1ee702fe-19a7-410b-8360-1861dbade3ce",
+   "upcoming": false
+  },
+  {
+   "artist": "Earl Sweatshirt",
+   "title": "Minty",
+   "type": "single",
+   "date": "2026-03-10",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/e02764b1ffa0f9f05c9e247369acd8b1/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/901173892",
+   "deezer": 901173892,
+   "mb": "4e6deec1-3d8e-4bd6-a8cf-7c86e608809c",
+   "upcoming": false
+  },
+  {
+   "artist": "Earl Sweatshirt",
+   "title": "Earth",
+   "type": "single",
+   "date": "2026-03-10",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/d7e8a961e1bc7f950b61a4f42853e365/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/901177052",
+   "deezer": 901177052,
+   "mb": "7a0339f6-018b-436b-bae9-f236ae81113b",
+   "upcoming": false
+  },
+  {
+   "artist": "Bjork",
+   "title": "Berghain (Remix)",
+   "type": "single",
+   "date": "2026-03-06",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/b85c4d022cf733667890174c4a003301/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/934393141",
+   "deezer": 934393141,
+   "upcoming": false
+  },
+  {
+   "artist": "Harry Styles",
+   "title": "Kiss All The Time. Disco, Occasionally.",
+   "type": "album",
+   "date": "2026-03-06",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fee004942feff253f7bbca63740ab519/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/932772571",
+   "deezer": 932772571,
+   "mb": "8676b232-108c-4229-be09-f1b09b0ec5f6",
+   "upcoming": false
+  },
+  {
+   "artist": "Harry Styles",
+   "title": "American Girls",
+   "type": "single",
+   "date": "2026-03-06",
+   "cover": "https://coverartarchive.org/release-group/6ba1451b-970e-4cd2-8563-5479add467c3/front-250",
+   "url": "https://musicbrainz.org/release-group/6ba1451b-970e-4cd2-8563-5479add467c3",
+   "mb": "6ba1451b-970e-4cd2-8563-5479add467c3",
+   "upcoming": false
+  },
+  {
+   "artist": "Skrillex",
+   "title": "SYRINX",
+   "type": "single",
+   "date": "2026-03-06",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4a13abe91e033894e356e41ace056557/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/935985001",
+   "deezer": 935985001,
+   "mb": "6bd8ca6b-ed3e-4c84-9580-47fc9a43c25d",
+   "upcoming": false
+  },
+  {
+   "artist": "Poppy",
+   "title": "In Death We've Just Begun (from \"Marathon\" Soundtrack)",
+   "type": "single",
+   "date": "2026-03-04",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/3e8b44d3cd38374c5769a5d870897c2b/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/919997701",
+   "deezer": 919997701,
+   "upcoming": false
+  },
+  {
+   "artist": "Portrayal of Guilt",
+   "title": "Ecstasy / Human Terror",
+   "type": "single",
+   "date": "2026-03-04",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/a1d0cafd3d922b6a1e0acaa9b722250d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/912107661",
+   "deezer": 912107661,
+   "mb": "3436f38b-9332-4fb6-ad23-34de5470fcdc",
+   "upcoming": false
+  },
+  {
+   "artist": "Poppy",
+   "title": "Hand In My Pocket ('Mile End Kicks' - Music Inspired by the Motion Picture)",
+   "type": "single",
+   "date": "2026-03-03",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/67de6ac1915361bd52c14b9130e313d1/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/990723991",
+   "deezer": 990723991,
+   "upcoming": false
+  },
+  {
+   "artist": "Anderson .Paak",
+   "title": "Keychain (Inspired by the Original Motion Picture K-POPS!)",
+   "type": "single",
+   "date": "2026-02-27",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/c9f7cc34dcf7d8fa2db8832a4c262298/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/925538281",
+   "deezer": 925538281,
+   "upcoming": false
+  },
+  {
+   "artist": "Blackpink",
+   "title": "DEADLINE",
+   "type": "ep",
+   "date": "2026-02-27",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8c2012eb608224b71d6b35f9092714ac/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/926950431",
+   "deezer": 926950431,
+   "mb": "38204997-b295-4d09-a946-f7e119725031",
+   "upcoming": false
+  },
+  {
+   "artist": "Mitski",
+   "title": "Nothing's About to Happen to Me",
+   "type": "album",
+   "date": "2026-02-27",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/d1bf640f97aec1447bcff6c81ab92d90/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/891421532",
+   "deezer": 891421532,
+   "mb": "f24aa16e-4bb0-4ba3-8317-91c0a518f0a1",
+   "upcoming": false
+  },
+  {
+   "artist": "American Football",
+   "title": "Bad Moons",
+   "type": "single",
+   "date": "2026-02-25",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/62139d95d1424e051632edd56f013b17/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/925183361",
+   "deezer": 925183361,
+   "mb": "fadb0e4e-65a4-4e98-91c9-6ab465233885",
+   "upcoming": false
+  },
+  {
+   "artist": "Courtney Barnett",
+   "title": "Mantis / Sugar Plum",
+   "type": "single",
+   "date": "2026-02-24",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/cc384099ed4a6389accecbe6637b6951/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/923484421",
+   "deezer": 923484421,
+   "mb": "e9c643ce-0adb-4cd8-b829-b0740d933876",
+   "upcoming": false
+  },
+  {
+   "artist": "Gorillaz",
+   "title": "The Mountain",
+   "type": "album",
+   "date": "2026-02-24",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fb86decc775f4140fdc5c9433ac1170d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/923651461",
+   "deezer": 923651461,
+   "mb": "b82f59df-2659-4c23-a3b6-9eb2518b4327",
+   "upcoming": false
+  },
+  {
+   "artist": "SZA",
+   "title": "Save The Day (From \"Hoppers\")",
+   "type": "single",
+   "date": "2026-02-20",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/e89ed523f1c0aceb6f2871bc0fc3f161/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/918750281",
+   "deezer": 918750281,
+   "upcoming": false
+  },
+  {
+   "artist": "Taylor Swift",
+   "title": "Opalite (Chris Lake Remix)",
+   "type": "single",
+   "date": "2026-02-20",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/554039e830fd31741be3006478dbbdbd/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/922115381",
+   "deezer": 922115381,
+   "upcoming": false
+  },
+  {
+   "artist": "The Neighbourhood",
+   "title": "Holy Ghost (noise dept. Remix)",
+   "type": "single",
+   "date": "2026-02-19",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/5bcd06c95a492856ee29e73077fc6801/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1075278722",
+   "deezer": 1075278722,
+   "upcoming": false
+  },
+  {
+   "artist": "Anderson .Paak",
+   "title": "Don't Remind Me (KILIMANJARO Remix)",
+   "type": "single",
+   "date": "2026-02-13",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/35c947a5eb4a68f946ff4e0aa55dc7be/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/915475081",
+   "deezer": 915475081,
+   "upcoming": false
+  },
+  {
+   "artist": "Charli XCX",
+   "title": "Wuthering Heights",
+   "type": "album",
+   "date": "2026-02-13",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/06024a909553e0f2ec76c0da1628cdda/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/916235121",
+   "deezer": 916235121,
+   "upcoming": false
+  },
+  {
+   "artist": "Skrillex",
+   "title": "Bass Dhol",
+   "type": "single",
+   "date": "2026-02-13",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/c14824d69e5e8586196312bcfca5dc25/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/912972351",
+   "deezer": 912972351,
+   "mb": "038f28fa-16a6-41f6-ab3c-919d4e2841df",
+   "upcoming": false
+  },
+  {
+   "artist": "Talking Heads",
+   "title": "Psycho Killer (September 1975 Demo)",
+   "type": "single",
+   "date": "2026-02-13",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/abd0100b3e229b7c0b86cbddbfb78722/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/908148852",
+   "deezer": 908148852,
+   "upcoming": false
+  },
+  {
+   "artist": "Kid Cudi",
+   "title": "Not Ordinary",
+   "type": "single",
+   "date": "2026-02-05",
+   "cover": "https://coverartarchive.org/release-group/abc0d25f-af95-4793-85a4-a749eb6c2aed/front-250",
+   "url": "https://musicbrainz.org/release-group/abc0d25f-af95-4793-85a4-a749eb6c2aed",
+   "mb": "abc0d25f-af95-4793-85a4-a749eb6c2aed",
+   "upcoming": false
+  },
+  {
+   "artist": "Bon Iver",
+   "title": "Flood / Glow",
+   "type": "single",
+   "date": "2026-02-03",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/be5843ce7bce138148b709d3f6cd3cfc/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/896920632",
+   "deezer": 896920632,
+   "mb": "3eb6c2bd-eca8-4b56-8dcc-05c551a35222",
+   "upcoming": false
+  },
+  {
+   "artist": "Mitski",
+   "title": "I’ll Change for You",
+   "type": "single",
+   "date": "2026-02-03",
+   "cover": "https://coverartarchive.org/release-group/c7016988-e474-4577-8338-ed611f92483b/front-250",
+   "url": "https://musicbrainz.org/release-group/c7016988-e474-4577-8338-ed611f92483b",
+   "mb": "c7016988-e474-4577-8338-ed611f92483b",
+   "upcoming": false
+  },
+  {
+   "artist": "Skrillex",
+   "title": "Party At My Place",
+   "type": "single",
+   "date": "2026-02-03",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/1f460ee71d24fd8f43d84a90fc977508/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/925673551",
+   "deezer": 925673551,
+   "mb": "088950c8-001e-48fb-9354-d78f7ef1b1ab",
+   "upcoming": false
+  },
+  {
+   "artist": "Vivaldi",
+   "title": "\"Sinfonia\" - Handel, Mozart, Bach, Vivaldi & More",
+   "type": "album",
+   "date": "2026-02-03",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/952a6b12eefec2db05f7b15e0bd7ca21/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/893657282",
+   "deezer": 893657282,
+   "upcoming": false
+  },
+  {
+   "artist": "Linda Ronstadt",
+   "title": "The Early Years",
+   "type": "album",
+   "date": "2026-01-30",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/c11571750038fe5a4c48c947bc64eb39/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/913237061",
+   "deezer": 913237061,
+   "upcoming": false
+  },
+  {
+   "artist": "The Cure",
+   "title": "Boys Don't Cry (86 Mix)",
+   "type": "single",
+   "date": "2026-01-30",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/12d4b5c46b369a6716649907cec61fcf/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/905791302",
+   "deezer": 905791302,
+   "upcoming": false
+  },
+  {
+   "artist": "Kid Cudi",
+   "title": "EVERYWHERE I GO (REMIND ME)",
+   "type": "single",
+   "date": "2026-01-29",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/a32e4a17ff5ed8169916e91ef59be5db/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/904019672",
+   "deezer": 904019672,
+   "mb": "c7bf2f6b-2ea2-43a1-a239-c8b693e3edad",
+   "upcoming": false
+  },
+  {
+   "artist": "Bloc Party",
+   "title": "Keep It Rolling",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/a00668f79e3a7e8d20abc177cd534f44/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/898050152",
+   "deezer": 898050152,
+   "upcoming": false
+  },
+  {
+   "artist": "Bloc Party",
+   "title": "High Life",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/ae07587264eaee56eeeca95588c1b8f8/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/898050072",
+   "deezer": 898050072,
+   "upcoming": false
+  },
+  {
+   "artist": "Bloc Party",
+   "title": "If We Get Caught",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/abffb6262649603d9f7f09ff283fc262/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/898051272",
+   "deezer": 898051272,
+   "mb": "ee32fb4d-622b-4340-aa54-552a2a0c00a3",
+   "upcoming": false
+  },
+  {
+   "artist": "Bloc Party",
+   "title": "Sex Magik",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/9e2d608f021cb3d48498c3c3bb9e97df/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/903811812",
+   "deezer": 903811812,
+   "mb": "1a3ec155-7105-450d-aa65-d8f1beafe10c",
+   "upcoming": false
+  },
+  {
+   "artist": "Bloc Party",
+   "title": "The Girls Are Fighting (Edit)",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/e4be5f25c8a13afb22b1e0369c3af28d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/870707852",
+   "deezer": 870707852,
+   "upcoming": false
+  },
+  {
+   "artist": "Bloc Party",
+   "title": "Traps",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/89adc8ad70e14a24a8b9b531a9bc9251/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/903851542",
+   "deezer": 903851542,
+   "upcoming": false
+  },
+  {
+   "artist": "Charli XCX",
+   "title": "Bricks",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/7a4a084dbdc1991cda0e642231e1d911/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/866252112",
+   "deezer": 866252112,
+   "upcoming": false
+  },
+  {
+   "artist": "Cheap Trick",
+   "title": "The Riff That Won't Quit",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/e7e22cec9480eb53b327f46dfd1d7327/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/906254202",
+   "deezer": 906254202,
+   "upcoming": false
+  },
+  {
+   "artist": "Cheap Trick",
+   "title": "Twelve Gates",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/e7e22cec9480eb53b327f46dfd1d7327/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/906254062",
+   "deezer": 906254062,
+   "upcoming": false
+  },
+  {
+   "artist": "Cheap Trick",
+   "title": "Boys & Girls & Rock N Roll",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4877b43ee51d3761cb3ba0c53c1b5dcb/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/897286632",
+   "deezer": 897286632,
+   "upcoming": false
+  },
+  {
+   "artist": "Cheap Trick",
+   "title": "Light Up The Fire",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/ecb14e3a41e8c516287d2bb633d17392/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/897278472",
+   "deezer": 897278472,
+   "upcoming": false
+  },
+  {
+   "artist": "Cheap Trick",
+   "title": "Rebel Rebel",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/298fbb6ab3f5c61dcc0ee9d8cbf20bc5/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/867827472",
+   "deezer": 867827472,
+   "upcoming": false
+  },
+  {
+   "artist": "Cheap Trick",
+   "title": "Gimme Some Truth",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/353eec9c324cda76bbcf5c882c701be3/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/866203412",
+   "deezer": 866203412,
+   "upcoming": false
+  },
+  {
+   "artist": "Cheap Trick",
+   "title": "I Wish it Could Be Christmas Everyday (Live)",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/7d43ea49c38a1fb8ed2fdc975fec1588/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/889067562",
+   "deezer": 889067562,
+   "upcoming": false
+  },
+  {
+   "artist": "Huey Lewis and the News",
+   "title": "Plan B",
+   "type": "album",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/b9a9bf0441f95342d596a5901a2ffe78/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/901406752",
+   "deezer": 901406752,
+   "upcoming": false
+  },
+  {
+   "artist": "Huey Lewis and the News",
+   "title": "While We're Young",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/e2ba65977810e4aadfb4d31d4a809ba4/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/900553462",
+   "deezer": 900553462,
+   "upcoming": false
+  },
+  {
+   "artist": "Huey Lewis and the News",
+   "title": "Her Love Is Killin' Me",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/e3878fa9b932d1fc253a111273e8a134/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/889067512",
+   "deezer": 889067512,
+   "upcoming": false
+  },
+  {
+   "artist": "Kendrick Lamar",
+   "title": "My People (\"Bastards of the Party\" Original Soundtrack Version)",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/90ad6a57bafeec02eb44b0e44b451929/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/866265102",
+   "deezer": 866265102,
+   "upcoming": false
+  },
+  {
+   "artist": "Kid Cudi",
+   "title": "Amnesia",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://coverartarchive.org/release-group/a3e7443a-e139-4302-ba28-bb3c744e27e3/front-250",
+   "url": "https://musicbrainz.org/release-group/a3e7443a-e139-4302-ba28-bb3c744e27e3",
+   "mb": "a3e7443a-e139-4302-ba28-bb3c744e27e3",
+   "upcoming": false
+  },
+  {
+   "artist": "Santana",
+   "title": "Blessings and Miracles",
+   "type": "album",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4d6e59154e90140b2a7f709d62b390d2/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/896736642",
+   "deezer": 896736642,
+   "upcoming": false
+  },
+  {
+   "artist": "Santana",
+   "title": "Yo Estaré",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/9bd51ba816502d0f3fff1ceff8a2c7e4/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/900573542",
+   "deezer": 900573542,
+   "upcoming": false
+  },
+  {
+   "artist": "Santana",
+   "title": "Joy",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/76b25316385bb00b8dfb43fe84ffb1d0/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/897272552",
+   "deezer": 897272552,
+   "upcoming": false
+  },
+  {
+   "artist": "Santana",
+   "title": "Whiter Shade Of Pale",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4d6e59154e90140b2a7f709d62b390d2/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/902087882",
+   "deezer": 902087882,
+   "upcoming": false
+  },
+  {
+   "artist": "Santana",
+   "title": "Move",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/dd5e458467101043d256afef76c095e7/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/897287012",
+   "deezer": 897287012,
+   "upcoming": false
+  },
+  {
+   "artist": "Santana",
+   "title": "She’s Fire",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4b85c53d7852006b47e55c2735b15de7/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/900566142",
+   "deezer": 900566142,
+   "upcoming": false
+  },
+  {
+   "artist": "Sigur Rós",
+   "title": "Blóðberg",
+   "type": "single",
+   "date": "2026-01-28",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/258293e0592e03e3e2df92893be9b78f/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/898050202",
+   "deezer": 898050202,
+   "upcoming": false
+  },
+  {
+   "artist": "Vivaldi",
+   "title": "Winter Fantasies",
+   "type": "album",
+   "date": "2026-01-27",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/01a529bc0392c5c56ce49153c5d66170/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/875521782",
+   "deezer": 875521782,
+   "upcoming": false
+  },
+  {
+   "artist": "Poppy",
+   "title": "Empty Hands",
+   "type": "album",
+   "date": "2026-01-23",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/459d182d9ace360f02fe9cadb8a39545/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/903123412",
+   "deezer": 903123412,
+   "mb": "c0420634-f27d-4d43-a07d-a8d6dafc83a4",
+   "upcoming": false
+  },
+  {
+   "artist": "Harry Styles",
+   "title": "Aperture",
+   "type": "single",
+   "date": "2026-01-22",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fee004942feff253f7bbca63740ab519/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/903024552",
+   "deezer": 903024552,
+   "mb": "3acb8595-9a19-49f2-b3d4-843bd032759a",
+   "upcoming": false
+  },
+  {
+   "artist": "Spellling",
+   "title": "Portrait of My Heart",
+   "type": "single",
+   "date": "2026-01-21",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8fbed55abf2aad5081e529fc54c5ce14/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/879608402",
+   "deezer": 879608402,
+   "upcoming": false
+  },
+  {
+   "artist": "Talking Heads",
+   "title": "Love Goes to a Building on Fire (CBS/Columbia Demo)",
+   "type": "single",
+   "date": "2026-01-21",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/abd0100b3e229b7c0b86cbddbfb78722/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/896150742",
+   "deezer": 896150742,
+   "upcoming": false
+  },
+  {
+   "artist": "Courtney Barnett",
+   "title": "Site Unseen",
+   "type": "single",
+   "date": "2026-01-20",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/0bae89a10d378c2b28cdfb70da101000/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/897345222",
+   "deezer": 897345222,
+   "mb": "67637f24-d6e8-4a9f-86e0-fbf0a0853ec9",
+   "upcoming": false
+  },
+  {
+   "artist": "Charli XCX",
+   "title": "Wall of Sound",
+   "type": "single",
+   "date": "2026-01-16",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/06024a909553e0f2ec76c0da1628cdda/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/898443182",
+   "deezer": 898443182,
+   "upcoming": false
+  },
+  {
+   "artist": "Gorillaz",
+   "title": "WHISKEY (RELEASE ME)",
+   "type": "single",
+   "date": "2026-01-16",
+   "cover": "https://coverartarchive.org/release-group/f6c7f91f-d584-42d4-a738-a6174b439579/front-250",
+   "url": "https://musicbrainz.org/release-group/f6c7f91f-d584-42d4-a738-a6174b439579",
+   "mb": "f6c7f91f-d584-42d4-a738-a6174b439579",
+   "upcoming": false
+  },
+  {
+   "artist": "Mitski",
+   "title": "Where’s My Phone?",
+   "type": "single",
+   "date": "2026-01-16",
+   "cover": "https://coverartarchive.org/release-group/dc69765b-9a4f-47f7-ab0c-59c7b7672978/front-250",
+   "url": "https://musicbrainz.org/release-group/dc69765b-9a4f-47f7-ab0c-59c7b7672978",
+   "mb": "dc69765b-9a4f-47f7-ab0c-59c7b7672978",
+   "upcoming": false
+  },
+  {
+   "artist": "Gorillaz",
+   "title": "The Hardest Thing (feat. Tony Allen) / Orange County (feat. Bizarrap, Kara Jackson and Anoushka Shankar)",
+   "type": "single",
+   "date": "2026-01-15",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fb86decc775f4140fdc5c9433ac1170d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/901335772",
+   "deezer": 901335772,
+   "mb": "6c9e4a84-e9ac-493b-b27a-d697cf912ea2",
+   "upcoming": false
+  },
+  {
+   "artist": "Tyler the Creator",
+   "title": "FISH N STEAK (WHAT IT IS) (feat. Tyler, The Creator & Jozzy)",
+   "type": "single",
+   "date": "2026-01-15",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/1b12a3693578183b0ece3544133f41ad/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/903202222",
+   "deezer": 903202222,
+   "mb": "9c975200-8e95-4b12-9c73-b49d1da7f496",
+   "upcoming": false
+  },
+  {
+   "artist": "Gorillaz",
+   "title": "Orange County (feat. Bizarrap, Kara Jackson and Anoushka Shankar)",
+   "type": "single",
+   "date": "2026-01-14",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fb86decc775f4140fdc5c9433ac1170d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/895760302",
+   "deezer": 895760302,
+   "upcoming": false
+  },
+  {
+   "artist": "Skrillex",
+   "title": "Kora",
+   "type": "ep",
+   "date": "2026-01-14",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fa2ed7a5786fbc663fe80939110bca01/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/894484022",
+   "deezer": 894484022,
+   "mb": "40fb5f9a-4f80-499a-a660-e71e982fd6ae",
+   "upcoming": false
+  },
+  {
+   "artist": "Skrillex",
+   "title": "Yo Yan",
+   "type": "single",
+   "date": "2026-01-14",
+   "cover": "https://coverartarchive.org/release-group/96a2b15d-b48b-4cd5-bc76-5de685fbb26c/front-250",
+   "url": "https://musicbrainz.org/release-group/96a2b15d-b48b-4cd5-bc76-5de685fbb26c",
+   "mb": "96a2b15d-b48b-4cd5-bc76-5de685fbb26c",
+   "upcoming": false
+  },
+  {
+   "artist": "New Order",
+   "title": "Movimento",
+   "type": "album",
+   "date": "2026-01-12",
+   "cover": "https://coverartarchive.org/release-group/4fc43127-647f-4ed2-b46b-da5c8351878d/front-250",
+   "url": "https://musicbrainz.org/release-group/4fc43127-647f-4ed2-b46b-da5c8351878d",
+   "mb": "4fc43127-647f-4ed2-b46b-da5c8351878d",
+   "upcoming": false
+  },
+  {
+   "artist": "Father John Misty",
+   "title": "The Old Law",
+   "type": "single",
+   "date": "2026-01-09",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/9fa66c4fe08b09222a4adc98a11ef81b/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/897691232",
+   "deezer": 897691232,
+   "mb": "e6d2f596-e7d4-4f86-b543-832d04eaff0c",
+   "upcoming": false
+  },
+  {
+   "artist": "St. Vincent",
+   "title": "Always the Same",
+   "type": "single",
+   "date": "2026-01-08",
+   "cover": "https://coverartarchive.org/release-group/de547417-06e2-42da-8bcd-44abce1c4375/front-250",
+   "url": "https://musicbrainz.org/release-group/de547417-06e2-42da-8bcd-44abce1c4375",
+   "mb": "de547417-06e2-42da-8bcd-44abce1c4375",
+   "upcoming": false
+  },
+  {
+   "artist": "The Smashing Pumpkins",
+   "title": "Zombie (Live from the Riviera Theatre)",
+   "type": "single",
+   "date": "2026-01-02",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/28824206d486bb351aa6b65ceb4d2878/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1115227642",
+   "deezer": 1115227642,
+   "mb": "ceb5393f-02ac-4d2b-a6ca-4756dd71d22f",
+   "upcoming": false
+  },
+  {
+   "artist": "Vivaldi",
+   "title": "Vivaldi: Concerti",
+   "type": "album",
+   "date": "2026-01-01",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/c1e37d2800602c819aab3ad6542821c8/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/881692232",
+   "deezer": 881692232,
+   "upcoming": false
+  },
+  {
+   "artist": "SZA",
+   "title": "girl, get up.",
+   "type": "single",
+   "date": "2025-12-30",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/876399afee5945d842d1478825f1b771/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/887841422",
+   "deezer": 887841422,
+   "mb": "7ce52482-5f17-427c-892e-124011af0635",
+   "upcoming": false
+  },
+  {
+   "artist": "Tyler the Creator",
+   "title": "SAG HARBOR",
+   "type": "single",
+   "date": "2025-12-25",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/88e792500292ab748c052390bda0e4d7/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/1011727871",
+   "deezer": 1011727871,
+   "mb": "a4e54c54-9804-4c45-9feb-e4d13d708607",
+   "upcoming": false
+  },
+  {
+   "artist": "Vivaldi",
+   "title": "Relaxing Advent Classics",
+   "type": "album",
+   "date": "2025-12-24",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/ec9b92a799592210deb59d46a3fbdce2/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/863247952",
+   "deezer": 863247952,
+   "upcoming": false
+  },
+  {
+   "artist": "Vivaldi",
+   "title": "Classics Discoveries",
+   "type": "album",
+   "date": "2025-12-24",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/3653be49d3ec7fcf0e97457305430d18/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/868430542",
+   "deezer": 868430542,
+   "upcoming": false
+  },
+  {
+   "artist": "Bon Iver",
+   "title": "Sold Out",
+   "type": "single",
+   "date": "2025-12-22",
+   "cover": "https://coverartarchive.org/release-group/5270e446-ad88-48d3-b0bb-80236a84b1e4/front-250",
+   "url": "https://musicbrainz.org/release-group/5270e446-ad88-48d3-b0bb-80236a84b1e4",
+   "mb": "5270e446-ad88-48d3-b0bb-80236a84b1e4",
+   "upcoming": false
+  },
+  {
+   "artist": "Anderson .Paak",
+   "title": "TOO BAD – Alan Walker Remix",
+   "type": "single",
+   "date": "2025-12-20",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/1a6c39be1e727a6fc391b8161d282a0d/500x500-000000-80-0-0.jpg",
+   "url": "https://www.deezer.com/album/879960152",
+   "deezer": 879960152,
+   "upcoming": false
+  }
+ ],
+ "recs": [
+  {
+   "name": "Sharon Van Etten",
+   "deezer": 393596,
+   "url": "https://www.deezer.com/artist/393596",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/3619274990a560b75a71e68b11249945/500x500-000000-80-0-0.jpg",
+   "fans": 64928,
+   "because": [
+    "Angel Olsen",
+    "Arcade Fire",
+    "Bright Eyes",
+    "Courtney Barnett",
+    "Father John Misty",
+    "Fiona Apple"
+   ],
+   "score": 13.4,
+   "start": {
+    "title": "Remind Me Tomorrow",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/36c31d3fb48ae8eb169924925c53ed99/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/81605582",
+    "deezer": 81605582
+   },
+   "tracks": [
+    {
+     "id": 1118022962,
+     "t": "Blue Christmas",
+     "album": "Silent Night b/w Blue Christmas"
+    },
+    {
+     "id": 603343372,
+     "t": "Seventeen",
+     "album": "Remind Me Tomorrow"
+    },
+    {
+     "id": 78240216,
+     "t": "Every Time the Sun Comes Up",
+     "album": "Are We There"
+    }
+   ]
+  },
+  {
+   "name": "Big Thief",
+   "deezer": 9829340,
+   "url": "https://www.deezer.com/artist/9829340",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/78df44195e9c4927ee83caa0eb2adb18/500x500-000000-80-0-0.jpg",
+   "fans": 75209,
+   "because": [
+    "Angel Olsen",
+    "Black Country, New Road",
+    "Father John Misty",
+    "Fiona Apple",
+    "Japanese Breakfast",
+    "St. Vincent"
+   ],
+   "score": 11.9,
+   "start": {
+    "title": "Dragon New Warm Mountain I Believe In You",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/1b7d1aafad25fa6af40ed8c920d23769/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/289107242",
+    "deezer": 289107242
+   },
+   "tracks": [
+    {
+     "id": 2421606815,
+     "t": "Vampire Empire",
+     "album": "Vampire Empire / Born For Loving You"
+    },
+    {
+     "id": 1627955162,
+     "t": "Simulation Swarm",
+     "album": "Dragon New Warm Mountain I Believe In You"
+    },
+    {
+     "id": 2300028585,
+     "t": "Velvet Ring",
+     "album": "Masterpiece"
+    }
+   ]
+  },
+  {
+   "name": "The National",
+   "deezer": 1578,
+   "url": "https://www.deezer.com/artist/1578",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/d68e8921c189fb0b7d724552eaa215a3/500x500-000000-80-0-0.jpg",
+   "fans": 342068,
+   "because": [
+    "Arcade Fire",
+    "Bright Eyes",
+    "Death Cab For Cutie",
+    "Father John Misty",
+    "Sufjan Stevens",
+    "The Shins"
+   ],
+   "score": 9.9,
+   "start": {
+    "title": "Trouble Will Find Me",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/afa19e21f7f06b8e96563c1d546723cd/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/176602322",
+    "deezer": 176602322
+   },
+   "tracks": [
+    {
+     "id": 74516182,
+     "t": "I Need My Girl",
+     "album": "I Need My Girl"
+    },
+    {
+     "id": 1095168972,
+     "t": "Pink Rabbits",
+     "album": "Trouble Will Find Me"
+    },
+    {
+     "id": 66539282,
+     "t": "Fake Empire",
+     "album": "Boxer"
+    }
+   ]
+  },
+  {
+   "name": "MAC MILLER",
+   "deezer": 632926,
+   "url": "https://www.deezer.com/artist/632926",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/d868d87e47d0597e6ba36d49eadec848/500x500-000000-80-0-0.jpg",
+   "fans": 1298171,
+   "because": [
+    "Anderson .Paak",
+    "Brockhampton",
+    "Childish Gambino",
+    "Frank Ocean",
+    "Kendrick Lamar",
+    "Kid Cudi"
+   ],
+   "score": 9.8,
+   "start": {
+    "title": "Swimming",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/5c5774a43a421d37f58ae170df87b9e8/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/69352202",
+    "deezer": 69352202
+   },
+   "tracks": [
+    {
+     "id": 131391760,
+     "t": "Cinderella (feat. Ty Dolla $ign)",
+     "album": "The Divine Feminine"
+    },
+    {
+     "id": 3596335362,
+     "t": "The Spins",
+     "album": "K.I.D.S."
+    },
+    {
+     "id": 533802022,
+     "t": "Self Care",
+     "album": "Swimming"
+    }
+   ]
+  },
+  {
+   "name": "Belle and Sebastian",
+   "deezer": 887535,
+   "url": "https://www.deezer.com/artist/887535",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/6332ef7b8f1f939b5acf23e5d4967d1a/500x500-000000-80-0-0.jpg",
+   "fans": 130576,
+   "because": [
+    "Arcade Fire",
+    "Bright Eyes",
+    "Courtney Barnett",
+    "Father John Misty",
+    "Fiona Apple",
+    "The Shins"
+   ],
+   "score": 9.8,
+   "start": {
+    "title": "The Boy With The Arab Strap",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/168cb26163afb438b78c8a82fa0ebb45/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/256644",
+    "deezer": 256644
+   },
+   "tracks": [
+    {
+     "id": 86836347,
+     "t": "Piazza, New York Catcher",
+     "album": "Dear Catastrophe Waitress"
+    },
+    {
+     "id": 105281636,
+     "t": "Another Sunny Day",
+     "album": "The Life Pursuit"
+    },
+    {
+     "id": 2639784,
+     "t": "The Boy with the Arab Strap",
+     "album": "The Boy With The Arab Strap"
+    }
+   ]
+  },
+  {
+   "name": "Blur",
+   "deezer": 743,
+   "url": "https://www.deezer.com/artist/743",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/e1fe5cc77138cba2bff3a26efeb8f5c6/500x500-000000-80-0-0.jpg",
+   "fans": 1514397,
+   "because": [
+    "Arcade Fire",
+    "Gorillaz",
+    "Jeff Buckley",
+    "Radiohead",
+    "The Smashing Pumpkins",
+    "The Strokes"
+   ],
+   "score": 9.6,
+   "start": {
+    "title": "Blur: The Best Of",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/1e6f6130ca0ccbdd0cde4dc2b05e6df9/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/300062",
+    "deezer": 300062
+   },
+   "tracks": [
+    {
+     "id": 3102130,
+     "t": "Song 2",
+     "album": "Blur: The Best Of"
+    },
+    {
+     "id": 3102138,
+     "t": "Girls & Boys",
+     "album": "Blur: The Best Of"
+    },
+    {
+     "id": 44134601,
+     "t": "Girls & Boys",
+     "album": "Parklife"
+    }
+   ]
+  },
+  {
+   "name": "Perfume Genius",
+   "deezer": 467549,
+   "url": "https://www.deezer.com/artist/467549",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/23ee42155c415d44c7ad0d97ff6b9628/500x500-000000-80-0-0.jpg",
+   "fans": 33551,
+   "because": [
+    "Angel Olsen",
+    "Beach House",
+    "Bon Iver",
+    "Father John Misty",
+    "St. Vincent",
+    "Sufjan Stevens"
+   ],
+   "score": 7.9,
+   "start": {
+    "title": "Set My Heart On Fire Immediately",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/54700ef348afad721deb62655c65e953/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/147133422",
+    "deezer": 147133422
+   },
+   "tracks": [
+    {
+     "id": 85496472,
+     "t": "Queen",
+     "album": "Too Bright"
+    },
+    {
+     "id": 354986471,
+     "t": "Slip Away",
+     "album": "No Shape"
+    },
+    {
+     "id": 893349232,
+     "t": "On the Floor",
+     "album": "On the Floor"
+    }
+   ]
+  },
+  {
+   "name": "Isaiah Rashad",
+   "deezer": 5515551,
+   "url": "https://www.deezer.com/artist/5515551",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/a51fe56bcc6ffd85ac0ffd8585b966d4/500x500-000000-80-0-0.jpg",
+   "fans": 70089,
+   "because": [
+    "Anderson .Paak",
+    "Brockhampton",
+    "Earl Sweatshirt",
+    "Frank Ocean",
+    "Kendrick Lamar",
+    "Tyler the Creator"
+   ],
+   "score": 7.9,
+   "start": {
+    "title": "IT'S BEEN AWFUL",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/12df043ea6365cfa7320958abd27839d/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/971632621",
+    "deezer": 971632621
+   },
+   "tracks": [
+    {
+     "id": 3990948881,
+     "t": "BOY IN RED",
+     "album": "IT'S BEEN AWFUL"
+    },
+    {
+     "id": 797676502,
+     "t": "Wat's Wrong (feat. Zacari & Kendrick Lamar)",
+     "album": "The Sun's Tirade"
+    },
+    {
+     "id": 3990948871,
+     "t": "SAME SH!T",
+     "album": "IT'S BEEN AWFUL"
+    }
+   ]
+  },
+  {
+   "name": "Pixies",
+   "deezer": 652,
+   "url": "https://www.deezer.com/artist/652",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/521844a11b4e92f9ace7a6374c68ae7e/500x500-000000-80-0-0.jpg",
+   "fans": 1114126,
+   "because": [
+    "Jeff Buckley",
+    "Queens of the Stone Age",
+    "Radiohead",
+    "The Smashing Pumpkins",
+    "The Strokes"
+   ],
+   "score": 7.5,
+   "start": {
+    "title": "Doolittle",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/4ca682e61a245cb93065a0e4ec61e404/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/106387",
+    "deezer": 106387
+   },
+   "tracks": [
+    {
+     "id": 936899,
+     "t": "Where Is My Mind?",
+     "album": "Death to the Pixies"
+    },
+    {
+     "id": 945389,
+     "t": "Here Comes Your Man",
+     "album": "Doolittle"
+    },
+    {
+     "id": 945411,
+     "t": "Hey",
+     "album": "Doolittle"
+    }
+   ]
+  },
+  {
+   "name": "My Morning Jacket",
+   "deezer": 2066,
+   "url": "https://www.deezer.com/artist/2066",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/e563281b9b2f526f1b19052571ddf033/500x500-000000-80-0-0.jpg",
+   "fans": 40106,
+   "because": [
+    "Arcade Fire",
+    "Bright Eyes",
+    "Death Cab For Cutie",
+    "Father John Misty",
+    "Fiona Apple",
+    "The Shins"
+   ],
+   "score": 7.2,
+   "start": {
+    "title": "Evil Urges",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/6121c83b01bf5a1296c4d088a579a87e/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/8237808",
+    "deezer": 8237808
+   },
+   "tracks": [
+    {
+     "id": 82153486,
+     "t": "Touch Me I'm Going To Scream, Pt. 2",
+     "album": "Evil Urges"
+    },
+    {
+     "id": 98698028,
+     "t": "Thin Line",
+     "album": "The Waterfall"
+    },
+    {
+     "id": 82153266,
+     "t": "Dondante",
+     "album": "Z"
+    }
+   ]
+  },
+  {
+   "name": "JID",
+   "deezer": 8409650,
+   "url": "https://www.deezer.com/artist/8409650",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/beda34bc7e3dc93afb1d1fa38f42dbd7/500x500-000000-80-0-0.jpg",
+   "fans": 186283,
+   "because": [
+    "Brockhampton",
+    "Earl Sweatshirt",
+    "Kendrick Lamar",
+    "Kid Cudi",
+    "Tyler the Creator",
+    "Vince Staples"
+   ],
+   "score": 6.7,
+   "start": {
+    "title": "The Forever Story (Extended Version)",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/52c49df999ccf2844238672acccf2b7b/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/371606587",
+    "deezer": 371606587
+   },
+   "tracks": [
+    {
+     "id": 1993227377,
+     "t": "Surround Sound",
+     "album": "The Forever Story (Extended Version)"
+    },
+    {
+     "id": 1535046792,
+     "t": "Enemy",
+     "album": "Enemy (from the series Arcane League of Legends)"
+    },
+    {
+     "id": 1993227347,
+     "t": "Dance Now",
+     "album": "The Forever Story (Extended Version)"
+    }
+   ]
+  },
+  {
+   "name": "Weyes Blood",
+   "deezer": 1354368,
+   "url": "https://www.deezer.com/artist/1354368",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/c90a3a11d8dbc04922c04c70430c92b9/500x500-000000-80-0-0.jpg",
+   "fans": 31978,
+   "because": [
+    "Angel Olsen",
+    "Father John Misty",
+    "Fiona Apple",
+    "St. Vincent",
+    "Sufjan Stevens"
+   ],
+   "score": 6.4,
+   "start": {
+    "title": "Titanic Rising",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/f2edcff8208b6c8aeb2dccff39209043/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/185277222",
+    "deezer": 185277222
+   },
+   "tracks": [
+    {
+     "id": 1137130772,
+     "t": "Andromeda",
+     "album": "Titanic Rising"
+    },
+    {
+     "id": 1137130762,
+     "t": "A Lot's Gonna Change",
+     "album": "Titanic Rising"
+    },
+    {
+     "id": 1137130792,
+     "t": "Something to Believe",
+     "album": "Titanic Rising"
+    }
+   ]
+  },
+  {
+   "name": "Andrew Bird",
+   "deezer": 1124,
+   "url": "https://www.deezer.com/artist/1124",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/cfe1f9cfd7256aea60dcdd30f2bb519c/500x500-000000-80-0-0.jpg",
+   "fans": 73111,
+   "because": [
+    "Father John Misty",
+    "Sufjan Stevens",
+    "The Tallest Man on Earth",
+    "Wilco"
+   ],
+   "score": 6.3,
+   "start": {
+    "title": "HARK!",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/d6a23a3e7ca60d916cf8e65d30e6911a/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/181414432",
+    "deezer": 181414432
+   },
+   "tracks": [
+    {
+     "id": 1118011122,
+     "t": "Auld Lang Syne",
+     "album": "HARK!"
+    },
+    {
+     "id": 649737872,
+     "t": "Sisyphus",
+     "album": "My Finest Work Yet"
+    },
+    {
+     "id": 3050577681,
+     "t": "Pulaski at Night",
+     "album": "I Want to See Pulaski at Night"
+    }
+   ]
+  },
+  {
+   "name": "Air",
+   "deezer": 369,
+   "url": "https://www.deezer.com/artist/369",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/3422c03685935024ad0db1607b74d18b/500x500-000000-80-0-0.jpg",
+   "fans": 345619,
+   "because": [
+    "Bjork",
+    "Gorillaz",
+    "Radiohead",
+    "Thom Yorke"
+   ],
+   "score": 6.1,
+   "start": {
+    "title": "Moon Safari",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/9b484e8599f5dfc5713dc16b27e5a7cb/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/4045211",
+    "deezer": 4045211
+   },
+   "tracks": [
+    {
+     "id": 41296701,
+     "t": "All I Need (feat. Beth Hirsch)",
+     "album": "Moon Safari"
+    },
+    {
+     "id": 41296681,
+     "t": "La femme d'argent",
+     "album": "Moon Safari"
+    },
+    {
+     "id": 41296691,
+     "t": "Sexy Boy",
+     "album": "Moon Safari"
+    }
+   ]
+  },
+  {
+   "name": "Denzel Curry",
+   "deezer": 5131091,
+   "url": "https://www.deezer.com/artist/5131091",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/f0d047c02138800e4921a46f4b72f995/500x500-000000-80-0-0.jpg",
+   "fans": 192685,
+   "because": [
+    "Earl Sweatshirt",
+    "Kendrick Lamar",
+    "Kid Cudi",
+    "Tyler the Creator",
+    "Vince Staples"
+   ],
+   "score": 6,
+   "start": {
+    "title": "Victory Lap Five",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/a2d11ecbbf17e4a5f539124ac42ad714/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/783025541",
+    "deezer": 783025541
+   },
+   "tracks": [
+    {
+     "id": 3445477741,
+     "t": "Victory Lap Five",
+     "album": "Victory Lap Five"
+    },
+    {
+     "id": 4429694471,
+     "t": "FLA Flow (feat. 454) [from GTAVI: The Album]",
+     "album": "FLA Flow (feat. 454) [from GTAVI: The Album]"
+    },
+    {
+     "id": 1689904917,
+     "t": "Walkin",
+     "album": "Melt My Eyez See Your Future"
+    }
+   ]
+  },
+  {
+   "name": "Fleet Foxes",
+   "deezer": 74444,
+   "url": "https://www.deezer.com/artist/74444",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/1b4c457f1b2e33767dc0236c2226034e/500x500-000000-80-0-0.jpg",
+   "fans": 167018,
+   "because": [
+    "Bon Iver",
+    "Father John Misty",
+    "Sufjan Stevens",
+    "The Shins"
+   ],
+   "score": 6,
+   "start": {
+    "title": "Fleet Foxes",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/a48cc883245c747e171f1e031842d1bd/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/7490189",
+    "deezer": 7490189
+   },
+   "tracks": [
+    {
+     "id": 75624084,
+     "t": "White Winter Hymnal",
+     "album": "Fleet Foxes"
+    },
+    {
+     "id": 75624115,
+     "t": "Mykonos",
+     "album": "Sun Giant EP"
+    },
+    {
+     "id": 75624092,
+     "t": "Blue Ridge Mountains",
+     "album": "Fleet Foxes"
+    }
+   ]
+  },
+  {
+   "name": "Soccer Mommy",
+   "deezer": 10758284,
+   "url": "https://www.deezer.com/artist/10758284",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/dc3e32af95b0f509e4f62fd486418296/500x500-000000-80-0-0.jpg",
+   "fans": 17577,
+   "because": [
+    "Japanese Breakfast",
+    "Jay Som",
+    "Stella Donnelly"
+   ],
+   "score": 5.9,
+   "start": {
+    "title": "Evergreen",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/d363a4690c1d062cc59267725be8c96b/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/658386881",
+    "deezer": 658386881
+   },
+   "tracks": [
+    {
+     "id": 849833412,
+     "t": "circle the drain",
+     "album": "circle the drain"
+    },
+    {
+     "id": 439775752,
+     "t": "Your Dog",
+     "album": "Clean"
+    },
+    {
+     "id": 4277417542,
+     "t": "Rings Of Saturn",
+     "album": "Rings Of Saturn"
+    }
+   ]
+  },
+  {
+   "name": "Blonde Redhead",
+   "deezer": 1508,
+   "url": "https://www.deezer.com/artist/1508",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/6160a2c4f8bb045d0fd6c129da26e4b9/500x500-000000-80-0-0.jpg",
+   "fans": 62109,
+   "because": [
+    "Arcade Fire",
+    "Melody's Echo Chamber",
+    "The Smile",
+    "The Strokes",
+    "Thom Yorke"
+   ],
+   "score": 5.9,
+   "start": {
+    "title": "Melody of Certain Damaged Lemons",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/a2d6694d3a7b1f4142d312cc0859225b/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/13254975",
+    "deezer": 13254975
+   },
+   "tracks": [
+    {
+     "id": 125953501,
+     "t": "For the Damaged Coda",
+     "album": "Melody of Certain Damaged Lemons"
+    },
+    {
+     "id": 66538711,
+     "t": "23",
+     "album": "23"
+    },
+    {
+     "id": 4125280261,
+     "t": "Blood Spilled",
+     "album": "Blood Spilled"
+    }
+   ]
+  },
+  {
+   "name": "Spoon",
+   "deezer": 1280,
+   "url": "https://www.deezer.com/artist/1280",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/352c1cf54a8f00fa3239460cc78010b4/500x500-000000-80-0-0.jpg",
+   "fans": 48396,
+   "because": [
+    "Arcade Fire",
+    "Courtney Barnett",
+    "Death Cab For Cutie",
+    "The Shins",
+    "Vampire Weekend"
+   ],
+   "score": 5.8,
+   "start": {
+    "title": "They Want My Soul",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/63a997360cec0ee3cf56d6ccaa5f0fc8/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/154412172",
+    "deezer": 154412172
+   },
+   "tracks": [
+    {
+     "id": 990803122,
+     "t": "Do You",
+     "album": "They Want My Soul"
+    },
+    {
+     "id": 2000251427,
+     "t": "Christmas Time (Is Here Again)",
+     "album": "Christmas Time (Is Here Again)"
+    },
+    {
+     "id": 738616002,
+     "t": "The Way We Get By",
+     "album": "Kill the Moonlight"
+    }
+   ]
+  },
+  {
+   "name": "Frankie Cosmos",
+   "deezer": 5518845,
+   "url": "https://www.deezer.com/artist/5518845",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/aed982a42899c6a7e38ccb773da3bc4b/500x500-000000-80-0-0.jpg",
+   "fans": 9801,
+   "because": [
+    "Japanese Breakfast",
+    "Jay Som",
+    "Stella Donnelly"
+   ],
+   "score": 5.7,
+   "start": {
+    "title": "Inner World Peace",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/7ad3bcaf35a6ee7e670bef5187a19798/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/333860167",
+    "deezer": 333860167
+   },
+   "tracks": [
+    {
+     "id": 120749290,
+     "t": "Fool",
+     "album": "Next Thing"
+    },
+    {
+     "id": 120749310,
+     "t": "Sappho",
+     "album": "Next Thing"
+    },
+    {
+     "id": 2999917381,
+     "t": "magic 8 ball",
+     "album": "magic 8 ball"
+    }
+   ]
+  },
+  {
+   "name": "Foals",
+   "deezer": 13372,
+   "url": "https://www.deezer.com/artist/13372",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/218a49283a2a9afe69965cd036dba66c/500x500-000000-80-0-0.jpg",
+   "fans": 468477,
+   "because": [
+    "Arcade Fire",
+    "Bloc Party",
+    "Gorillaz",
+    "MGMT",
+    "Phoenix"
+   ],
+   "score": 5.6,
+   "start": {
+    "title": "What Went Down",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/1a839cff4e9ccc635e6aaa3579b83d11/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/205270822",
+    "deezer": 205270822
+   },
+   "tracks": [
+    {
+     "id": 1232931732,
+     "t": "Mountain at My Gates",
+     "album": "What Went Down"
+    },
+    {
+     "id": 1230076612,
+     "t": "My Number",
+     "album": "Holy Fire"
+    },
+    {
+     "id": 1232931722,
+     "t": "What Went Down",
+     "album": "What Went Down"
+    }
+   ]
+  },
+  {
+   "name": "Future Islands",
+   "deezer": 391228,
+   "url": "https://www.deezer.com/artist/391228",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/a921aaa8a2304741c004695439c35ebd/500x500-000000-80-0-0.jpg",
+   "fans": 56857,
+   "because": [
+    "Arcade Fire",
+    "Bloc Party",
+    "MGMT",
+    "St. Vincent",
+    "Vampire Weekend"
+   ],
+   "score": 5.6,
+   "start": {
+    "title": "From a Hole in the Floor to a Fountain of Youth",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/cc95bf13a00da31c5b26f4ba2435987e/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/972807451",
+    "deezer": 972807451
+   },
+   "tracks": [
+    {
+     "id": 1958734167,
+     "t": "Last Christmas",
+     "album": "Last Christmas"
+    },
+    {
+     "id": 1633146092,
+     "t": "King of Sweden",
+     "album": "King of Sweden"
+    },
+    {
+     "id": 75749474,
+     "t": "Seasons (Waiting on You)",
+     "album": "Singles"
+    }
+   ]
+  },
+  {
+   "name": "Louis The Child",
+   "deezer": 4955521,
+   "url": "https://www.deezer.com/artist/4955521",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/7105dfc132fcb26a9dbf2ad2f45e76b9/500x500-000000-80-0-0.jpg",
+   "fans": 17093,
+   "because": [
+    "Flume",
+    "Odesza",
+    "Porter Robinson"
+   ],
+   "score": 5.6,
+   "start": {
+    "title": "Dancing On Your Grave (Louis The Child Remix)",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/19acff34dd18fab40d4565df8fae5580/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/1155668791",
+    "deezer": 1155668791
+   },
+   "tracks": [
+    {
+     "id": 4439892251,
+     "t": "Dancing On Your Grave (Louis The Child Remix)",
+     "album": "Dancing On Your Grave (Louis The Child Remix)"
+    },
+    {
+     "id": 110170472,
+     "t": "It's Strange (feat. K.Flay)",
+     "album": "It's Strange (feat. K.Flay)"
+    },
+    {
+     "id": 133102188,
+     "t": "Fire",
+     "album": "Fire"
+    }
+   ]
+  },
+  {
+   "name": "SASAMI",
+   "deezer": 51878942,
+   "url": "https://www.deezer.com/artist/51878942",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/87a7375b884ee1b9514427124517e8a7/500x500-000000-80-0-0.jpg",
+   "fans": 2723,
+   "because": [
+    "Japanese Breakfast",
+    "Jay Som",
+    "Stella Donnelly"
+   ],
+   "score": 5.5,
+   "start": {
+    "title": "Squeeze",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/eeb95d20811ca9c5a3fb952189162cf5/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/264111892",
+    "deezer": 264111892
+   },
+   "tracks": [
+    {
+     "id": 2968150431,
+     "t": "Slugger",
+     "album": "Slugger"
+    },
+    {
+     "id": 804260522,
+     "t": "Little Drummer Boy",
+     "album": "lil drmr bb"
+    },
+    {
+     "id": 3843324221,
+     "t": "Honeycrash",
+     "album": "Honeycrash / I’ll Be Gone (Director’s Cut)"
+    }
+   ]
+  },
+  {
+   "name": "Elliott Smith",
+   "deezer": 1023,
+   "url": "https://www.deezer.com/artist/1023",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/c5a2c8ade7878bfc9c2790b5a9a618d4/500x500-000000-80-0-0.jpg",
+   "fans": 117948,
+   "because": [
+    "Fiona Apple",
+    "Jeff Buckley",
+    "Sufjan Stevens"
+   ],
+   "score": 5.5,
+   "start": {
+    "title": "Either/Or",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/e679d35108be0a9d3b178bb41b465191/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/2908271",
+    "deezer": 2908271
+   },
+   "tracks": [
+    {
+     "id": 2285241,
+     "t": "Everything Means Nothing To Me",
+     "album": "Figure 8"
+    },
+    {
+     "id": 30507171,
+     "t": "Between the Bars",
+     "album": "Either/Or"
+    },
+    {
+     "id": 30506471,
+     "t": "Clementine",
+     "album": "Elliott Smith"
+    }
+   ]
+  },
+  {
+   "name": "Kali Uchis",
+   "deezer": 6043160,
+   "url": "https://www.deezer.com/artist/6043160",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/9d0d52af2e1e4ec56b67b495b87fc4c0/500x500-000000-80-0-0.jpg",
+   "fans": 540434,
+   "because": [
+    "Childish Gambino",
+    "FKA Twigs",
+    "Frank Ocean",
+    "SZA"
+   ],
+   "score": 5.5,
+   "start": {
+    "title": "Sin Miedo (del Amor y Otros Demonios) ∞",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/5ba52dc0314cec56d759383ad22ae6ef/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/187766792",
+    "deezer": 187766792
+   },
+   "tracks": [
+    {
+     "id": 1148585682,
+     "t": "telepatía",
+     "album": "Sin Miedo (del Amor y Otros Demonios) ∞"
+    },
+    {
+     "id": 3481522341,
+     "t": "Is It a Crime",
+     "album": "Is It a Crime"
+    },
+    {
+     "id": 2153937637,
+     "t": "Moonlight",
+     "album": "Moonlight"
+    }
+   ]
+  },
+  {
+   "name": "Tennis",
+   "deezer": 127257,
+   "url": "https://www.deezer.com/artist/127257",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/37890ef63913bf23bd5fa6913c272f9a/500x500-000000-80-0-0.jpg",
+   "fans": 9277,
+   "because": [
+    "Japanese Breakfast",
+    "Jay Som",
+    "Stella Donnelly"
+   ],
+   "score": 5.5,
+   "start": {
+    "title": "Swimmer",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/2ec1ff9ab015303c73f0e799209aa07d/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/830213961",
+    "deezer": 830213961
+   },
+   "tracks": [
+    {
+     "id": 1469100472,
+     "t": "Borrowed Time (From Rick and Morty: Season 5)",
+     "album": "Borrowed Time (From Rick and Morty: Season 5)"
+    },
+    {
+     "id": 3580373831,
+     "t": "Runner",
+     "album": "Swimmer"
+    },
+    {
+     "id": 3588863501,
+     "t": "Let's Make A Mistake Tonight",
+     "album": "Pollen"
+    }
+   ]
+  },
+  {
+   "name": "Moby",
+   "deezer": 493,
+   "url": "https://www.deezer.com/artist/493",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/86732eeaa43262de069adc6edf22ea3b/500x500-000000-80-0-0.jpg",
+   "fans": 1043980,
+   "because": [
+    "Bjork",
+    "Daft Punk",
+    "Gorillaz",
+    "Phoenix"
+   ],
+   "score": 5.3,
+   "start": {
+    "title": "Play & Play: B Sides",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/f7ebc61c0f1ed22494fcb53d12aab8cd/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/344330747",
+    "deezer": 344330747
+   },
+   "tracks": [
+    {
+     "id": 1857696727,
+     "t": "Porcelain",
+     "album": "Play & Play: B Sides"
+    },
+    {
+     "id": 1362338442,
+     "t": "Extreme Ways",
+     "album": "The Bourne Supremacy (Original Motion Picture Soundtrack)"
+    },
+    {
+     "id": 1857696887,
+     "t": "Flower",
+     "album": "Play & Play: B Sides"
+    }
+   ]
+  },
+  {
+   "name": "Kanye West",
+   "deezer": 230,
+   "url": "https://www.deezer.com/artist/230",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/bb76c2ee3b068726ab4c37b0aabdb57a/500x500-000000-80-0-0.jpg",
+   "fans": 4578557,
+   "because": [
+    "Kendrick Lamar",
+    "Kid Cudi",
+    "Travis Scott",
+    "Tyler the Creator"
+   ],
+   "score": 5.3,
+   "start": {
+    "title": "Graduation",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/8c6578a2099561992fb7544e6826f767/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/86994002",
+    "deezer": 86994002
+   },
+   "tracks": [
+    {
+     "id": 130412300,
+     "t": "Heartless",
+     "album": "808s & Heartbreak"
+    },
+    {
+     "id": 630827302,
+     "t": "Flashing Lights",
+     "album": "Graduation"
+    },
+    {
+     "id": 630827242,
+     "t": "Stronger",
+     "album": "Graduation"
+    }
+   ]
+  },
+  {
+   "name": "The Internet",
+   "deezer": 668525,
+   "url": "https://www.deezer.com/artist/668525",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/235a55f69a2e3aaa05fecf25eee90e0b/500x500-000000-80-0-0.jpg",
+   "fans": 81153,
+   "because": [
+    "Anderson .Paak",
+    "Childish Gambino",
+    "Frank Ocean",
+    "NxWorries",
+    "Solange"
+   ],
+   "score": 5.3,
+   "start": {
+    "title": "Ego Death",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/1160ad875e1cd369aecb8ff5fcc341ff/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/10666024",
+    "deezer": 10666024
+   },
+   "tracks": [
+    {
+     "id": 527810491,
+     "t": "Hold On",
+     "album": "Hive Mind"
+    },
+    {
+     "id": 102659150,
+     "t": "Palace/Curse (feat. Tyler, The Creator & Steve Lacy)",
+     "album": "Ego Death"
+    },
+    {
+     "id": 102659140,
+     "t": "Girl (feat. KAYTRANADA)",
+     "album": "Ego Death"
+    }
+   ]
+  },
+  {
+   "name": "Laura Marling",
+   "deezer": 211392,
+   "url": "https://www.deezer.com/artist/211392",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/25fdaeb23f0a53885081b12b697faa0b/500x500-000000-80-0-0.jpg",
+   "fans": 90194,
+   "because": [
+    "Angel Olsen",
+    "Father John Misty",
+    "Sufjan Stevens",
+    "Wilco"
+   ],
+   "score": 5.1,
+   "start": {
+    "title": "Song For Our Daughter",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/c26a06299adca057407ccb23abc50571/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/916625931",
+    "deezer": 916625931
+   },
+   "tracks": [
+    {
+     "id": 3837055861,
+     "t": "Only The Strong",
+     "album": "Song For Our Daughter"
+    },
+    {
+     "id": 5522771,
+     "t": "Goodbye England (Covered In Snow)",
+     "album": "I Speak Because I Can"
+    },
+    {
+     "id": 3837055821,
+     "t": "Held Down",
+     "album": "Song For Our Daughter"
+    }
+   ]
+  },
+  {
+   "name": "Maya Hawke",
+   "deezer": 69868312,
+   "url": "https://www.deezer.com/artist/69868312",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/e2c6164d42e4d99b1eb927162db1845f/500x500-000000-80-0-0.jpg",
+   "fans": 17203,
+   "because": [
+    "Beabadobee",
+    "Mitski",
+    "Phoebe Bridgers"
+   ],
+   "score": 5.1,
+   "start": {
+    "title": "MOSS",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/e2bda6fcd6d5dfc7ff21849bf0d613a1/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/796700951",
+    "deezer": 796700951
+   },
+   "tracks": [
+    {
+     "id": 3484490321,
+     "t": "Thérèse",
+     "album": "MOSS"
+    },
+    {
+     "id": 3484490301,
+     "t": "Luna Moth",
+     "album": "MOSS"
+    },
+    {
+     "id": 3484495421,
+     "t": "Missing Out",
+     "album": "Missing Out"
+    }
+   ]
+  },
+  {
+   "name": "David Bowie",
+   "deezer": 997,
+   "url": "https://www.deezer.com/artist/997",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/8301a6a09a24f4bb35950c59717defa0/500x500-000000-80-0-0.jpg",
+   "fans": 2503171,
+   "because": [
+    "Beatles",
+    "Pink Floyd",
+    "Talking Heads",
+    "The Cure",
+    "The Police"
+   ],
+   "score": 5.1,
+   "start": {
+    "title": "The Rise and Fall of Ziggy Stardust and the Spiders from Mars (2012 Remaster)",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/23bdeda0503dec55e7ba6a9f56d0c3c2/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/11205422",
+    "deezer": 11205422
+   },
+   "tracks": [
+    {
+     "id": 107471926,
+     "t": "Starman",
+     "album": "The Rise and Fall of Ziggy Stardust and the Spiders from Mars (2012 Remaster)"
+    },
+    {
+     "id": 107465566,
+     "t": "Space Oddity",
+     "album": "David Bowie (aka Space Oddity) (2015 Remaster)"
+    },
+    {
+     "id": 461043312,
+     "t": "\"Heroes\"",
+     "album": "\"Heroes\" (2017 Remaster)"
+    }
+   ]
+  },
+  {
+   "name": "Mazzy Star",
+   "deezer": 1306,
+   "url": "https://www.deezer.com/artist/1306",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/5d3703e81301662626cc06a8b2843c78/500x500-000000-80-0-0.jpg",
+   "fans": 110421,
+   "because": [
+    "Beach House",
+    "Cocteau Twins",
+    "Fiona Apple",
+    "Jeff Buckley"
+   ],
+   "score": 5,
+   "start": {
+    "title": "Among My Swan",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/118edee1ac46ee295ac30d60387f673b/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/301802",
+    "deezer": 301802
+   },
+   "tracks": [
+    {
+     "id": 3360825,
+     "t": "Blue Light",
+     "album": "So Tonight That I Might See"
+    },
+    {
+     "id": 3130620,
+     "t": "Flowers In December",
+     "album": "Among My Swan"
+    },
+    {
+     "id": 3130619,
+     "t": "Disappear",
+     "album": "Among My Swan"
+    }
+   ]
+  },
+  {
+   "name": "The Rolling Stones",
+   "deezer": 11,
+   "url": "https://www.deezer.com/artist/11",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/cac467bef484959b4ad503c4cb7ef83d/500x500-000000-80-0-0.jpg",
+   "fans": 7153601,
+   "because": [
+    "Beatles",
+    "Lynyrd Skynyrd",
+    "Pink Floyd",
+    "Santana",
+    "The Police"
+   ],
+   "score": 5,
+   "start": {
+    "title": "Big Hits (High Tide and Green Grass)",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/3aed94e2a791cd0f1a3ec5c306f65e9e/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/721846",
+    "deezer": 721846
+   },
+   "tracks": [
+    {
+     "id": 7818900,
+     "t": "Paint It, Black",
+     "album": "Big Hits (High Tide and Green Grass)"
+    },
+    {
+     "id": 9914834,
+     "t": "Gimme Shelter",
+     "album": "Let It Bleed"
+    },
+    {
+     "id": 4125592,
+     "t": "Start Me Up",
+     "album": "Tattoo You (2009 Re-Mastered)"
+    }
+   ]
+  },
+  {
+   "name": "The Smiths",
+   "deezer": 1297,
+   "url": "https://www.deezer.com/artist/1297",
+   "picture": "https://cdn-images.dzcdn.net/images/artist/458e4ee61a7fc57a79ac2b9b20c47bd9/500x500-000000-80-0-0.jpg",
+   "fans": 1519078,
+   "because": [
+    "Cocteau Twins",
+    "Jeff Buckley",
+    "Radiohead",
+    "The Cure"
+   ],
+   "score": 5,
+   "start": {
+    "title": "The Sound of the Smiths (Deluxe; 2008 Remaster)",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/d1005397b8a3a743fb0c8aad35f42db3/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/467267",
+    "deezer": 467267
+   },
+   "tracks": [
+    {
+     "id": 13786025,
+     "t": "Back to the Old House",
+     "album": "Louder Than Bombs"
+    },
+    {
+     "id": 5093617,
+     "t": "There Is a Light That Never Goes Out",
+     "album": "The Sound of the Smiths (Deluxe; 2008 Remaster)"
+    },
+    {
+     "id": 5093609,
+     "t": "How Soon Is Now?",
+     "album": "The Sound of the Smiths (Deluxe; 2008 Remaster)"
+    }
+   ]
+  }
+ ]
+}
