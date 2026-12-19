@@ -10,7 +10,7 @@
 const LS_TOKEN = 'rc.githubToken';
 const LS_OPS = 'rc.pendingOps';
 const LS_AUTO = 'rc.autoSave';
-const PRESSING_COLS = ['Barcode', 'Label', 'Catalog#', 'Format', 'Country', 'Pressed', 'MusicBrainz'];
+const PRESSING_COLS = ['Barcode', 'Label', 'Catalog#', 'Format', 'Country', 'Pressed', 'Discogs', 'MusicBrainz'];
 export const REPO = { owner: 'kingvuong', repo: 'kingvuong.github.io', branch: 'main', csv: '_data/collection.csv' };
 
 const listeners = new Set();
