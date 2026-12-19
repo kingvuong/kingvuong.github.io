@@ -81,7 +81,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/6ed302e9e991d252897e493dda57539d/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/1156724231",
    "deezer": 1156724231,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Pink Floyd",
@@ -92,7 +93,8 @@
    "url": "https://www.deezer.com/album/1155983131",
    "deezer": 1155983131,
    "mb": "7e39887e-8ac1-4d61-8705-3cbe1fd52b5b",
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "SZA",
@@ -154,7 +156,8 @@
    "url": "https://www.deezer.com/album/1145792361",
    "deezer": 1145792361,
    "mb": "3e9ce240-ab4c-4267-a343-dce37db0417f",
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Anderson .Paak",
@@ -210,16 +213,6 @@
    "upcoming": false
   },
   {
-   "artist": "Vivaldi",
-   "title": "Wintersleep (part two)",
-   "type": "album",
-   "date": "2026-11-13",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/e9163d67046153b530e64878782d6a3d/500x500-000000-80-0-0.jpg",
-   "url": "https://www.deezer.com/album/1062577561",
-   "deezer": 1062577561,
-   "upcoming": false
-  },
-  {
    "artist": "Wilco",
    "title": "All You Fascists (Alternate Version)",
    "type": "single",
@@ -227,7 +220,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/6ed302e9e991d252897e493dda57539d/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/1139941471",
    "deezer": 1139941471,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Porter Robinson",
@@ -257,7 +251,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/f6f2378bbd773dbfa99a238fbb4c6a9a/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/1133465111",
    "deezer": 1133465111,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Tegan and Sara",
@@ -301,7 +296,8 @@
    "url": "https://www.deezer.com/album/1126818221",
    "deezer": 1126818221,
    "mb": "fd6054f7-d749-446c-8230-9d3caecd1c78",
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Travis Scott",
@@ -374,7 +370,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/92671df75161a20ef5d1efd8a0195b66/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/1128988121",
    "deezer": 1128988121,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Queens of the Stone Age",
@@ -416,7 +413,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/959693c62a20060239b5f920a2f7ea53/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/1123651662",
    "deezer": 1123651662,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Porter Robinson",
@@ -426,7 +424,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/0f508386f2784f745aa9689670c5aa44/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/1121851722",
    "deezer": 1121851722,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Wilco",
@@ -436,7 +435,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/6ed302e9e991d252897e493dda57539d/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/1122876742",
    "deezer": 1122876742,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Anderson .Paak",
@@ -489,7 +489,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/7f3a4cbf82ba57df492986ea343def3c/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/1116236212",
    "deezer": 1116236212,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "SZA",
@@ -510,7 +511,8 @@
    "url": "https://www.deezer.com/album/1109787302",
    "deezer": 1109787302,
    "mb": "26247dff-b2ea-4090-88e0-c8f87dcaae8c",
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Talking Heads",
@@ -562,7 +564,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/6ed302e9e991d252897e493dda57539d/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/1111125452",
    "deezer": 1111125452,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Talking Heads",
@@ -613,7 +616,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/959693c62a20060239b5f920a2f7ea53/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/1100400262",
    "deezer": 1100400262,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Father John Misty",
@@ -666,7 +670,8 @@
    "url": "https://www.deezer.com/album/1148918831",
    "deezer": 1148918831,
    "mb": "d5804e2c-3e63-474b-906d-6e2aa377bd2b",
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Charli XCX",
@@ -718,7 +723,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/68856fffc6c7568e72d87de5bb48af21/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/1079889982",
    "deezer": 1079889982,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Beach House",
@@ -749,7 +755,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/9736999d9fa1f2b9798c00aecf3f0b24/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/1068054471",
    "deezer": 1068054471,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Beatles",
@@ -759,7 +766,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/e6b1f1fe4b354609ba357015a52c9921/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/1078321992",
    "deezer": 1078321992,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Bloc Party",
@@ -833,16 +841,6 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/2fe9c3b7d1a96c31bace4ab6cf16213a/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/1068607971",
    "deezer": 1068607971,
-   "upcoming": false
-  },
-  {
-   "artist": "Vivaldi",
-   "title": "The Source",
-   "type": "album",
-   "date": "2026-09-04",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/e40c2f9dee32d705226fc0c2b371e1db/500x500-000000-80-0-0.jpg",
-   "url": "https://www.deezer.com/album/1017145551",
-   "deezer": 1017145551,
    "upcoming": false
   },
   {
@@ -1109,16 +1107,6 @@
    "upcoming": false
   },
   {
-   "artist": "Vivaldi",
-   "title": "Vivaldi",
-   "type": "album",
-   "date": "2026-07-28",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/6950aa383d86b98e77ce9283d36317d2/500x500-000000-80-0-0.jpg",
-   "url": "https://www.deezer.com/album/1037004342",
-   "deezer": 1037004342,
-   "upcoming": false
-  },
-  {
    "artist": "Charli XCX",
    "title": "Music, Fashion, Film",
    "type": "album",
@@ -1277,7 +1265,8 @@
    "url": "https://www.deezer.com/album/994020461",
    "deezer": 994020461,
    "mb": "aef3cd7d-5c83-4f23-8dd6-03e07c9970f4",
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Jay Som",
@@ -1394,16 +1383,6 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/11af3278417236be437a12dea39665b3/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/1011730211",
    "deezer": 1011730211,
-   "upcoming": false
-  },
-  {
-   "artist": "Vivaldi",
-   "title": "#nowplaying Vivaldi",
-   "type": "album",
-   "date": "2026-06-23",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/1bcb9c263a8a9dd1bc896a6ce9b45826/500x500-000000-80-0-0.jpg",
-   "url": "https://www.deezer.com/album/1008682411",
-   "deezer": 1008682411,
    "upcoming": false
   },
   {
@@ -1616,7 +1595,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/fc0b38c84d31cf4ddf96d417767c2020/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/982902081",
    "deezer": 982902081,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "The Smashing Pumpkins",
@@ -1626,16 +1606,6 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/40cac64738a39dc049d71b868cf48a3c/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/968335161",
    "deezer": 968335161,
-   "upcoming": false
-  },
-  {
-   "artist": "Vivaldi",
-   "title": "Vivaldi: Cello Concertos, RV 400, 401 & 424",
-   "type": "album",
-   "date": "2026-05-15",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/4d4d39388430133e0b0f0a923a2948ad/500x500-000000-80-0-0.jpg",
-   "url": "https://www.deezer.com/album/978559681",
-   "deezer": 978559681,
    "upcoming": false
   },
   {
@@ -1690,16 +1660,6 @@
    "url": "https://www.deezer.com/album/977071531",
    "deezer": 977071531,
    "mb": "1df532e0-62f4-4fda-a2c8-9a4f6aaad304",
-   "upcoming": false
-  },
-  {
-   "artist": "Vivaldi",
-   "title": "Hummel, L. Mozart, Telemann & Vivaldi: Trumpet Concertos",
-   "type": "album",
-   "date": "2026-05-08",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/dff97137f1291df4092f26f6dc1e7b6d/500x500-000000-80-0-0.jpg",
-   "url": "https://www.deezer.com/album/976658051",
-   "deezer": 976658051,
    "upcoming": false
   },
   {
@@ -1775,16 +1735,6 @@
    "url": "https://www.deezer.com/album/912107651",
    "deezer": 912107651,
    "mb": "1ead1954-a701-4eee-95ca-76344c8c5d65",
-   "upcoming": false
-  },
-  {
-   "artist": "Vivaldi",
-   "title": "Musiques de cinéma",
-   "type": "album",
-   "date": "2026-04-24",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/9d1217f2c1f170f9c0e45e21a6e26046/500x500-000000-80-0-0.jpg",
-   "url": "https://www.deezer.com/album/954039851",
-   "deezer": 954039851,
    "upcoming": false
   },
   {
@@ -1881,16 +1831,6 @@
    "url": "https://www.deezer.com/album/901991652",
    "deezer": 901991652,
    "mb": "37555d75-e56f-4d10-8c29-f10f067baae6",
-   "upcoming": false
-  },
-  {
-   "artist": "Vivaldi",
-   "title": "Boccherini: Cello Concerto, G. 482 - Music by Handel, Vivaldi & Paganini",
-   "type": "album",
-   "date": "2026-04-03",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/2a73e382152aaf82b998f49af8ae888f/500x500-000000-80-0-0.jpg",
-   "url": "https://www.deezer.com/album/949712311",
-   "deezer": 949712311,
    "upcoming": false
   },
   {
@@ -2090,7 +2030,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/b85c4d022cf733667890174c4a003301/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/934393141",
    "deezer": 934393141,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Harry Styles",
@@ -2238,7 +2179,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/554039e830fd31741be3006478dbbdbd/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/922115381",
    "deezer": 922115381,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "The Neighbourhood",
@@ -2248,7 +2190,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/5bcd06c95a492856ee29e73077fc6801/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/1075278722",
    "deezer": 1075278722,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Anderson .Paak",
@@ -2258,7 +2201,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/35c947a5eb4a68f946ff4e0aa55dc7be/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/915475081",
    "deezer": 915475081,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Charli XCX",
@@ -2289,7 +2233,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/abd0100b3e229b7c0b86cbddbfb78722/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/908148852",
    "deezer": 908148852,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Kid Cudi",
@@ -2334,16 +2279,6 @@
    "upcoming": false
   },
   {
-   "artist": "Vivaldi",
-   "title": "\"Sinfonia\" - Handel, Mozart, Bach, Vivaldi & More",
-   "type": "album",
-   "date": "2026-02-03",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/952a6b12eefec2db05f7b15e0bd7ca21/500x500-000000-80-0-0.jpg",
-   "url": "https://www.deezer.com/album/893657282",
-   "deezer": 893657282,
-   "upcoming": false
-  },
-  {
    "artist": "Linda Ronstadt",
    "title": "The Early Years",
    "type": "album",
@@ -2361,7 +2296,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/12d4b5c46b369a6716649907cec61fcf/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/905791302",
    "deezer": 905791302,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Kid Cudi",
@@ -2424,7 +2360,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/e4be5f25c8a13afb22b1e0369c3af28d/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/870707852",
    "deezer": 870707852,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Bloc Party",
@@ -2514,7 +2451,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/7d43ea49c38a1fb8ed2fdc975fec1588/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/889067562",
    "deezer": 889067562,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Huey Lewis and the News",
@@ -2554,7 +2492,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/90ad6a57bafeec02eb44b0e44b451929/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/866265102",
    "deezer": 866265102,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Kid Cudi",
@@ -2637,16 +2576,6 @@
    "upcoming": false
   },
   {
-   "artist": "Vivaldi",
-   "title": "Winter Fantasies",
-   "type": "album",
-   "date": "2026-01-27",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/01a529bc0392c5c56ce49153c5d66170/500x500-000000-80-0-0.jpg",
-   "url": "https://www.deezer.com/album/875521782",
-   "deezer": 875521782,
-   "upcoming": false
-  },
-  {
    "artist": "Poppy",
    "title": "Empty Hands",
    "type": "album",
@@ -2686,7 +2615,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/abd0100b3e229b7c0b86cbddbfb78722/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/896150742",
    "deezer": 896150742,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "Courtney Barnett",
@@ -2822,17 +2752,8 @@
    "url": "https://www.deezer.com/album/1115227642",
    "deezer": 1115227642,
    "mb": "ceb5393f-02ac-4d2b-a6ca-4756dd71d22f",
-   "upcoming": false
-  },
-  {
-   "artist": "Vivaldi",
-   "title": "Vivaldi: Concerti",
-   "type": "album",
-   "date": "2026-01-01",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/c1e37d2800602c819aab3ad6542821c8/500x500-000000-80-0-0.jpg",
-   "url": "https://www.deezer.com/album/881692232",
-   "deezer": 881692232,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   },
   {
    "artist": "SZA",
@@ -2857,26 +2778,6 @@
    "upcoming": false
   },
   {
-   "artist": "Vivaldi",
-   "title": "Relaxing Advent Classics",
-   "type": "album",
-   "date": "2025-12-24",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/ec9b92a799592210deb59d46a3fbdce2/500x500-000000-80-0-0.jpg",
-   "url": "https://www.deezer.com/album/863247952",
-   "deezer": 863247952,
-   "upcoming": false
-  },
-  {
-   "artist": "Vivaldi",
-   "title": "Classics Discoveries",
-   "type": "album",
-   "date": "2025-12-24",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/3653be49d3ec7fcf0e97457305430d18/500x500-000000-80-0-0.jpg",
-   "url": "https://www.deezer.com/album/868430542",
-   "deezer": 868430542,
-   "upcoming": false
-  },
-  {
    "artist": "Bon Iver",
    "title": "Sold Out",
    "type": "single",
@@ -2894,7 +2795,8 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/1a6c39be1e727a6fc391b8161d282a0d/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/879960152",
    "deezer": 879960152,
-   "upcoming": false
+   "upcoming": false,
+   "reissue": true
   }
  ],
  "recs": [
@@ -2942,7 +2844,7 @@
    "deezer": 9829340,
    "url": "https://www.deezer.com/artist/9829340",
    "picture": "https://cdn-images.dzcdn.net/images/artist/78df44195e9c4927ee83caa0eb2adb18/500x500-000000-80-0-0.jpg",
-   "fans": 75209,
+   "fans": 75211,
    "because": [
     "Angel Olsen",
     "Black Country, New Road",
@@ -3020,7 +2922,7 @@
    "deezer": 632926,
    "url": "https://www.deezer.com/artist/632926",
    "picture": "https://cdn-images.dzcdn.net/images/artist/d868d87e47d0597e6ba36d49eadec848/500x500-000000-80-0-0.jpg",
-   "fans": 1298171,
+   "fans": 1298172,
    "because": [
     "Anderson .Paak",
     "Brockhampton",
@@ -3098,7 +3000,7 @@
    "deezer": 743,
    "url": "https://www.deezer.com/artist/743",
    "picture": "https://cdn-images.dzcdn.net/images/artist/e1fe5cc77138cba2bff3a26efeb8f5c6/500x500-000000-80-0-0.jpg",
-   "fans": 1514397,
+   "fans": 1514400,
    "because": [
     "Arcade Fire",
     "Gorillaz",
@@ -3176,7 +3078,7 @@
    "deezer": 5515551,
    "url": "https://www.deezer.com/artist/5515551",
    "picture": "https://cdn-images.dzcdn.net/images/artist/a51fe56bcc6ffd85ac0ffd8585b966d4/500x500-000000-80-0-0.jpg",
-   "fans": 70089,
+   "fans": 70090,
    "because": [
     "Anderson .Paak",
     "Brockhampton",
@@ -3215,7 +3117,7 @@
    "deezer": 652,
    "url": "https://www.deezer.com/artist/652",
    "picture": "https://cdn-images.dzcdn.net/images/artist/521844a11b4e92f9ace7a6374c68ae7e/500x500-000000-80-0-0.jpg",
-   "fans": 1114126,
+   "fans": 1114127,
    "because": [
     "Jeff Buckley",
     "Queens of the Stone Age",
@@ -3292,7 +3194,7 @@
    "deezer": 8409650,
    "url": "https://www.deezer.com/artist/8409650",
    "picture": "https://cdn-images.dzcdn.net/images/artist/beda34bc7e3dc93afb1d1fa38f42dbd7/500x500-000000-80-0-0.jpg",
-   "fans": 186283,
+   "fans": 186284,
    "because": [
     "Brockhampton",
     "Earl Sweatshirt",
@@ -3443,7 +3345,7 @@
    "deezer": 5131091,
    "url": "https://www.deezer.com/artist/5131091",
    "picture": "https://cdn-images.dzcdn.net/images/artist/f0d047c02138800e4921a46f4b72f995/500x500-000000-80-0-0.jpg",
-   "fans": 192685,
+   "fans": 192687,
    "because": [
     "Earl Sweatshirt",
     "Kendrick Lamar",
@@ -3814,7 +3716,7 @@
    "deezer": 1023,
    "url": "https://www.deezer.com/artist/1023",
    "picture": "https://cdn-images.dzcdn.net/images/artist/c5a2c8ade7878bfc9c2790b5a9a618d4/500x500-000000-80-0-0.jpg",
-   "fans": 117948,
+   "fans": 117949,
    "because": [
     "Fiona Apple",
     "Jeff Buckley",
@@ -3850,7 +3752,7 @@
    "deezer": 6043160,
    "url": "https://www.deezer.com/artist/6043160",
    "picture": "https://cdn-images.dzcdn.net/images/artist/9d0d52af2e1e4ec56b67b495b87fc4c0/500x500-000000-80-0-0.jpg",
-   "fans": 540434,
+   "fans": 540435,
    "because": [
     "Childish Gambino",
     "FKA Twigs",
@@ -3923,7 +3825,7 @@
    "deezer": 493,
    "url": "https://www.deezer.com/artist/493",
    "picture": "https://cdn-images.dzcdn.net/images/artist/86732eeaa43262de069adc6edf22ea3b/500x500-000000-80-0-0.jpg",
-   "fans": 1043980,
+   "fans": 1043983,
    "because": [
     "Bjork",
     "Daft Punk",
@@ -3960,7 +3862,7 @@
    "deezer": 230,
    "url": "https://www.deezer.com/artist/230",
    "picture": "https://cdn-images.dzcdn.net/images/artist/bb76c2ee3b068726ab4c37b0aabdb57a/500x500-000000-80-0-0.jpg",
-   "fans": 4578557,
+   "fans": 4578563,
    "because": [
     "Kendrick Lamar",
     "Kid Cudi",
@@ -3997,7 +3899,7 @@
    "deezer": 668525,
    "url": "https://www.deezer.com/artist/668525",
    "picture": "https://cdn-images.dzcdn.net/images/artist/235a55f69a2e3aaa05fecf25eee90e0b/500x500-000000-80-0-0.jpg",
-   "fans": 81153,
+   "fans": 81154,
    "because": [
     "Anderson .Paak",
     "Childish Gambino",
@@ -4108,7 +4010,7 @@
    "deezer": 997,
    "url": "https://www.deezer.com/artist/997",
    "picture": "https://cdn-images.dzcdn.net/images/artist/8301a6a09a24f4bb35950c59717defa0/500x500-000000-80-0-0.jpg",
-   "fans": 2503171,
+   "fans": 2503178,
    "because": [
     "Beatles",
     "Pink Floyd",
@@ -4146,7 +4048,7 @@
    "deezer": 1306,
    "url": "https://www.deezer.com/artist/1306",
    "picture": "https://cdn-images.dzcdn.net/images/artist/5d3703e81301662626cc06a8b2843c78/500x500-000000-80-0-0.jpg",
-   "fans": 110421,
+   "fans": 110423,
    "because": [
     "Beach House",
     "Cocteau Twins",
@@ -4183,7 +4085,7 @@
    "deezer": 11,
    "url": "https://www.deezer.com/artist/11",
    "picture": "https://cdn-images.dzcdn.net/images/artist/cac467bef484959b4ad503c4cb7ef83d/500x500-000000-80-0-0.jpg",
-   "fans": 7153601,
+   "fans": 7153610,
    "because": [
     "Beatles",
     "Lynyrd Skynyrd",
@@ -4221,7 +4123,7 @@
    "deezer": 1297,
    "url": "https://www.deezer.com/artist/1297",
    "picture": "https://cdn-images.dzcdn.net/images/artist/458e4ee61a7fc57a79ac2b9b20c47bd9/500x500-000000-80-0-0.jpg",
-   "fans": 1519078,
+   "fans": 1519079,
    "because": [
     "Cocteau Twins",
     "Jeff Buckley",
