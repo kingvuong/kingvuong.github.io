@@ -43,6 +43,27 @@ const JUNK_TAG = /^\d{4}s?$|^\d+$|favou?rite|seen live|albums i own|vinyl|owned|
 
 export const albumKey = (artist, album) => `${artist} — ${album}`;
 
+/**
+ * Details of your own copy (the pressing), kept as extra spreadsheet columns.
+ * Filled in by scanning the barcode; they make a Discogs import easy later
+ * (Discogs matches on barcode and catalog number).
+ */
+export const PRESSING = [
+  { col: 'Barcode', label: 'Barcode', hint: '0 12345 67890 5' },
+  { col: 'Label', label: 'Label', hint: 'Record label' },
+  { col: 'Catalog#', label: 'Catalog number', hint: 'e.g. 88883716861' },
+  { col: 'Format', label: 'Format', hint: 'e.g. 2×12" Vinyl' },
+  { col: 'Country', label: 'Country', hint: 'e.g. US' },
+  { col: 'Pressed', label: 'Year pressed', hint: 'e.g. 2013' },
+  { col: 'MusicBrainz', label: 'MusicBrainz release', hint: 'release id' },
+];
+/** Spreadsheet header with any new columns the rows use added at the end. */
+export function headFor(head, rows) {
+  const out = [...head];
+  for (const r of rows) for (const k of Object.keys(r)) if (!k.startsWith('_') && !out.includes(k)) out.push(k);
+  return out;
+}
+
 export function parseCSV(text) {
   text = text.replace(/^\uFEFF/, '');
   const rows = [];

@@ -17,7 +17,7 @@ There is no build step. It's plain HTML, CSS and JavaScript (three.js for the sh
 
 | Path | What it is |
 | --- | --- |
-| `_data/collection.csv` | **The collection.** One row per record: Artist, Album, Location (cubby 1-8, or e.g. `Wall`), Art, Spotify. Row order within a cubby is the order on the shelf, left to right. |
+| `_data/collection.csv` | **The collection.** One row per record: Artist, Album, Location (cubby 1-8, or e.g. `Wall`), Art, Spotify, then the details of your own pressing when known: Barcode, Label, Catalog#, Format, Country, Pressed (year), MusicBrainz (release id). Scanning a record you already own fills these in, ready for a Discogs import later. Row order within a cubby is the order on the shelf, left to right. |
 | `assets/img/` | Full-size covers (`<Artist><Album>.jpg`, 600x600). |
 | `assets/thumbs/` | Small webp copies, made automatically. |
 | `data/enriched.json` | Album info looked up automatically: year, genres, tracks with 30-second previews, label, length, popularity, Wikipedia summaries, cover colours, date added. Don't edit by hand. |

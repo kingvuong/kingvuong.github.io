@@ -1,7 +1,7 @@
 // Editing the collection from the site: add records, move them between cubbies,
 // fix details, remove them. Changes queue up in this browser and are saved to
 // GitHub in one commit.
-import { CUBBIES, locationLabel, parseCSV, toCSV, artURL } from '../data.js';
+import { CUBBIES, locationLabel, parseCSV, toCSV, artURL, PRESSING, headFor } from '../data.js';
 import { esc, h, toast, coverImg, debounce, icon } from '../ui.js';
 import { fold2 } from '../data.js';
 import { scanBarcode, lookupBarcode, validBarcode } from '../barcode.js';
@@ -116,7 +116,8 @@ async function downloadCSV(app) {
   try { csv = await fetch('/_data/collection.csv', { cache: 'no-cache' }).then((r) => r.text()); } catch { return; }
   const { head, rows } = parseCSV(csv);
   const { applyOps } = await import('../github.js');
-  const out = toCSV(head, applyOps(rows, pendingOps()).map(({ _preview, ...r }) => r));
+  const all = applyOps(rows, pendingOps()).map(({ _preview, ...r }) => r);
+  const out = toCSV(headFor(head, all), all);
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([out], { type: 'text/csv' }));
   a.download = 'collection.csv';
@@ -174,6 +175,17 @@ async function toJpegBase64(src) {
   g.drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, 600, 600);
   const data = c.toDataURL('image/jpeg', 0.86);
   return data.split(',')[1];
+}
+
+/** One line summing up a pressing: 'Columbia · 88883716861 · 2×12" Vinyl · US 2013'. */
+function pressingList(d = {}) {
+  return [d.Label, d['Catalog#'], d.Format, [d.Country, d.Pressed].filter(Boolean).join(' ')].filter(Boolean).join(' · ');
+}
+/** The details that are new or different from what the record already has. */
+function changedDetails(rec, details) {
+  const row = {};
+  for (const { col } of PRESSING) if (details[col] && details[col] !== (rec.row[col] || '')) row[col] = details[col];
+  return row;
 }
 
 const safeName = (s) => s.replace(/[\\/:*?"<>|#%]/g, '').trim();
@@ -250,6 +262,7 @@ export function openAdd(app, { scan = false } = {}) {
 
   // ---- barcode
   const found = $('[data-found]');
+  let lastHit = null;
   const runSearch = (q) => { const i = $('[data-q]'); i.value = q; i.dispatchEvent(new Event('input')); };
   async function useBarcode(raw) {
     const code = String(raw || '').replace(/\D/g, '');
@@ -260,6 +273,7 @@ export function openAdd(app, { scan = false } = {}) {
     try { hit = await lookupBarcode(code); } catch { /* treated as not found */ }
     if (!el.isConnected) return;
     if (!hit) {
+      lastHit = null;
       found.innerHTML = `<div class="found miss">${icon('circle-alert', 18)}<div><b>No match for ${esc(code)}</b><span>Some older or limited pressings aren't listed. Search by name below instead.</span></div></div>`;
       $('[data-q]').focus();
       return;
@@ -269,10 +283,21 @@ export function openAdd(app, { scan = false } = {}) {
     updateSp();
     const same = (a, b) => fold2(a).replace(/[^a-z0-9]/g, '') === fold2(b).replace(/[^a-z0-9]/g, '');
     const owned = app.model.records.filter((r) => same(r.artist, hit.artist) && (same(r.album, hit.album) || fold2(hit.album).includes(fold2(r.album))));
-    found.innerHTML = `<div class="found${owned.length ? ' owned' : ''}">${icon(owned.length ? 'circle-alert' : 'check', 18)}<div>
-      <b>${esc(hit.album)}</b><span>${esc(hit.artist)}${hit.year ? ` · ${esc(hit.year)}` : ''}${hit.format ? ` · ${esc(hit.format)}` : ''} · found on ${esc(hit.sources.join(', '))}</span>
-      ${owned.length ? `<span class="own">You already have this: ${owned.map((r) => `<a href="#/record/${esc(r.id)}" data-cancel>${esc(locationLabel(r.location).toLowerCase())}</a>`).join(', ')}. Add it again only if it's a second copy.</span>` : ''}
+    lastHit = hit;
+    const det = pressingList(hit.details);
+    found.innerHTML = `<div class="found${owned.length ? ' owned' : ''}">${icon(owned.length ? 'disc-3' : 'check', 18)}<div>
+      <b>${esc(hit.album)}</b><span>${esc(hit.artist)}${hit.year ? ` · ${esc(hit.year)}` : ''} · found on ${esc(hit.sources.join(', '))}</span>
+      ${det ? `<span class="det">${esc(det)}</span>` : ''}
+      ${owned.length ? `<span class="own">It's already in your collection.</span>
+        <div class="own-actions">${owned.map((r) => `<button type="button" class="btn small primary" data-attach="${esc(r.id)}">${icon('check', 15)}Save these details to ${owned.length > 1 ? `copy in ${esc(locationLabel(r.location).toLowerCase())}` : 'your copy'}</button>`).join('')}
+        <span class="note">Or keep going below to add a second copy.</span></div>` : ''}
     </div></div>`;
+    if (owned.length) {
+      // It's yours already: no need to fetch a cover or search.
+      $('[data-ok]').textContent = 'Add as a second copy';
+      return;
+    }
+    $('[data-ok]').textContent = 'Add record';
     // Cover: the first one that loads. Search results below offer others.
     image = null;
     for (const url of hit.covers) {
@@ -281,6 +306,16 @@ export function openAdd(app, { scan = false } = {}) {
     runSearch(`${hit.artist} ${hit.album}`);
     if (!image) toast('Pick a cover from the search results, or add a photo.', 5000);
   }
+  found.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-attach]');
+    if (!b || !lastHit) return;
+    const rec = app.model.byId.get(b.dataset.attach);
+    const row = changedDetails(rec, lastHit.details);
+    if (!Object.keys(row).length) { toast(`${rec.album} already has these details.`); close(); return; }
+    try { pushOp({ t: 'edit', key: rec.key, copy: rec.copy, row }); } catch (err) { return toast(err.message, 6000); }
+    close();
+    toast(`Saved the pressing details to ${rec.album}.${savedNote()}`);
+  });
   $('[data-barcode]').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); useBarcode(e.target.value); } });
   $('[data-barcode]').addEventListener('input', debounce((e) => { const v = e.target.value.replace(/\D/g, ''); if (validBarcode(v)) useBarcode(v); }, 600));
   const startScan = async () => {
@@ -301,7 +336,10 @@ export function openAdd(app, { scan = false } = {}) {
     for (let n = 2; taken.has(Art); n++) Art = `/assets/img/${safeName(Artist)}${safeName(Album)} ${n}.jpg`;
     if (!image) Art = '';
     try {
-      pushOp({ t: 'add', row: { Artist, Album, Location, Art, Spotify }, image });
+      // Pressing details from a scan, as long as it's still the scanned record being added.
+      const sameArtist = lastHit && fold2(lastHit.artist).replace(/\W/g, '') === fold2(Artist).replace(/\W/g, '');
+      const details = sameArtist ? Object.fromEntries(Object.entries(lastHit.details).filter(([, v]) => v)) : {};
+      pushOp({ t: 'add', row: { Artist, Album, Location, Art, Spotify, ...details }, image });
     } catch (err) { return toast(err.message, 6000); }
     close();
     toast(`Added ${Album}.${savedNote()}`);
@@ -321,6 +359,12 @@ export function openEditor(app, rec) {
       <label class="field"><span>Album</span><input data-album value="${esc(rec.album)}"></label></div>
     <div class="row one"><label class="field"><span>Spotify album link</span><input data-spotify value="${esc(rec.spotify)}" placeholder="https://open.spotify.com/album/…"></label></div>
     <div style="margin-top:12px"><span class="note">Where it lives (now: ${esc(locationLabel(rec.location))})</span>${cubbyPicker(app, rec.location)}</div>
+    <section class="pressing">
+      <div class="pressing-head"><div><b>Your copy</b><p class="note">The pressing you own. Scan its barcode to fill this in.</p></div>
+        <button type="button" class="btn small" data-scan>${icon('scan-barcode', 16)}Scan barcode</button></div>
+      <div data-found></div>
+      <div class="row">${PRESSING.map(({ col, label, hint }) => `<label class="field"><span>${esc(label)}</span><input data-col="${esc(col)}" value="${esc(rec.row[col] || '')}" placeholder="${esc(hint)}" ${col === 'Barcode' || col === 'Pressed' ? 'inputmode="numeric"' : ''}></label>`).join('')}</div>
+    </section>
     <div class="modal-actions">
       <button class="btn danger left" data-del>Remove from collection</button>
       <button class="btn ghost" data-cancel>Cancel</button><button class="btn primary" data-ok>Done</button></div>`);
@@ -328,6 +372,22 @@ export function openEditor(app, rec) {
   let image = null;
   coverDrop(el, (b64) => { image = b64; $('[data-preview]').src = `data:image/jpeg;base64,${b64}`; });
   const getLoc = wireCubbies(el);
+
+  // Scan to fill in the pressing details (never changes the name or cover).
+  const fill = async (code) => {
+    const found = $('[data-found]');
+    found.innerHTML = `<div class="found"><span class="spin" aria-hidden="true"></span><div>Looking up ${esc(code)}…</div></div>`;
+    let hit = null;
+    try { hit = await lookupBarcode(code); } catch { /* not found */ }
+    if (!el.isConnected) return;
+    const details = hit?.details || { Barcode: code };
+    for (const [k, v] of Object.entries(details)) { const i = el.querySelector(`[data-col="${CSS.escape(k)}"]`); if (i && v) i.value = v; }
+    found.innerHTML = hit
+      ? `<div class="found">${icon('check', 18)}<div><b>${esc(hit.album)}</b><span>${esc(hit.artist)} · found on ${esc(hit.sources.join(', '))}. Check the details below, then press Done.</span></div></div>`
+      : `<div class="found miss">${icon('circle-alert', 18)}<div><b>No listing for ${esc(code)}</b><span>The barcode is filled in; add the rest from the sleeve if you like.</span></div></div>`;
+  };
+  $('[data-scan]').addEventListener('click', async () => { const code = await scanBarcode(); if (code) fill(code); });
+  $('[data-col="Barcode"]').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const v = e.target.value.replace(/\D/g, ''); if (v.length >= 8) fill(v); } });
 
   $('[data-del]').addEventListener('click', (e) => {
     const b = e.currentTarget;
@@ -345,6 +405,10 @@ export function openEditor(app, rec) {
     if (Artist && Artist !== rec.artist) row.Artist = Artist;
     if (Album && Album !== rec.album) row.Album = Album;
     if (Spotify !== rec.spotify.split('?')[0]) row.Spotify = Spotify;
+    for (const { col } of PRESSING) {
+      const v = el.querySelector(`[data-col="${CSS.escape(col)}"]`).value.trim();
+      if (v !== (rec.row[col] || '')) row[col] = v;
+    }
     const onlyMove = !Object.keys(row).length && !image && Location !== rec.location;
     if (Location !== rec.location) row.Location = Location;
     let Art = rec.artPath;

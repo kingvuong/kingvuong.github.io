@@ -751,3 +751,15 @@ body.editor .editor-only { display: flex !important; }
   .cover-drop img, .cover-drop .ph { width: 88px; height: 88px; }
   .cover-drop input[type=file] { max-width: 100%; }
 }
+
+/* Your copy: pressing details */
+.pressing { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.pressing-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.pressing-head b { font-size: 16px; }
+.pressing-head .note { margin: 2px 0 0; }
+.pressing .row { margin-top: 6px !important; }
+.pressing .row .field { margin-top: 8px !important; }
+.found .det { color: var(--text-2); font-weight: 600; }
+.own-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.found.owned > .ic { color: var(--vivid); }
+.found .own { color: var(--text-2); font-weight: 600; margin-top: 4px; }
