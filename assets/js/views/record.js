@@ -3,6 +3,7 @@ import { FAMILY, fmtDuration, fmtTrackTime, locationLabel, shelfPosition, artURL
 import { esc, coverImg, playButton, wirePlayButtons, familyDot, icon, tintStyle } from '../ui.js';
 import { onAudio, onProgress, state as audioState } from '../audio.js';
 import { openEditor } from './edit.js';
+import { hasDiscogs } from '../discogs.js';
 
 const ordinal = (n) => `${n}${['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) || n % 10 > 3 ? 0 : n % 10]}`;
 const clock = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
@@ -77,6 +78,7 @@ export function renderRecord(panel, app, rec) {
     </div>
 
     ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+    ${hasDiscogs() ? '<section class="rd-sec dg-rd" data-dg-rd><h3>On Discogs</h3><div data-dg-body><span class="spin" aria-hidden="true"></span></div></section>' : ''}
 
     ${rec.wiki ? `<section class="rd-sec"><h3>About the record</h3><p class="prose">${esc(rec.wiki.extract)}</p><a class="more" href="${esc(rec.wiki.url)}" target="_blank" rel="noopener">Read more on Wikipedia${icon('arrow-up-right', 14)}</a></section>` : ''}
 
@@ -107,6 +109,8 @@ export function renderRecord(panel, app, rec) {
 
   const offAudio = wirePlayButtons(panel, m);
   panel.querySelector('[data-edit]').onclick = () => openEditor(app, rec);
+  const dgBox = panel.querySelector('[data-dg-rd]');
+  if (dgBox) import('./record-discogs.js').then((m) => m.fill(dgBox.querySelector('[data-dg-body]'), app, rec));
   panel.querySelector('[data-jump]')?.addEventListener('click', () => panel.querySelector('#rd-tracks')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   const embed = panel.querySelector('[data-embed]');
   embed?.querySelector('button').addEventListener('click', () => {

@@ -1,18 +1,14 @@
 // Adding a record by its barcode: read the barcode with the camera (or from a
-// photo, or typed in), then look it up. Discogs (with a token) and MusicBrainz
-// know vinyl barcodes best;
-// Apple Music and Deezer know the shop barcodes of many records too, and have
-// good covers.
+// photo, or typed in), then look it up. Discogs (with a token) knows vinyl
+// pressings best and answers alone when it has the barcode; otherwise
+// MusicBrainz, Apple Music and Deezer are asked.
 import { icon } from './icons.js';
 import { jsonp } from './audio.js';
+import { discogsToken, searchBarcode, getRelease, releaseToHit } from './discogs.js';
 
 const FORMATS = ['ean_13', 'upc_a', 'ean_8', 'upc_e'];
 
-// Discogs lists far more vinyl pressings (new and limited ones especially) but
-// needs a free personal token, kept in this browser like the GitHub one.
-const LS_DISCOGS = 'rc.discogsToken';
-export const discogsToken = () => localStorage.getItem(LS_DISCOGS) || '';
-export function setDiscogsToken(t) { t ? localStorage.setItem(LS_DISCOGS, t.trim()) : localStorage.removeItem(LS_DISCOGS); }
+export { discogsToken, setDiscogsToken } from './discogs.js';
 
 let detectorP = null;
 /** The browser's own barcode reader where there is one (Chrome on Android), else a WebAssembly one. */
@@ -179,41 +175,13 @@ async function fromMusicBrainz(code) {
 }
 
 async function fromDiscogs(code) {
-  const token = discogsToken();
-  if (!token) return null;
-  for (const v of variants(code)) {
-    const r = await timeout(fetch(`https://api.discogs.com/database/search?type=release&barcode=${v}&per_page=10&token=${encodeURIComponent(token)}`).then((x) => {
-      if (x.status === 401) throw new Error('Discogs did not accept the token');
-      return x.json();
-    }));
-    const list = r.results || [];
-    if (!list.length) continue;
-    const isVinyl = (x) => (x.format || []).some((f) => /vinyl|LP/i.test(f));
-    const best = list.find(isVinyl) || list[0];
-    // "Artist (2) - Title": Discogs numbers artists who share a name.
-    const [artist, ...rest] = (best.title || '').split(' - ');
-    const clean = (s) => (s || '').replace(/\s+\(\d+\)$/, '').trim();
-    const fmt = (best.formats || [])[0];
-    const format = fmt ? `${+fmt.qty > 1 ? `${fmt.qty}×` : ''}${fmt.name}${fmt.text ? ` (${fmt.text})` : ''}` : (best.format || []).slice(0, 2).join(', ');
-    return {
-      source: 'Discogs',
-      url: best.uri ? `https://www.discogs.com${best.uri}` : null,
-      artist: clean(artist),
-      album: rest.join(' - ').trim(),
-      year: best.year || null,
-      format: format || null,
-      details: {
-        Label: (best.label || [])[0] || '',
-        'Catalog#': best.catno && best.catno.toLowerCase() !== 'none' ? best.catno : '',
-        Format: format,
-        Country: best.country || '',
-        Pressed: best.year || '',
-        Discogs: String(best.id),
-      },
-      covers: best.cover_image && !/spacer\.gif/.test(best.cover_image) ? [best.cover_image] : [],
-    };
-  }
-  return null;
+  if (!discogsToken()) return null;
+  const list = await timeout(searchBarcode(code, variants(code)), 12000);
+  if (!list.length) return null;
+  // The full release has the real cover, the barcode and the exact format.
+  let hit;
+  try { hit = releaseToHit(await timeout(getRelease(list[0].id))); } catch { hit = list[0]; }
+  return { ...hit, others: list.slice(1) };
 }
 
 async function fromApple(code) {
@@ -251,26 +219,40 @@ async function fromDeezer(code) {
 }
 
 /**
- * Everything the three sources know about a barcode, merged: the name from the
- * one most likely to describe the vinyl itself, covers from all of them.
- * Resolves null when none of them know it.
+ * What a barcode is. With Discogs connected and the barcode on it, Discogs
+ * alone answers: name, cover and pressing all describe that exact pressing
+ * (the shop catalogues can return a different album for a vinyl barcode).
+ * Otherwise MusicBrainz, Apple Music and Deezer are merged. Resolves null when
+ * nobody knows it; throws only if Discogs itself failed and nothing else knew it.
  */
 export async function lookupBarcode(code) {
-  const settled = await Promise.allSettled([fromDiscogs(code), fromMusicBrainz(code), fromApple(code), fromDeezer(code)]);
+  let discogsError = null;
+  try {
+    const d = await fromDiscogs(code);
+    if (d) {
+      return {
+        ...d,
+        details: { ...Object.fromEntries(Object.entries(d.details).filter(([, v]) => v)), Barcode: code },
+        sources: ['Discogs'],
+        discogsUrl: d.url,
+      };
+    }
+  } catch (e) { discogsError = e; }
+  const settled = await Promise.allSettled([fromMusicBrainz(code), fromApple(code), fromDeezer(code)]);
   const hits = settled.map((s) => (s.status === 'fulfilled' ? s.value : null)).filter(Boolean);
-  if (!hits.length) return null;
+  if (!hits.length) { if (discogsError) throw discogsError; return null; }
   const main = hits[0];
-  // Pressing details for your copy: MusicBrainz's describe the vinyl itself;
-  // the others only fill gaps (their label is usually right, the rest isn't theirs to say).
+  // Pressing details: MusicBrainz's describe the vinyl itself; the others only fill gaps.
   const details = { Barcode: code };
   for (const h of hits) for (const [k, v] of Object.entries(h.details || {})) if (v && !details[k]) details[k] = v;
   return {
     ...main,
     details,
+    discogsError: discogsError?.message || null,
     year: main.year || hits.find((h) => h.year)?.year || null,
     sources: hits.map((h) => h.source),
+    discogsUrl: null,
     // Apple's and Deezer's covers are square and sharp; the Cover Art Archive's can be photos.
-    discogsUrl: hits.find((h) => h.source === 'Discogs')?.url || null,
-    covers: [...hits.filter((h) => h.source === 'Apple Music' || h.source === 'Deezer'), ...hits.filter((h) => h.source === 'Discogs' || h.source === 'MusicBrainz')].flatMap((h) => h.covers),
+    covers: [...hits.filter((h) => h.source !== 'MusicBrainz'), ...hits.filter((h) => h.source === 'MusicBrainz')].flatMap((h) => h.covers),
   };
 }

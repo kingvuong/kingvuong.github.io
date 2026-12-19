@@ -8,7 +8,8 @@ An interactive browser for my vinyl collection, live at https://kingvuong.github
 - **Connections**: a map of artists or albums linked by shared genres and Deezer's related artists.
 - **Stats**: how the collection grew, genres, release years, cubby contents, mainstream vs deep cuts, countries, labels, covers by colour.
 - **Discover**: something from the shelf to put on now (surprise me, more like what you've opened lately, or dusty corners, by mood and length), new and upcoming releases from artists on the shelf, and artists to check out next with a preview.
-- **Edit**: add (scan the barcode with the phone camera, search, or type it), move, fix or remove records from the site. With a GitHub token connected, each change saves to this repository on its own and is live about a minute later.
+- **Discogs** (with a Discogs token connected): compare the site with your Discogs collection, link each record to the pressing you own, add what's missing on either side, wantlist, live collection value and marketplace prices on record pages.
+- **Edit**: add (scan the barcode or a photo of the cover with the phone camera, search, or type it), move, fix or remove records from the site. With a GitHub token connected, each change saves to this repository on its own and is live about a minute later.
 - **On a phone**: add the site to the home screen to open it like an app; the + button adds a record.
 
 There is no build step. It's plain HTML, CSS and JavaScript (three.js for the shelf, d3 for charts, both in `assets/vendor/`).
@@ -17,7 +18,7 @@ There is no build step. It's plain HTML, CSS and JavaScript (three.js for the sh
 
 | Path | What it is |
 | --- | --- |
-| `_data/collection.csv` | **The collection.** One row per record: Artist, Album, Location (cubby 1-8, or e.g. `Wall`), Art, Spotify, then the details of your own pressing when known: Barcode, Label, Catalog#, Format, Country, Pressed (year), MusicBrainz (release id). Scanning a record you already own fills these in, ready for a Discogs import later. Row order within a cubby is the order on the shelf, left to right. |
+| `_data/collection.csv` | **The collection.** One row per record: Artist, Album, Location (cubby 1-8, or e.g. `Wall`), Art, Spotify, then the details of your own pressing when known: Barcode, Label, Catalog#, Format, Country, Pressed (year), Discogs (release id), MusicBrainz (release id). Scanning a record you already own fills these in, ready for a Discogs import later. Row order within a cubby is the order on the shelf, left to right. |
 | `assets/img/` | Full-size covers (`<Artist><Album>.jpg`, 600x600). |
 | `assets/thumbs/` | Small webp copies, made automatically. |
 | `data/enriched.json` | Album info looked up automatically: year, genres, tracks with 30-second previews, label, length, popularity, Wikipedia summaries, cover colours, date added. Don't edit by hand. |
@@ -31,7 +32,7 @@ Cubbies are numbered like `assets/img/legend.png`: 1-4 across the top row, 5-8 a
 
 ## Adding a record
 
-**From the site:** open **Edit**, connect a GitHub token once (the page walks through it), then **Scan a barcode** or **Add by name**. The barcode is looked up on MusicBrainz, Apple Music and Deezer, which fills in the name and cover and warns if you already own it. Pick a cubby and it saves on its own (turn that off on the Edit page to save by hand).
+**From the site:** open **Edit**, connect a GitHub token once (the page walks through it), then **Scan a barcode** or **Add by name**. With Discogs connected, the barcode is looked up there alone (name, cover and pressing); otherwise on MusicBrainz, Apple Music and Deezer. **Scan cover** reads the words on a cover photo (Tesseract, in the browser) and searches Discogs, sorting the covers that look like the photo first. Covers the browser can't copy are queued in `data/cover-queue.json` and downloaded by the "Fill in album info" workflow. Pick a cubby and it saves on its own (turn that off on the Edit page to save by hand).
 
 **By hand:** add a row to `_data/collection.csv`, put the cover in `assets/img/`, push. Either way, the "Fill in album info" GitHub Action looks the new record up a few minutes later and commits the results.
 

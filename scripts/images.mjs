@@ -5,7 +5,7 @@
 //   assets/thumbs/      320px, for the record grid
 //   assets/thumbs/sm/   128px, for small covers (search, lists, charts, maps)
 import sharp from 'sharp';
-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync, unlinkSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { readRecords, readJSON, writeJSON, albumKey, ENRICHED_PATH } from './lib.mjs';
 
@@ -60,6 +60,29 @@ function palette(pixels, k = 5) {
     .map((c, i) => ({ c, w: counts[i] / pts.length }))
     .filter((x) => x.w > 0)
     .sort((a, b) => b.w - a.w);
+}
+
+// Covers queued from the site that the browser wasn't allowed to copy itself
+// (Discogs images): download them into assets/img first.
+const QUEUE = 'data/cover-queue.json';
+if (existsSync(QUEUE)) {
+  const queue = readJSON(QUEUE, {});
+  for (const [art, url] of Object.entries(queue)) {
+    const out = '.' + art;
+    if (!art.startsWith('/assets/img/') || art.includes('..')) { delete queue[art]; continue; }
+    if (!existsSync(out)) {
+      try {
+        const res = await fetch(url, { headers: { 'User-Agent': 'KevinsRecordCollection/1.0 +https://kingvuong.github.io' } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const buf = Buffer.from(await res.arrayBuffer());
+        await sharp(buf).resize(600, 600, { fit: 'cover' }).jpeg({ quality: 86 }).toFile(out);
+        console.log(`downloaded cover ${art}`);
+      } catch (e) { console.log(`couldn't download ${url}: ${e.message}`); continue; }
+    }
+    delete queue[art];
+  }
+  if (Object.keys(queue).length) writeFileSync(QUEUE, JSON.stringify(queue, null, 2) + '\n');
+  else unlinkSync(QUEUE);
 }
 
 const records = readRecords();
