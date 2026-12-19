@@ -1,7 +1,3 @@
-  mb 503, waiting 5s
-  mb 503, waiting 10s
-  mb 503, waiting 5s
-mb      · Soft Glas — How Strange
 dzArtist · Beethoven
 mbArtist · Carly Rae Jepsen
 dzArtist · Miley Cyrus
@@ -10,6 +6,7 @@ dzArtist · Shaq
 mbArtist · Soft Glas
 wkArtist · Cheech and Chong
 wkArtist · Childish Gambino
+  wiki 500, waiting 5s
 wkArtist · Chrome Sparks
 wkArtist · Earl Sweatshirt
 wkArtist · I the Mighty
