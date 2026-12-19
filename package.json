@@ -8,7 +8,8 @@
     "enrich": "node scripts/enrich.mjs",
     "site-data": "node scripts/site-data.mjs",
     "serve": "npx --yes http-server -c-1 -p 8080 .",
-    "build:three": "npm i --no-save three@0.187.0 esbuild@0.28.2 && npx esbuild scripts/three-shelf.js --bundle --format=esm --minify --legal-comments=none --outfile=assets/vendor/three-shelf.min.js"
+    "build:three": "npm i --no-save three@0.187.0 esbuild@0.28.2 && npx esbuild scripts/three-shelf.js --bundle --format=esm --minify --legal-comments=none --outfile=assets/vendor/three-shelf.min.js",
+    "build:barcode": "npm i --no-save barcode-detector@3.2.6 esbuild@0.28.2 && npx esbuild scripts/barcode.js --bundle --format=esm --minify --legal-comments=none --outfile=assets/vendor/barcode.min.js && cp node_modules/zxing-wasm/dist/reader/zxing_reader.wasm assets/vendor/"
   },
   "dependencies": {
     "sharp": "^0.34.0"

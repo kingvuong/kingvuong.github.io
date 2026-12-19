@@ -7,7 +7,7 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: ['Fill in album info']
+    workflows: ['Fill in album info', 'Find new music']
     types: [completed]
     branches: [main]
   workflow_dispatch:

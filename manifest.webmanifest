@@ -1,0 +1,20 @@
+{
+  "name": "Kevin's Collection",
+  "short_name": "Collection",
+  "description": "Kevin's vinyl collection: the shelf in 3D, every record, and what to play next.",
+  "start_url": "/#/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#081016",
+  "theme_color": "#081016",
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Scan a record", "short_name": "Scan", "url": "/#/add?scan", "icons": [{ "src": "/assets/icons/shortcut-add.png", "sizes": "96x96" }] },
+    { "name": "Add a record", "short_name": "Add", "url": "/#/add", "icons": [{ "src": "/assets/icons/shortcut-add.png", "sizes": "96x96" }] },
+    { "name": "Discover", "url": "/#/discover" }
+  ]
+}
