@@ -4,7 +4,9 @@
 import { CUBBIES, locationLabel, parseCSV, toCSV, artURL, PRESSING, headFor } from '../data.js';
 import { esc, h, toast, coverImg, debounce, icon } from '../ui.js';
 import { fold2 } from '../data.js';
-import { scanBarcode, lookupBarcode, validBarcode, discogsToken, setDiscogsToken } from '../barcode.js';
+import { scanBarcode, lookupBarcode, validBarcode } from '../barcode.js';
+import { hasDiscogs, setDiscogsToken, connect as connectDiscogs, me as discogsMe, ATTRIBUTION } from '../discogs.js';
+import { pickPressing } from '../pressing.js';
 import { jsonp } from '../audio.js';
 import {
   pendingOps, pushOp, clearOps, undoOp, describeOps, getToken, setToken, hasToken, checkToken, saveOps, REPO, autoSaveOn, setAutoSave,
@@ -16,6 +18,7 @@ const savedNote = () => (hasToken() && autoSaveOn() ? '' : " Save when you're do
 // ------------------------------------------------------------------ the Edit page
 export function mount(el, app) {
   const render = () => {
+    document.body.classList.toggle('discogs', hasDiscogs());
     const ops = pendingOps();
     el.innerHTML = `<div class="page">
       <div class="page-head"><div class="kicker">Keep it up to date</div><h1>Edit the collection</h1>
@@ -26,7 +29,7 @@ export function mount(el, app) {
       <div class="panels">
         <section class="panel">
           <h2>Add a record</h2>
-          <p class="sub">Scan the barcode with your phone's camera, search Apple Music, or type it in yourself.</p>
+          <p class="sub">Scan the barcode or the cover with your phone's camera, search, or type it in yourself.</p>
           <div class="modal-actions" style="justify-content:flex-start;margin-top:0">
             <button class="btn primary" data-scan-add>${icon('scan-barcode', 18)}Scan a barcode</button>
             <button class="btn" data-add>${icon('plus', 18)}Add by name</button>
@@ -71,22 +74,27 @@ export function mount(el, app) {
       </section>
 
       <section class="panel" style="margin-top:16px">
-        <h2>Discogs (for barcodes)</h2>
-        ${discogsToken() ? `<p class="ok">Connected. Barcode scans check Discogs first, and save the Discogs release with your copy.</p>
-          <div class="modal-actions" style="justify-content:flex-start"><button class="btn ghost" data-dg-forget>Disconnect Discogs</button></div>`
-        : `<p class="sub">Discogs lists far more vinyl pressings than the free sources, new and limited ones especially. Its barcode search needs a free account and a personal token, stored only in this browser.</p>
+        <h2>Discogs</h2>
+        ${hasDiscogs() ? `<p class="ok" data-dgstate>Connected.</p>
+          <p class="note">Barcode scans use Discogs first, you can find records from a photo of the cover, and pick the exact pressing you own. Your Discogs collection and wantlist are on the Discogs page.</p>
+          <div class="modal-actions" style="justify-content:flex-start"><a class="btn primary" href="#/discogs">${icon('disc-album', 17)}Open the Discogs page</a><button class="btn ghost" data-dg-forget>Disconnect Discogs</button></div>`
+        : `<p class="sub">Discogs lists far more vinyl pressings than the free sources, new and limited ones especially. Connect it to scan barcodes and covers against it, pick your exact pressing, and sync with your Discogs collection. It needs a free account and a personal token, stored only in this browser.</p>
           <ol class="steps">
             <li>Sign in to Discogs and open <a class="more" href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener">Settings → Developers</a>.</li>
             <li>Press <b>Generate new token</b> and copy it.</li>
           </ol>
           <div class="row one"><label class="field"><span>Discogs token</span><input type="password" data-dg-token autocomplete="off" placeholder="Paste the token"></label></div>
           <div class="modal-actions" style="justify-content:flex-start"><button class="btn primary" data-dg-connect>Connect Discogs</button></div>`}
-        <p class="note">Data provided by <a class="more" href="https://www.discogs.com" target="_blank" rel="noopener">Discogs</a>. This site isn't affiliated with, sponsored or endorsed by Discogs. “Discogs” is a trademark of Zink Media, LLC.</p>
+        <p class="note">${ATTRIBUTION}</p>
       </section>
     </div>`;
     if (hasToken()) {
       checkToken().then((r) => { const s = el.querySelector('[data-tokstate]'); if (s) s.textContent = `Connected to ${r.full_name}. Saves go to the ${REPO.branch} branch.`; })
         .catch((e) => { const s = el.querySelector('[data-tokstate]'); if (s) { s.className = 'warn'; s.textContent = e.message; } });
+    }
+    if (hasDiscogs()) {
+      discogsMe().then((u) => { const s = el.querySelector('[data-dgstate]'); if (s) s.textContent = `Connected to Discogs as ${u.username}.`; })
+        .catch((e) => { const s = el.querySelector('[data-dgstate]'); if (s) { s.className = 'warn'; s.textContent = e.message; } });
     }
   };
 
@@ -106,13 +114,10 @@ export function mount(el, app) {
       const v = el.querySelector('[data-dg-token]').value.trim();
       if (!v) return;
       try {
-        const r = await fetch(`https://api.discogs.com/oauth/identity?token=${encodeURIComponent(v)}`);
-        if (!r.ok) throw new Error(r.status === 401 ? 'Discogs did not accept that token.' : `Discogs answered ${r.status}.`);
-        const me = await r.json();
-        setDiscogsToken(v);
-        toast(`Connected to Discogs as ${me.username}.`);
+        const id = await connectDiscogs(v);
+        toast(`Connected to Discogs as ${id.username}.`);
         render();
-      } catch (err) { toast(err.message || "Couldn't reach Discogs.", 6000); }
+      } catch (err) { toast(err.status === 401 ? 'Discogs did not accept that token.' : err.message, 6000); }
     }
     else if (t.closest('[data-connect]')) {
       const v = el.querySelector('[data-token]').value.trim();
@@ -207,7 +212,7 @@ async function toJpegBase64(src) {
 /** Where a barcode was found. Discogs asks for a link back to its page. */
 const sourcesHTML = (hit) => hit.sources.map((s) => (s === 'Discogs' && hit.discogsUrl
   ? `<a href="${esc(hit.discogsUrl)}" target="_blank" rel="noopener">Discogs</a>` : esc(s))).join(', ');
-const missHint = () => (discogsToken()
+const missHint = () => (hasDiscogs()
   ? 'It isn\'t listed on Discogs, MusicBrainz, Apple Music or Deezer yet.'
   : 'New and limited pressings are often only on Discogs: connect it on the Edit page and scan again.');
 
@@ -239,17 +244,34 @@ function coverDrop(root, onImage) {
 }
 
 // ------------------------------------------------------------------ add
-export function openAdd(app, { scan = false } = {}) {
+/** A Discogs pick in the shape the barcode lookup gives. */
+const discogsHit = (x, code) => ({
+  ...x,
+  details: { ...Object.fromEntries(Object.entries(x.details || {}).filter(([, v]) => v)), ...(code ? { Barcode: code } : {}) },
+  sources: ['Discogs'],
+  discogsUrl: x.url,
+});
+const spotifySearch = (q) => (q ? `https://open.spotify.com/search/${encodeURIComponent(q)}` : 'https://open.spotify.com/search');
+
+/**
+ * The Add dialog. scan: open the barcode scanner straight away. hit: start
+ * from a Discogs release (from the Discogs page). onAdded: called after adding.
+ */
+export function openAdd(app, { scan = false, hit: startHit = null, onAdded } = {}) {
+  const dg = hasDiscogs();
   const { el, close } = modal(`
     <h2>Add a record</h2>
-    <p class="note">Scan the barcode or search, check the details, choose where it lives.</p>
-    <div class="scan-row">
+    <p class="note">Scan the barcode or the cover, or search. Check the details, choose where it lives.</p>
+    <div class="scan-row${dg ? ' three' : ''}">
       <button type="button" class="btn primary" data-scan>${icon('scan-barcode', 18)}Scan barcode</button>
+      ${dg ? `<label class="btn" title="Take a photo of the cover">${icon('camera', 18)}Scan cover<input type="file" accept="image/*" capture="environment" hidden data-cover-photo></label>` : ''}
       <label class="field"><span class="sr-only">Barcode number</span><input data-barcode inputmode="numeric" autocomplete="off" placeholder="Or type the barcode number"></label>
     </div>
     <div data-found></div>
-    <label class="field"><span>Search Apple Music</span><input type="search" data-q placeholder="Artist and album" autocomplete="off"></label>
-    <div class="picker" data-results></div>
+    ${dg ? `<form class="dg-row" data-dgform><label class="field"><span>Search Discogs</span><input type="search" data-dgq placeholder="Artist and album, or catalog number" autocomplete="off"></label>
+        <button class="btn" type="submit">${icon('search', 17)}Browse pressings</button></form>`
+      : `<label class="field"><span>Search Apple Music</span><input type="search" data-q placeholder="Artist and album" autocomplete="off"></label>
+    <div class="picker" data-results></div>`}
     <div class="row"><label class="field"><span>Artist</span><input data-artist required></label>
       <label class="field"><span>Album</span><input data-album required></label></div>
     <div class="cover-drop" data-drop>
@@ -262,16 +284,28 @@ export function openAdd(app, { scan = false } = {}) {
     <div style="margin-top:12px"><span class="note">Where does it go?</span>${cubbyPicker(app, null)}</div>
     <div class="modal-actions"><button class="btn ghost" data-cancel>Cancel</button><button class="btn primary" data-ok>Add record</button></div>`);
   const $ = (s) => el.querySelector(s);
-  let image = null;
+  let image = null, coverUrl = null;
   const getLoc = wireCubbies(el);
-  const setPreview = (src) => { $('[data-preview]').outerHTML = `<img data-preview src="${src}" alt="Cover preview">`; };
-  coverDrop(el, (b64) => { image = b64; setPreview(`data:image/jpeg;base64,${b64}`); });
-  const updateSp = () => { $('[data-spsearch]').href = `https://open.spotify.com/search/${encodeURIComponent(`${$('[data-artist]').value} ${$('[data-album]').value}`.trim())}/albums`; };
+  const setPreview = (src) => { $('[data-preview]').outerHTML = `<img data-preview src="${esc(src)}" alt="Cover preview">`; };
+  coverDrop(el, (b64) => { image = b64; coverUrl = null; setPreview(`data:image/jpeg;base64,${b64}`); });
+  // Spotify's app reads the whole path after /search/ as the query, so nothing may follow it.
+  const updateSp = () => { $('[data-spsearch]').href = spotifySearch(`${$('[data-artist]').value} ${$('[data-album]').value}`.trim()); };
   $('[data-artist]').addEventListener('input', updateSp);
   $('[data-album]').addEventListener('input', updateSp);
 
+  /** Use the first cover that can be copied; Discogs' can't always be, so the site fetches those later. */
+  async function useCovers(hit) {
+    image = null; coverUrl = null;
+    for (const url of hit.covers || []) {
+      try { image = await toJpegBase64(url); setPreview(url); return true; } catch { /* next */ }
+    }
+    if (hit.source === 'Discogs' && hit.covers?.[0]) { coverUrl = hit.covers[0]; setPreview(coverUrl); return true; }
+    return false;
+  }
+
+  // ---- Apple Music search (only without Discogs)
   let results = [];
-  $('[data-q]').addEventListener('input', debounce(async (e) => {
+  $('[data-q]')?.addEventListener('input', debounce(async (e) => {
     const q = e.target.value.trim();
     if (q.length < 2) { $('[data-results]').innerHTML = ''; return; }
     try {
@@ -280,7 +314,7 @@ export function openAdd(app, { scan = false } = {}) {
       $('[data-results]').innerHTML = results.map((x, i) => `<button type="button" class="pick" data-i="${i}"><img src="${esc(x.artworkUrl100)}" alt=""><b>${esc(x.collectionName)}</b>${esc(x.artistName)} · ${(x.releaseDate || '').slice(0, 4)}</button>`).join('') || '<p class="note">No matches. Type the details below.</p>';
     } catch { $('[data-results]').innerHTML = '<p class="note">Search is unavailable right now. Type the details below.</p>'; }
   }, 300));
-  $('[data-results]').addEventListener('click', async (e) => {
+  $('[data-results]')?.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-i]');
     if (!b) return;
     const x = results[+b.dataset.i];
@@ -290,58 +324,67 @@ export function openAdd(app, { scan = false } = {}) {
     updateSp();
     const art = x.artworkUrl100.replace('100x100bb', '600x600bb');
     setPreview(art);
+    coverUrl = null;
     try { image = await toJpegBase64(art); }
     catch { image = null; toast("Couldn't grab that cover automatically. Drop an image in instead.", 6000); }
   });
 
-  // ---- barcode
+  // ---- a found record (from a barcode, a cover photo or Discogs search)
   const found = $('[data-found]');
-  let lastHit = null;
-  const runSearch = (q) => { const i = $('[data-q]'); i.value = q; i.dispatchEvent(new Event('input')); };
-  async function useBarcode(raw) {
-    const code = String(raw || '').replace(/\D/g, '');
-    if (code.length < 8) return toast('That barcode looks too short.');
-    $('[data-barcode]').value = code;
-    found.innerHTML = `<div class="found"><span class="spin" aria-hidden="true"></span><div>Looking up ${esc(code)}…</div></div>`;
-    let hit = null;
-    try { hit = await lookupBarcode(code); } catch { /* treated as not found */ }
-    if (!el.isConnected) return;
-    if (!hit) {
-      // Keep the barcode: it's saved with the record you add or pick next.
-      lastHit = { artist: null, details: { Barcode: code } };
-      found.innerHTML = `<div class="found miss">${icon('circle-alert', 18)}<div><b>No match for ${esc(code)}</b><span>${missHint()} Search by name below; the barcode will be saved with the record.</span></div></div>`;
-      $('[data-q]').focus();
-      return;
-    }
+  let lastHit = null, lastCode = '';
+  async function showHit(hit, code = '') {
+    lastHit = hit;
+    lastCode = code;
     $('[data-artist]').value = hit.artist;
     $('[data-album]').value = hit.album;
     updateSp();
     const same = (a, b) => fold2(a).replace(/[^a-z0-9]/g, '') === fold2(b).replace(/[^a-z0-9]/g, '');
     const owned = app.model.records.filter((r) => same(r.artist, hit.artist) && (same(r.album, hit.album) || fold2(hit.album).includes(fold2(r.album))));
-    lastHit = hit;
     const det = pressingList(hit.details);
-    found.innerHTML = `<div class="found${owned.length ? ' owned' : ''}">${icon(owned.length ? 'disc-3' : 'check', 18)}<div>
+    const isDg = hit.source === 'Discogs';
+    found.innerHTML = `<div class="found${owned.length ? ' owned' : ''}">${hit.thumb ? `<img class="found-art" src="${esc(hit.thumb)}" alt="">` : icon(owned.length ? 'disc-3' : 'check', 18)}<div>
       <b>${esc(hit.album)}</b><span>${esc(hit.artist)}${hit.year ? ` · ${esc(hit.year)}` : ''} · found on ${sourcesHTML(hit)}</span>
       ${det ? `<span class="det">${esc(det)}</span>` : ''}
+      ${hit.discogsError ? `<span class="warn">Discogs didn't answer (${esc(hit.discogsError)}), so this is from ${esc(hit.sources[0])}. Check it's the right album.</span>` : ''}
+      ${isDg && hit.masterId ? `<div class="own-actions"><button type="button" class="btn small" data-other>${icon('library-big', 15)}Not your pressing? Pick another</button></div>` : ''}
       ${owned.length ? `<span class="own">It's already in your collection.</span>
         <div class="own-actions">${owned.map((r) => `<button type="button" class="btn small primary" data-attach="${esc(r.id)}">${icon('check', 15)}Save these details to ${owned.length > 1 ? `copy in ${esc(locationLabel(r.location).toLowerCase())}` : 'your copy'}</button>`).join('')}
         <span class="note">Or keep going below to add a second copy.</span></div>` : ''}
     </div></div>`;
-    if (owned.length) {
-      // It's yours already: no need to fetch a cover or search.
-      $('[data-ok]').textContent = 'Add as a second copy';
+    if (owned.length) { $('[data-ok]').textContent = 'Add as a second copy'; return; }
+    $('[data-ok]').textContent = 'Add record';
+    const got = await useCovers(hit);
+    if (!isDg && $('[data-q]')) { const i = $('[data-q]'); i.value = `${hit.artist} ${hit.album}`; i.dispatchEvent(new Event('input')); }
+    if (!got) toast(isDg ? 'Discogs has no cover for this one. Add a photo.' : 'Pick a cover from the search results, or add a photo.', 5000);
+  }
+
+  async function useBarcode(raw) {
+    const code = String(raw || '').replace(/\D/g, '');
+    if (code.length < 8) return toast('That barcode looks too short.');
+    $('[data-barcode]').value = code;
+    found.innerHTML = `<div class="found"><span class="spin" aria-hidden="true"></span><div>Looking up ${esc(code)}…</div></div>`;
+    let hit = null, err = null;
+    try { hit = await lookupBarcode(code); } catch (e) { err = e; }
+    if (!el.isConnected) return;
+    if (!hit) {
+      // Keep the barcode: it's saved with the record you add or pick next.
+      lastHit = { artist: null, details: { Barcode: code } };
+      lastCode = code;
+      found.innerHTML = `<div class="found miss">${icon('circle-alert', 18)}<div><b>No match for ${esc(code)}</b><span>${err ? esc(err.message) : missHint()} ${dg ? 'Try scanning the cover, or search Discogs below' : 'Search by name below'}; the barcode will be saved with the record.</span></div></div>`;
+      ($('[data-dgq]') || $('[data-q]')).focus();
       return;
     }
-    $('[data-ok]').textContent = 'Add record';
-    // Cover: the first one that loads. Search results below offer others.
-    image = null;
-    for (const url of hit.covers) {
-      try { image = await toJpegBase64(url); setPreview(url); break; } catch { /* next */ }
-    }
-    runSearch(`${hit.artist} ${hit.album}`);
-    if (!image) toast('Pick a cover from the search results, or add a photo.', 5000);
+    showHit(hit, code);
   }
+  const pick = async (opts) => {
+    const x = await pickPressing(opts);
+    if (x && el.isConnected) showHit(discogsHit(x, lastCode), lastCode);
+  };
   found.addEventListener('click', (e) => {
+    if (e.target.closest('[data-other]') && lastHit) {
+      pick({ masterId: lastHit.masterId, mark: { release: lastHit.id, catno: lastHit.details?.['Catalog#'] } });
+      return;
+    }
     const b = e.target.closest('[data-attach]');
     if (!b || !lastHit) return;
     const rec = app.model.byId.get(b.dataset.attach);
@@ -352,13 +395,24 @@ export function openAdd(app, { scan = false } = {}) {
     toast(`Saved the pressing details to ${rec.album}.${savedNote()}`);
   });
   $('[data-barcode]').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); useBarcode(e.target.value); } });
-  $('[data-barcode]').addEventListener('input', debounce((e) => { const v = e.target.value.replace(/\D/g, ''); if (validBarcode(v)) useBarcode(v); }, 600));
+  $('[data-barcode]').addEventListener('input', debounce((e) => { const v = e.target.value.replace(/\D/g, ''); if (validBarcode(v) && v !== lastCode) useBarcode(v); }, 600));
   const startScan = async () => {
     const code = await scanBarcode();
     if (code) useBarcode(code);
   };
   $('[data-scan]').addEventListener('click', startScan);
-  if (scan) startScan();
+  $('[data-cover-photo]')?.addEventListener('change', (e) => {
+    const f = e.target.files[0];
+    e.target.value = '';
+    if (f) pick({ photo: f, title: 'Find it from the cover' });
+  });
+  $('[data-dgform]')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = $('[data-dgq]').value.trim() || `${$('[data-artist]').value} ${$('[data-album]').value}`.trim();
+    pick({ query: q });
+  });
+  if (startHit) showHit(discogsHit(startHit));
+  else if (scan) startScan();
 
   $('[data-ok]').addEventListener('click', () => {
     const Artist = $('[data-artist]').value.trim(), Album = $('[data-album]').value.trim();
@@ -369,15 +423,16 @@ export function openAdd(app, { scan = false } = {}) {
     let Art = `/assets/img/${safeName(Artist)}${safeName(Album)}.jpg`;
     const taken = new Set(app.model.records.map((r) => r.artPath));
     for (let n = 2; taken.has(Art); n++) Art = `/assets/img/${safeName(Artist)}${safeName(Album)} ${n}.jpg`;
-    if (!image) Art = '';
+    if (!image && !coverUrl) Art = '';
     try {
       // Pressing details from a scan, as long as it's still the scanned record being added.
       const sameArtist = lastHit && (!lastHit.artist || fold2(lastHit.artist).replace(/\W/g, '') === fold2(Artist).replace(/\W/g, ''));
       const details = sameArtist ? Object.fromEntries(Object.entries(lastHit.details).filter(([, v]) => v)) : {};
-      pushOp({ t: 'add', row: { Artist, Album, Location, Art, Spotify, ...details }, image });
+      pushOp({ t: 'add', row: { Artist, Album, Location, Art, Spotify, ...details }, image, ...(image ? {} : coverUrl ? { coverUrl } : {}) });
     } catch (err) { return toast(err.message, 6000); }
     close();
     toast(`Added ${Album}.${savedNote()}`);
+    onAdded?.({ Artist, Album, Discogs: lastHit?.details?.Discogs });
   });
 }
 
@@ -396,7 +451,8 @@ export function openEditor(app, rec) {
     <div style="margin-top:12px"><span class="note">Where it lives (now: ${esc(locationLabel(rec.location))})</span>${cubbyPicker(app, rec.location)}</div>
     <section class="pressing">
       <div class="pressing-head"><div><b>Your copy</b><p class="note">The pressing you own. Scan its barcode to fill this in.</p></div>
-        <button type="button" class="btn small" data-scan>${icon('scan-barcode', 16)}Scan barcode</button></div>
+        <div class="pressing-btns"><button type="button" class="btn small" data-scan>${icon('scan-barcode', 16)}Scan barcode</button>
+        ${hasDiscogs() ? `<button type="button" class="btn small" data-dgfind>${icon('disc-album', 16)}Find on Discogs</button>` : ''}</div></div>
       <div data-found></div>
       <div class="row">${PRESSING.map(({ col, label, hint }) => `<label class="field"><span>${esc(label)}</span><input data-col="${esc(col)}" value="${esc(rec.row[col] || '')}" placeholder="${esc(hint)}" ${col === 'Barcode' || col === 'Pressed' ? 'inputmode="numeric"' : ''}></label>`).join('')}</div>
     </section>
@@ -422,6 +478,21 @@ export function openEditor(app, rec) {
       : `<div class="found miss">${icon('circle-alert', 18)}<div><b>No listing for ${esc(code)}</b><span>The barcode is filled in; add the rest from the sleeve if you like.</span></div></div>`;
   };
   $('[data-scan]').addEventListener('click', async () => { const code = await scanBarcode(); if (code) fill(code); });
+  // Pick the pressing on Discogs (for records without a barcode, or to be sure).
+  $('[data-dgfind]')?.addEventListener('click', async () => {
+    const col = (c) => el.querySelector(`[data-col="${CSS.escape(c)}"]`);
+    const x = await pickPressing({
+      query: `${$('[data-artist]').value} ${$('[data-album]').value}`.trim(),
+      mark: { release: col('Discogs').value, catno: col('Catalog#').value },
+    });
+    if (!x || !el.isConnected) return;
+    for (const [k, v] of Object.entries(x.details)) {
+      const i = col(k);
+      // The barcode on your own copy wins over the release's.
+      if (i && v && !(k === 'Barcode' && i.value)) i.value = v;
+    }
+    $('[data-found]').innerHTML = `<div class="found">${x.thumb ? `<img class="found-art" src="${esc(x.thumb)}" alt="">` : icon('check', 18)}<div><b>${esc(x.album)}</b><span>${esc(x.artist)} · <a href="${esc(x.url)}" target="_blank" rel="noopener">Discogs</a>. Check the details below, then press Done.</span><span class="det">${esc(pressingList(x.details))}</span></div></div>`;
+  });
   $('[data-col="Barcode"]').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const v = e.target.value.replace(/\D/g, ''); if (v.length >= 8) fill(v); } });
 
   $('[data-del]').addEventListener('click', (e) => {

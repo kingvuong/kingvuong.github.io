@@ -22,6 +22,7 @@ const views = {
   stats: () => import('./views/stats.js'),
   edit: () => import('./views/edit.js'),
   discover: () => import('./views/discover.js'),
+  discogs: () => import('./views/discogs.js'),
 };
 const needsD3 = new Set(['stats', 'connections']);
 
@@ -299,6 +300,7 @@ function renderPending() {
   pendingBar.hidden = !show;
   document.body.classList.toggle('has-pending', !!show);
   document.body.classList.toggle('editor', hasToken());
+  document.body.classList.toggle('discogs', !!localStorage.getItem('rc.discogsToken'));
   pendingBar.classList.toggle('auto', autoSaving() && !saveError);
   if (!show) return;
   if (autoSaving() && !saveError) {

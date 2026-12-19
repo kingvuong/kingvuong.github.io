@@ -11,6 +11,7 @@ const LS_TOKEN = 'rc.githubToken';
 const LS_OPS = 'rc.pendingOps';
 const LS_AUTO = 'rc.autoSave';
 const PRESSING_COLS = ['Barcode', 'Label', 'Catalog#', 'Format', 'Country', 'Pressed', 'Discogs', 'MusicBrainz'];
+const QUEUE = 'data/cover-queue.json';
 export const REPO = { owner: 'kingvuong', repo: 'kingvuong.github.io', branch: 'main', csv: '_data/collection.csv' };
 
 const listeners = new Set();
@@ -25,8 +26,11 @@ export function pendingOps() {
   try { return JSON.parse(localStorage.getItem(LS_OPS) || '[]'); } catch { return []; }
 }
 function setOps(ops) { localStorage.setItem(LS_OPS, JSON.stringify(ops)); emit(); }
-export function pushOp(op) {
-  try { setOps([...pendingOps(), { ...op, at: Date.now() }]); }
+export function pushOp(op) { pushOps([op]); }
+/** Several changes at once (one reload, one save). */
+export function pushOps(list) {
+  if (!list.length) return;
+  try { setOps([...pendingOps(), ...list.map((op) => ({ ...op, at: Date.now() }))]); }
   catch (e) { throw new Error('This browser ran out of room for unsaved changes. Save what you have first.'); }
 }
 export const autoSaveOn = () => localStorage.getItem(LS_AUTO) !== 'off';
@@ -61,7 +65,8 @@ function insertShelved(rows, row) {
 export function applyOps(rows, ops) {
   rows = rows.map((r) => ({ ...r }));
   for (const op of ops) {
-    const preview = op.image ? { _preview: `data:image/jpeg;base64,${op.image}` } : {};
+    // A cover the browser couldn't copy (coverUrl) is fetched by the "Fill in album info" workflow.
+    const preview = op.image ? { _preview: `data:image/jpeg;base64,${op.image}` } : op.coverUrl ? { _preview: op.coverUrl } : {};
     if (op.t === 'add') insertShelved(rows, { ...op.row, ...preview });
     else {
       const i = findRow(rows, op.key, op.copy);
@@ -135,6 +140,14 @@ export async function saveOps(parseCSV, toCSV, onStep = () => {}) {
       onStep(`Uploading cover ${i + 1} of ${images.length}`);
       const blob = await api('/git/blobs', { method: 'POST', body: JSON.stringify({ content: op.image, encoding: 'base64' }) });
       tree.push({ path: op.row.Art.replace(/^\//, ''), mode: '100644', type: 'blob', sha: blob.sha });
+    }
+    // Covers this browser wasn't allowed to copy: the workflow downloads them.
+    const remote = ops.filter((o) => o.coverUrl && !o.image && o.row?.Art);
+    if (remote.length) {
+      let queue = {};
+      try { queue = JSON.parse(await api(`/contents/${QUEUE}?ref=${ref.object.sha}`, { accept: 'application/vnd.github.raw' })); } catch { /* none yet */ }
+      for (const o of remote) queue[o.row.Art] = o.coverUrl;
+      tree.push({ path: QUEUE, mode: '100644', type: 'blob', content: JSON.stringify(queue, null, 2) + '\n' });
     }
     onStep('Committing');
     const newTree = await api('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree }) });
