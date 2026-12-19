@@ -10,6 +10,7 @@
 const LS_TOKEN = 'rc.githubToken';
 const LS_OPS = 'rc.pendingOps';
 const LS_AUTO = 'rc.autoSave';
+const PRESSING_COLS = ['Barcode', 'Label', 'Catalog#', 'Format', 'Country', 'Pressed', 'MusicBrainz'];
 export const REPO = { owner: 'kingvuong', repo: 'kingvuong.github.io', branch: 'main', csv: '_data/collection.csv' };
 
 const listeners = new Set();
@@ -119,11 +120,14 @@ export async function saveOps(parseCSV, toCSV, onStep = () => {}) {
   for (let attempt = 0; attempt < 3; attempt++) {
     onStep('Reading the latest spreadsheet');
     const ref = await api(`/git/ref/heads/${REPO.branch}`);
-    const head = await api(`/git/commits/${ref.object.sha}`);
+    const base = await api(`/git/commits/${ref.object.sha}`);
     const csv = await api(`/contents/${encodeURI(REPO.csv)}?ref=${ref.object.sha}`, { accept: 'application/vnd.github.raw' });
     const parsed = parseCSV(csv);
     const rows = applyOps(parsed.rows, ops);
-    const text = toCSV(parsed.head, rows);
+    // New columns (pressing details) join the header at the end.
+    const head = [...parsed.head];
+    for (const r of rows) for (const k of Object.keys(r)) if (!k.startsWith('_') && !head.includes(k)) head.push(k);
+    const text = toCSV(head, rows);
 
     const tree = [{ path: REPO.csv, mode: '100644', type: 'blob', content: text }];
     const images = ops.filter((o) => o.image && o.row?.Art);
@@ -133,7 +137,7 @@ export async function saveOps(parseCSV, toCSV, onStep = () => {}) {
       tree.push({ path: op.row.Art.replace(/^\//, ''), mode: '100644', type: 'blob', sha: blob.sha });
     }
     onStep('Committing');
-    const newTree = await api('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: head.tree.sha, tree }) });
+    const newTree = await api('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree }) });
     const message = describeOps(ops);
     const commit = await api('/git/commits', {
       method: 'POST',
@@ -156,6 +160,7 @@ export function describeOps(ops) {
     o.t === 'add' ? `Add ${o.row.Artist} — ${o.row.Album} (cubby ${o.row.Location})`
       : o.t === 'move' ? `Move ${o.key} to cubby ${o.to}`
       : o.t === 'delete' ? `Remove ${o.key}`
+      : o.t === 'edit' && Object.keys(o.row || {}).every((k) => PRESSING_COLS.includes(k)) ? `Add pressing details to ${o.key}`
       : `Edit ${o.key}`);
   const title = ops.length === 1 ? lines[0] : `Update collection (${ops.length} changes)`;
   return ops.length === 1 ? `${title}\n\nEdited from the site.` : `${title}\n\n${lines.map((l) => `- ${l}`).join('\n')}\n\nEdited from the site.`;

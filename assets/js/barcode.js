@@ -138,6 +138,13 @@ function variants(code) {
   return out;
 }
 
+/** MusicBrainz media list as Discogs writes it: '2×12" Vinyl', 'CD'. */
+function formatOf(media = []) {
+  const counts = new Map();
+  for (const m of media) if (m.format) counts.set(m.format, (counts.get(m.format) || 0) + 1);
+  return [...counts].map(([f, n]) => (n > 1 ? `${n}×${f}` : f)).join(' + ');
+}
+
 async function fromMusicBrainz(code) {
   const q = variants(code).map((v) => `barcode:${v}`).join(' OR ');
   const r = await timeout(fetch(`https://musicbrainz.org/ws/2/release/?query=${encodeURIComponent(q)}&fmt=json&limit=10`).then((x) => x.json()));
@@ -145,12 +152,21 @@ async function fromMusicBrainz(code) {
   if (!rels.length) return null;
   const vinyl = (x) => (x.media || []).some((m) => /vinyl|12"|7"|10"/i.test(m.format || ''));
   const best = rels.find(vinyl) || rels[0];
+  const li = (best['label-info'] || []).find((x) => x.label?.name || x['catalog-number']) || {};
   return {
+    details: {
+      Label: li.label?.name && li.label.name !== '[no label]' ? li.label.name : '',
+      'Catalog#': li['catalog-number'] && li['catalog-number'] !== '[none]' ? li['catalog-number'] : '',
+      Format: formatOf(best.media),
+      Country: best.country && best.country !== 'XW' ? best.country : '',
+      Pressed: (best.date || '').slice(0, 4),
+      MusicBrainz: best.id,
+    },
     source: 'MusicBrainz',
     artist: (best['artist-credit'] || []).map((c) => c.name + (c.joinphrase || '')).join('').trim(),
     album: best.title,
     year: (best.date || '').slice(0, 4) || null,
-    format: [...new Set((best.media || []).map((m) => m.format).filter(Boolean))].join(', ') || null,
+    format: formatOf(best.media) || null,
     covers: [`https://coverartarchive.org/release/${best.id}/front-500`],
   };
 }
@@ -178,6 +194,7 @@ async function fromDeezer(code) {
     if (r && !r.error && r.title) {
       return {
         source: 'Deezer',
+        details: { Label: r.label || '' },
         artist: r.artist?.name || '',
         album: r.title,
         year: (r.release_date || '').slice(0, 4) || null,
@@ -198,8 +215,13 @@ export async function lookupBarcode(code) {
   const hits = settled.map((s) => (s.status === 'fulfilled' ? s.value : null)).filter(Boolean);
   if (!hits.length) return null;
   const main = hits[0];
+  // Pressing details for your copy: MusicBrainz's describe the vinyl itself;
+  // the others only fill gaps (their label is usually right, the rest isn't theirs to say).
+  const details = { Barcode: code };
+  for (const h of hits) for (const [k, v] of Object.entries(h.details || {})) if (v && !details[k]) details[k] = v;
   return {
     ...main,
+    details,
     year: main.year || hits.find((h) => h.year)?.year || null,
     sources: hits.map((h) => h.source),
     // Apple's and Deezer's covers are square and sharp; the Cover Art Archive's can be photos.

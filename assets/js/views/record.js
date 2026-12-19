@@ -21,11 +21,19 @@ export function renderRecord(panel, app, rec) {
   const facts = [
     rec.year && ['Released', rec.released?.length >= 10 ? new Date(rec.released + 'T12:00').toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : rec.year],
     rec.type && ['Type', [rec.type, ...rec.secondary].join(' · ')],
-    rec.label && ['Label', rec.label],
+    (rec.row.Label || rec.label) && ['Label', rec.row.Label || rec.label],
     rec.durationSec && ['Length', `${fmtDuration(rec.durationSec)}${rec.trackCount ? ` · ${rec.trackCount} tracks` : ''}`],
     rec.fans != null && ['Deezer fans', rec.fans.toLocaleString()],
     rec.added && ['Added', new Date(rec.added + 'T12:00').toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })],
   ].filter(Boolean);
+  // Your copy: the pressing details saved from a barcode scan.
+  const pressing = [
+    rec.row['Catalog#'] && ['Catalog number', rec.row['Catalog#']],
+    rec.row.Format && ['Format', rec.row.Format],
+    (rec.row.Pressed || rec.row.Country) && ['Pressed', [rec.row.Pressed, rec.row.Country].filter(Boolean).join(' · ')],
+    rec.row.Barcode && ['Barcode', rec.row.Barcode],
+  ].filter(Boolean);
+  if (pressing.length) facts.push(...pressing);
   const links = [
     ['Spotify', rec.links.spotify], ['Apple Music', rec.links.apple], ['Deezer', rec.links.deezer],
     ['Wikipedia', rec.links.wikipedia], ['MusicBrainz', rec.links.musicbrainz],
