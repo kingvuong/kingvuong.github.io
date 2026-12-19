@@ -17,9 +17,13 @@ permissions:
   pages: write
   id-token: write
 
+# One deploy at a time. A newer run waits for the current one rather than
+# cancelling it: a deploy cut off halfway leaves GitHub Pages busy, and the next
+# one then fails with "Deployment failed, try again later". Runs queued behind
+# it collapse into the latest, which publishes the newest main anyway.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
