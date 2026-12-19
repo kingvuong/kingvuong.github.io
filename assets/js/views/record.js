@@ -37,6 +37,7 @@ export function renderRecord(panel, app, rec) {
   const links = [
     ['Spotify', rec.links.spotify], ['Apple Music', rec.links.apple], ['Deezer', rec.links.deezer],
     ['Wikipedia', rec.links.wikipedia], ['MusicBrainz', rec.links.musicbrainz],
+    ['Discogs', rec.row.Discogs && /^\d+$/.test(rec.row.Discogs) ? `https://www.discogs.com/release/${rec.row.Discogs}` : null],
   ].filter(([, u]) => u);
   const genreId = (t) => m.genres.find((g) => g.name === t)?.id;
   const sb = rec.soundbite;

@@ -4,7 +4,7 @@
 import { CUBBIES, locationLabel, parseCSV, toCSV, artURL, PRESSING, headFor } from '../data.js';
 import { esc, h, toast, coverImg, debounce, icon } from '../ui.js';
 import { fold2 } from '../data.js';
-import { scanBarcode, lookupBarcode, validBarcode } from '../barcode.js';
+import { scanBarcode, lookupBarcode, validBarcode, discogsToken, setDiscogsToken } from '../barcode.js';
 import { jsonp } from '../audio.js';
 import {
   pendingOps, pushOp, clearOps, undoOp, describeOps, getToken, setToken, hasToken, checkToken, saveOps, REPO, autoSaveOn, setAutoSave,
@@ -69,6 +69,20 @@ export function mount(el, app) {
           <div class="modal-actions" style="justify-content:flex-start"><button class="btn primary" data-connect>Connect</button></div>
           <p class="note">Without a token you can still make changes here and download the spreadsheet.</p>`}
       </section>
+
+      <section class="panel" style="margin-top:16px">
+        <h2>Discogs (for barcodes)</h2>
+        ${discogsToken() ? `<p class="ok">Connected. Barcode scans check Discogs first, and save the Discogs release with your copy.</p>
+          <div class="modal-actions" style="justify-content:flex-start"><button class="btn ghost" data-dg-forget>Disconnect Discogs</button></div>`
+        : `<p class="sub">Discogs lists far more vinyl pressings than the free sources, new and limited ones especially. Its barcode search needs a free account and a personal token, stored only in this browser.</p>
+          <ol class="steps">
+            <li>Sign in to Discogs and open <a class="more" href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener">Settings → Developers</a>.</li>
+            <li>Press <b>Generate new token</b> and copy it.</li>
+          </ol>
+          <div class="row one"><label class="field"><span>Discogs token</span><input type="password" data-dg-token autocomplete="off" placeholder="Paste the token"></label></div>
+          <div class="modal-actions" style="justify-content:flex-start"><button class="btn primary" data-dg-connect>Connect Discogs</button></div>`}
+        <p class="note">Data provided by <a class="more" href="https://www.discogs.com" target="_blank" rel="noopener">Discogs</a>. This site isn't affiliated with, sponsored or endorsed by Discogs. “Discogs” is a trademark of Zink Media, LLC.</p>
+      </section>
     </div>`;
     if (hasToken()) {
       checkToken().then((r) => { const s = el.querySelector('[data-tokstate]'); if (s) s.textContent = `Connected to ${r.full_name}. Saves go to the ${REPO.branch} branch.`; })
@@ -87,6 +101,19 @@ export function mount(el, app) {
       if (b.dataset.sure) { clearOps(); } else { b.dataset.sure = '1'; b.textContent = 'Click again to discard'; }
     } else if (t.closest('[data-csv]')) downloadCSV(app);
     else if (t.closest('[data-forget]')) { setToken(''); render(); }
+    else if (t.closest('[data-dg-forget]')) { setDiscogsToken(''); render(); }
+    else if (t.closest('[data-dg-connect]')) {
+      const v = el.querySelector('[data-dg-token]').value.trim();
+      if (!v) return;
+      try {
+        const r = await fetch(`https://api.discogs.com/oauth/identity?token=${encodeURIComponent(v)}`);
+        if (!r.ok) throw new Error(r.status === 401 ? 'Discogs did not accept that token.' : `Discogs answered ${r.status}.`);
+        const me = await r.json();
+        setDiscogsToken(v);
+        toast(`Connected to Discogs as ${me.username}.`);
+        render();
+      } catch (err) { toast(err.message || "Couldn't reach Discogs.", 6000); }
+    }
     else if (t.closest('[data-connect]')) {
       const v = el.querySelector('[data-token]').value.trim();
       if (!v) return;
@@ -176,6 +203,13 @@ async function toJpegBase64(src) {
   const data = c.toDataURL('image/jpeg', 0.86);
   return data.split(',')[1];
 }
+
+/** Where a barcode was found. Discogs asks for a link back to its page. */
+const sourcesHTML = (hit) => hit.sources.map((s) => (s === 'Discogs' && hit.discogsUrl
+  ? `<a href="${esc(hit.discogsUrl)}" target="_blank" rel="noopener">Discogs</a>` : esc(s))).join(', ');
+const missHint = () => (discogsToken()
+  ? 'It isn\'t listed on Discogs, MusicBrainz, Apple Music or Deezer yet.'
+  : 'New and limited pressings are often only on Discogs: connect it on the Edit page and scan again.');
 
 /** One line summing up a pressing: 'Columbia · 88883716861 · 2×12" Vinyl · US 2013'. */
 function pressingList(d = {}) {
@@ -273,8 +307,9 @@ export function openAdd(app, { scan = false } = {}) {
     try { hit = await lookupBarcode(code); } catch { /* treated as not found */ }
     if (!el.isConnected) return;
     if (!hit) {
-      lastHit = null;
-      found.innerHTML = `<div class="found miss">${icon('circle-alert', 18)}<div><b>No match for ${esc(code)}</b><span>Some older or limited pressings aren't listed. Search by name below instead.</span></div></div>`;
+      // Keep the barcode: it's saved with the record you add or pick next.
+      lastHit = { artist: null, details: { Barcode: code } };
+      found.innerHTML = `<div class="found miss">${icon('circle-alert', 18)}<div><b>No match for ${esc(code)}</b><span>${missHint()} Search by name below; the barcode will be saved with the record.</span></div></div>`;
       $('[data-q]').focus();
       return;
     }
@@ -286,7 +321,7 @@ export function openAdd(app, { scan = false } = {}) {
     lastHit = hit;
     const det = pressingList(hit.details);
     found.innerHTML = `<div class="found${owned.length ? ' owned' : ''}">${icon(owned.length ? 'disc-3' : 'check', 18)}<div>
-      <b>${esc(hit.album)}</b><span>${esc(hit.artist)}${hit.year ? ` · ${esc(hit.year)}` : ''} · found on ${esc(hit.sources.join(', '))}</span>
+      <b>${esc(hit.album)}</b><span>${esc(hit.artist)}${hit.year ? ` · ${esc(hit.year)}` : ''} · found on ${sourcesHTML(hit)}</span>
       ${det ? `<span class="det">${esc(det)}</span>` : ''}
       ${owned.length ? `<span class="own">It's already in your collection.</span>
         <div class="own-actions">${owned.map((r) => `<button type="button" class="btn small primary" data-attach="${esc(r.id)}">${icon('check', 15)}Save these details to ${owned.length > 1 ? `copy in ${esc(locationLabel(r.location).toLowerCase())}` : 'your copy'}</button>`).join('')}
@@ -337,7 +372,7 @@ export function openAdd(app, { scan = false } = {}) {
     if (!image) Art = '';
     try {
       // Pressing details from a scan, as long as it's still the scanned record being added.
-      const sameArtist = lastHit && fold2(lastHit.artist).replace(/\W/g, '') === fold2(Artist).replace(/\W/g, '');
+      const sameArtist = lastHit && (!lastHit.artist || fold2(lastHit.artist).replace(/\W/g, '') === fold2(Artist).replace(/\W/g, ''));
       const details = sameArtist ? Object.fromEntries(Object.entries(lastHit.details).filter(([, v]) => v)) : {};
       pushOp({ t: 'add', row: { Artist, Album, Location, Art, Spotify, ...details }, image });
     } catch (err) { return toast(err.message, 6000); }
@@ -383,7 +418,7 @@ export function openEditor(app, rec) {
     const details = hit?.details || { Barcode: code };
     for (const [k, v] of Object.entries(details)) { const i = el.querySelector(`[data-col="${CSS.escape(k)}"]`); if (i && v) i.value = v; }
     found.innerHTML = hit
-      ? `<div class="found">${icon('check', 18)}<div><b>${esc(hit.album)}</b><span>${esc(hit.artist)} · found on ${esc(hit.sources.join(', '))}. Check the details below, then press Done.</span></div></div>`
+      ? `<div class="found">${icon('check', 18)}<div><b>${esc(hit.album)}</b><span>${esc(hit.artist)} · found on ${sourcesHTML(hit)}. Check the details below, then press Done.</span></div></div>`
       : `<div class="found miss">${icon('circle-alert', 18)}<div><b>No listing for ${esc(code)}</b><span>The barcode is filled in; add the rest from the sleeve if you like.</span></div></div>`;
   };
   $('[data-scan]').addEventListener('click', async () => { const code = await scanBarcode(); if (code) fill(code); });

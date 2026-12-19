@@ -55,6 +55,7 @@ export const PRESSING = [
   { col: 'Format', label: 'Format', hint: 'e.g. 2×12" Vinyl' },
   { col: 'Country', label: 'Country', hint: 'e.g. US' },
   { col: 'Pressed', label: 'Year pressed', hint: 'e.g. 2013' },
+  { col: 'Discogs', label: 'Discogs release', hint: 'release id' },
   { col: 'MusicBrainz', label: 'MusicBrainz release', hint: 'release id' },
 ];
 /** Spreadsheet header with any new columns the rows use added at the end. */
