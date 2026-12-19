@@ -59735,6 +59735,163 @@
     "image": "https://upload.wikimedia.org/wikipedia/en/e/ea/Star_Wars_Wilco.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "checked": "2026-12-18"
    }
+  },
+  "Cameron Winter — Live At Carnegie Hall": {
+   "colors": {
+    "src": "/assets/img/Cameron WinterLive At Carnegie Hall.jpg",
+    "hash": "c425d5f10d92",
+    "palette": [
+     [
+      "#0b0d11",
+      0.394
+     ],
+     [
+      "#9a6c46",
+      0.211
+     ],
+     [
+      "#d8c1a4",
+      0.171
+     ],
+     [
+      "#6f3e25",
+      0.124
+     ],
+     [
+      "#321d17",
+      0.101
+     ]
+    ],
+    "average": "#5c4738",
+    "accent": "#9a6c46",
+    "hue": 27,
+    "saturation": 0.243,
+    "lightness": 0.292
+   },
+   "added": "2026-12-19",
+   "itunes": {
+    "none": true,
+    "checked": "2026-12-19",
+    "v": 2
+   },
+   "deezer": {
+    "id": 1054542922,
+    "url": "https://www.deezer.com/album/1054542922",
+    "title": "Live at Carnegie Hall",
+    "artistId": 71668762,
+    "artist": "Cameron Winter",
+    "label": "Play It Again Sam / Partisan Records",
+    "genres": [
+     "Alternative"
+    ],
+    "released": "2026-10-09",
+    "duration": 4025,
+    "trackCount": 12,
+    "fans": 2324,
+    "type": "album",
+    "explicit": true,
+    "contributors": [
+     "Cameron Winter"
+    ],
+    "tracks": [
+     {
+      "t": "It All Fell in the River (Live at Carnegie Hall)",
+      "s": 270,
+      "rank": 462620
+     },
+     {
+      "t": "Try as I May (Live at Carnegie Hall)",
+      "s": 335,
+      "rank": 443040
+     },
+     {
+      "t": "Emperor XIII in Shades (Live at Carnegie Hall)",
+      "s": 258,
+      "rank": 447580
+     },
+     {
+      "t": "The Rolling Stones (Live at Carnegie Hall)",
+      "s": 265,
+      "rank": 418998
+     },
+     {
+      "t": "Love Takes Miles (Live at Carnegie Hall)",
+      "s": 253,
+      "rank": 453114
+     },
+     {
+      "t": "Drinking Age (Live at Carnegie Hall)",
+      "s": 310,
+      "rank": 455342
+     },
+     {
+      "t": "Cancer of the Skull (Live at Carnegie Hall)",
+      "s": 423,
+      "rank": 416365
+     },
+     {
+      "t": "If You Turn Back Now (Live at Carnegie Hall)",
+      "s": 337,
+      "rank": 520425
+     },
+     {
+      "t": "Nina + Field of Cops (Live at Carnegie Hall)",
+      "s": 397,
+      "rank": 378388
+     },
+     {
+      "t": "$0 (Live at Carnegie Hall)",
+      "s": 522,
+      "rank": 397553
+     },
+     {
+      "t": "Take It With You (Live at Carnegie Hall)",
+      "s": 377,
+      "rank": 410835
+     },
+     {
+      "t": "Vines (Live at Carnegie Hall)",
+      "s": 278,
+      "rank": 359066
+     }
+    ],
+    "checked": "2026-12-19",
+    "v": 2
+   },
+   "mb": {
+    "id": "f50db738-adc3-4986-928c-a2af7b9a097d",
+    "title": "Live at Carnegie Hall",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "firstRelease": "2026-10-09",
+    "genres": [],
+    "tags": [
+     [
+      "1–4 wochen",
+      1
+     ],
+     [
+      "offizielle charts",
+      1
+     ]
+    ],
+    "artist": "Cameron Winter",
+    "artistIds": [
+     "79c6b6f4-cb92-4f03-a1ef-82e7aa4eddbb"
+    ],
+    "checked": "2026-12-19",
+    "v": 2
+   },
+   "wiki": {
+    "title": "Live at Carnegie Hall (Cameron Winter album)",
+    "desc": "2026 live album by Cameron Winter and film by Paul Thomas Anderson",
+    "extract": "Live at Carnegie Hall is the first live album by the American musician Cameron Winter. The album was recorded during Winter's December 11, 2025 concert at Carnegie Hall. The album was released on October 9, 2026 by Partisan Records.",
+    "url": "https://en.wikipedia.org/wiki/Live_at_Carnegie_Hall_(Cameron_Winter_album)",
+    "image": "https://upload.wikimedia.org/wikipedia/en/d/dd/Live_at_Carnegie_Hall_-_Cameron_Winter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "checked": "2026-12-19"
+   }
   }
  },
  "artists": {
@@ -75361,7 +75518,96 @@
     ],
     "checked": "2026-12-18"
    }
+  },
+  "Cameron Winter": {
+   "deezer": {
+    "id": 71668762,
+    "name": "Cameron Winter",
+    "url": "https://www.deezer.com/artist/71668762",
+    "picture": "https://cdn-images.dzcdn.net/images/artist/80284da7bfe0aee61d2299c37a9a76f4/1000x1000-000000-80-0-0.jpg",
+    "fans": 6392,
+    "albums": 4,
+    "related": [
+     "This Is Lorelei",
+     "Black Country, New Road",
+     "Racing Mount Pleasant",
+     "Wednesday",
+     "Geese",
+     "Elias Rønnenfelt",
+     "Greg Freeman",
+     "MJ Lenderman",
+     "Hudson Freeman",
+     "mary in the junkyard",
+     "feeble little horse",
+     "Ugly (UK)",
+     "Mouseatouille",
+     "Way Dynamic",
+     "Champion Trees",
+     "Swapmeet",
+     "My New Band Believe",
+     "Friko",
+     "@",
+     "Prewn"
+    ],
+    "checked": "2026-12-19"
+   },
+   "mb": {
+    "id": "79c6b6f4-cb92-4f03-a1ef-82e7aa4eddbb",
+    "name": "Cameron Winter",
+    "type": "Person",
+    "country": "US",
+    "area": "Brooklyn",
+    "beginArea": "Brooklyn",
+    "begin": "2002-03-04",
+    "end": null,
+    "disambiguation": "frontman of NYC‐based band Geese",
+    "genres": [
+     [
+      "chamber folk",
+      1
+     ],
+     [
+      "contemporary folk",
+      1
+     ],
+     [
+      "indie folk",
+      1
+     ],
+     [
+      "singer-songwriter",
+      1
+     ]
+    ],
+    "tags": [
+     [
+      "chamber folk",
+      1
+     ],
+     [
+      "contemporary folk",
+      1
+     ],
+     [
+      "indie folk",
+      1
+     ],
+     [
+      "singer-songwriter",
+      1
+     ]
+    ],
+    "checked": "2026-12-19"
+   },
+   "wiki": {
+    "title": "Cameron Winter",
+    "desc": "American musician (born 2002)",
+    "extract": "Cameron Winter is an American musician who serves as the frontman, lead vocalist and principal songwriter for the rock band Geese, with which he has released four studio albums and three EPs since their founding in 2016. He is also known for his solo work; his debut solo album, Heavy Metal, was released in 2024.",
+    "url": "https://en.wikipedia.org/wiki/Cameron_Winter",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Cameron_Winter_with_Geese%2C_Boston_2024_%28cropped2%29.jpg/330px-Cameron_Winter_with_Geese%2C_Boston_2024_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "checked": "2026-12-19"
+   }
   }
  },
- "generated": "2026-12-19T20:57:39.327Z"
+ "generated": "2026-12-19T21:00:56.794Z"
 }
