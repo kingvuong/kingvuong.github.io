@@ -2,11 +2,16 @@
 // fix details, remove them. Changes queue up in this browser and are saved to
 // GitHub in one commit.
 import { CUBBIES, locationLabel, parseCSV, toCSV, artURL } from '../data.js';
-import { esc, h, toast, coverImg, debounce } from '../ui.js';
+import { esc, h, toast, coverImg, debounce, icon } from '../ui.js';
+import { fold2 } from '../data.js';
+import { scanBarcode, lookupBarcode, validBarcode } from '../barcode.js';
 import { jsonp } from '../audio.js';
 import {
-  pendingOps, pushOp, clearOps, undoOp, describeOps, getToken, setToken, hasToken, checkToken, saveOps, REPO,
+  pendingOps, pushOp, clearOps, undoOp, describeOps, getToken, setToken, hasToken, checkToken, saveOps, REPO, autoSaveOn, setAutoSave,
 } from '../github.js';
+
+/** What to say after a change: with auto-save on it's already on its way. */
+const savedNote = () => (hasToken() && autoSaveOn() ? '' : " Save when you're done.");
 
 // ------------------------------------------------------------------ the Edit page
 export function mount(el, app) {
@@ -14,13 +19,18 @@ export function mount(el, app) {
     const ops = pendingOps();
     el.innerHTML = `<div class="page">
       <div class="page-head"><div class="kicker">Keep it up to date</div><h1>Edit the collection</h1>
-        <p class="lede">Add records, move them between cubbies, or fix their details. Changes wait here until you save them to GitHub, which updates the live site in about a minute. Album info, thumbnails and colours for new records fill in on their own a few minutes after that.</p></div>
+        <p class="lede">${hasToken() && autoSaveOn()
+          ? 'Add records, move them between cubbies, or fix their details. Every change saves on its own and is live on the site about a minute later. Album info, thumbnails and colours for new records fill in a few minutes after that.'
+          : 'Add records, move them between cubbies, or fix their details. Changes wait here until you save them to GitHub, which updates the live site in about a minute. Album info, thumbnails and colours for new records fill in on their own a few minutes after that.'}</p></div>
 
       <div class="panels">
         <section class="panel">
           <h2>Add a record</h2>
-          <p class="sub">Search Apple Music to fill in the name and cover, or type it in yourself.</p>
-          <button class="btn primary" data-add>Add a record</button>
+          <p class="sub">Scan the barcode with your phone's camera, search Apple Music, or type it in yourself.</p>
+          <div class="modal-actions" style="justify-content:flex-start;margin-top:0">
+            <button class="btn primary" data-scan-add>${icon('scan-barcode', 18)}Scan a barcode</button>
+            <button class="btn" data-add>${icon('plus', 18)}Add by name</button>
+          </div>
         </section>
         <section class="panel">
           <h2>Move or fix a record</h2>
@@ -44,6 +54,9 @@ export function mount(el, app) {
       <section class="panel">
         <h2>GitHub connection</h2>
         ${hasToken() ? `<p class="ok" data-tokstate>Connected. Checking…</p>
+          <label class="switch" style="margin-top:14px"><input type="checkbox" data-autosave ${autoSaveOn() ? 'checked' : ''}> Save each change automatically</label>
+          <p class="note">${autoSaveOn() ? 'Adds, moves and edits go live on their own, about a minute after you make them.' : 'Changes wait in this browser until you press Save.'}</p>
+          <p class="note">Tip: add this site to your home screen (Share, then Add to Home Screen) to open it like an app, with the + button always in reach.</p>
           <div class="modal-actions" style="justify-content:flex-start"><button class="btn ghost" data-forget>Disconnect this browser</button></div>`
         : `<p class="sub">Saving needs a GitHub token that can write to this site's repository. It is stored only in this browser.</p>
           <ol class="steps">
@@ -66,6 +79,7 @@ export function mount(el, app) {
   el.addEventListener('click', async (e) => {
     const t = e.target;
     if (t.closest('[data-add]')) openAdd(app);
+    else if (t.closest('[data-scan-add]')) openAdd(app, { scan: true });
     else if (t.closest('[data-find]')) app.openSearch();
     else if (t.closest('[data-undo]')) undoOp();
     else if (t.closest('[data-discard]')) {
@@ -88,6 +102,9 @@ export function mount(el, app) {
         toast('Saved to GitHub. The live site updates in about a minute.', 6000);
       } catch (err) { status.textContent = `Couldn't save: ${err.message}`; b.disabled = false; }
     }
+  });
+  el.addEventListener('change', (e) => {
+    if (e.target.matches('[data-autosave]')) { setAutoSave(e.target.checked); render(); if (e.target.checked) app.saveNow?.(); }
   });
   render();
   const cleanup = () => {};
@@ -176,10 +193,15 @@ function coverDrop(root, onImage) {
 }
 
 // ------------------------------------------------------------------ add
-export function openAdd(app) {
+export function openAdd(app, { scan = false } = {}) {
   const { el, close } = modal(`
     <h2>Add a record</h2>
-    <p class="note">Search, pick the match, check the details, choose where it lives.</p>
+    <p class="note">Scan the barcode or search, check the details, choose where it lives.</p>
+    <div class="scan-row">
+      <button type="button" class="btn primary" data-scan>${icon('scan-barcode', 18)}Scan barcode</button>
+      <label class="field"><span class="sr-only">Barcode number</span><input data-barcode inputmode="numeric" autocomplete="off" placeholder="Or type the barcode number"></label>
+    </div>
+    <div data-found></div>
     <label class="field"><span>Search Apple Music</span><input type="search" data-q placeholder="Artist and album" autocomplete="off"></label>
     <div class="picker" data-results></div>
     <div class="row"><label class="field"><span>Artist</span><input data-artist required></label>
@@ -226,6 +248,48 @@ export function openAdd(app) {
     catch { image = null; toast("Couldn't grab that cover automatically. Drop an image in instead.", 6000); }
   });
 
+  // ---- barcode
+  const found = $('[data-found]');
+  const runSearch = (q) => { const i = $('[data-q]'); i.value = q; i.dispatchEvent(new Event('input')); };
+  async function useBarcode(raw) {
+    const code = String(raw || '').replace(/\D/g, '');
+    if (code.length < 8) return toast('That barcode looks too short.');
+    $('[data-barcode]').value = code;
+    found.innerHTML = `<div class="found"><span class="spin" aria-hidden="true"></span><div>Looking up ${esc(code)}…</div></div>`;
+    let hit = null;
+    try { hit = await lookupBarcode(code); } catch { /* treated as not found */ }
+    if (!el.isConnected) return;
+    if (!hit) {
+      found.innerHTML = `<div class="found miss">${icon('circle-alert', 18)}<div><b>No match for ${esc(code)}</b><span>Some older or limited pressings aren't listed. Search by name below instead.</span></div></div>`;
+      $('[data-q]').focus();
+      return;
+    }
+    $('[data-artist]').value = hit.artist;
+    $('[data-album]').value = hit.album;
+    updateSp();
+    const same = (a, b) => fold2(a).replace(/[^a-z0-9]/g, '') === fold2(b).replace(/[^a-z0-9]/g, '');
+    const owned = app.model.records.filter((r) => same(r.artist, hit.artist) && (same(r.album, hit.album) || fold2(hit.album).includes(fold2(r.album))));
+    found.innerHTML = `<div class="found${owned.length ? ' owned' : ''}">${icon(owned.length ? 'circle-alert' : 'check', 18)}<div>
+      <b>${esc(hit.album)}</b><span>${esc(hit.artist)}${hit.year ? ` · ${esc(hit.year)}` : ''}${hit.format ? ` · ${esc(hit.format)}` : ''} · found on ${esc(hit.sources.join(', '))}</span>
+      ${owned.length ? `<span class="own">You already have this: ${owned.map((r) => `<a href="#/record/${esc(r.id)}" data-cancel>${esc(locationLabel(r.location).toLowerCase())}</a>`).join(', ')}. Add it again only if it's a second copy.</span>` : ''}
+    </div></div>`;
+    // Cover: the first one that loads. Search results below offer others.
+    image = null;
+    for (const url of hit.covers) {
+      try { image = await toJpegBase64(url); setPreview(url); break; } catch { /* next */ }
+    }
+    runSearch(`${hit.artist} ${hit.album}`);
+    if (!image) toast('Pick a cover from the search results, or add a photo.', 5000);
+  }
+  $('[data-barcode]').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); useBarcode(e.target.value); } });
+  $('[data-barcode]').addEventListener('input', debounce((e) => { const v = e.target.value.replace(/\D/g, ''); if (validBarcode(v)) useBarcode(v); }, 600));
+  const startScan = async () => {
+    const code = await scanBarcode();
+    if (code) useBarcode(code);
+  };
+  $('[data-scan]').addEventListener('click', startScan);
+  if (scan) startScan();
+
   $('[data-ok]').addEventListener('click', () => {
     const Artist = $('[data-artist]').value.trim(), Album = $('[data-album]').value.trim();
     const Location = getLoc();
@@ -240,7 +304,7 @@ export function openAdd(app) {
       pushOp({ t: 'add', row: { Artist, Album, Location, Art, Spotify }, image });
     } catch (err) { return toast(err.message, 6000); }
     close();
-    toast(`Added ${Album}. Save when you're done.`);
+    toast(`Added ${Album}.${savedNote()}`);
   });
 }
 
@@ -271,7 +335,7 @@ export function openEditor(app, rec) {
     pushOp({ t: 'delete', key: rec.key, copy: rec.copy });
     close();
     app.closeDrawer?.();
-    toast(`Removed ${rec.album}. Save when you're done.`);
+    toast(`Removed ${rec.album}.${savedNote()}`);
   });
   $('[data-ok]').addEventListener('click', () => {
     const row = {};
@@ -294,6 +358,6 @@ export function openEditor(app, rec) {
     close();
     // the record's id changes if its name changed; follow it
     if (row.Artist || row.Album) app.closeDrawer?.();
-    toast(onlyMove ? `Moved to ${locationLabel(Location).toLowerCase()}. Save when you're done.` : 'Changed. Save when you\'re done.');
+    toast(onlyMove ? `Moved to ${locationLabel(Location).toLowerCase()}.${savedNote()}` : `Changed.${savedNote()}`);
   });
 }

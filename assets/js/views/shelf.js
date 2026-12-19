@@ -6,7 +6,7 @@ import { RoomEnvironment } from 'three';
 import { SEVEN_INCH_CUBBIES, FAMILY, fmtDuration, artURL } from '../data.js';
 import { esc, playButton, wirePlayButtons, toast, icon, tintStyle, tintOf, setAmbient } from '../ui.js';
 import { play, stop, onAudio, onProgress, state as audioState } from '../audio.js';
-import { pushOp, pendingOps } from '../github.js';
+import { pushOp, pendingOps, hasToken, autoSaveOn } from '../github.js';
 
 // ---- real-world sizes in centimetres (KALLAX 147 x 77 x 39, underframe adds 17)
 const W = 147, H = 77, D = 39, T = 3.9, t = 1.6, CUBE = 33.5, LEGS = 17;
@@ -529,7 +529,7 @@ export async function createShelf(root, app) {
     if (!b || b.classList.contains('here')) return;
     const rec = model.byId.get(card.dataset.rec);
     pushOp({ t: 'move', key: rec.key, copy: rec.copy, to: b.dataset.move });
-    toast(`Moved ${rec.album} to cubby ${b.dataset.move}. Save when you're done.`);
+    toast(`Moved ${rec.album} to cubby ${b.dataset.move}.${hasToken() && autoSaveOn() ? '' : " Save when you're done."}`);
   });
 
   $('[data-prev]').onclick = () => select(view.index - 1);

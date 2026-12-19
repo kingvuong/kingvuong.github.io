@@ -1,13 +1,15 @@
 // Saving edits back to the repository through the GitHub API.
 //
 // Edits are kept as a list of small operations (add, move, edit, delete) in this
-// browser until you press Save. Saving reads the latest spreadsheet from GitHub,
+// browser until they are saved: automatically a moment after each change when
+// auto-save is on (the default once a token is connected), or when you press Save. Saving reads the latest spreadsheet from GitHub,
 // replays the operations on it, and commits the spreadsheet plus any new cover
 // images in one commit. Replaying (rather than overwriting) means a save never
 // undoes a change made somewhere else in the meantime.
 
 const LS_TOKEN = 'rc.githubToken';
 const LS_OPS = 'rc.pendingOps';
+const LS_AUTO = 'rc.autoSave';
 export const REPO = { owner: 'kingvuong', repo: 'kingvuong.github.io', branch: 'main', csv: '_data/collection.csv' };
 
 const listeners = new Set();
@@ -26,6 +28,8 @@ export function pushOp(op) {
   try { setOps([...pendingOps(), { ...op, at: Date.now() }]); }
   catch (e) { throw new Error('This browser ran out of room for unsaved changes. Save what you have first.'); }
 }
+export const autoSaveOn = () => localStorage.getItem(LS_AUTO) !== 'off';
+export function setAutoSave(on) { localStorage.setItem(LS_AUTO, on ? 'on' : 'off'); emit(); }
 export function undoOp() { const ops = pendingOps(); ops.pop(); setOps(ops); }
 export function clearOps() { setOps([]); }
 
@@ -141,8 +145,9 @@ export async function saveOps(parseCSV, toCSV, onStep = () => {}) {
       if (e.status === 422 && attempt < 2) continue; // someone pushed in between; replay on the new head
       throw e;
     }
-    clearOps();
-    return { commit, csv: text };
+    // Only drop what was saved: changes made while saving stay queued.
+    setOps(pendingOps().slice(ops.length));
+    return { commit, csv: text, saved: ops.length };
   }
 }
 

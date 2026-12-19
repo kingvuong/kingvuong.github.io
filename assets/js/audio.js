@@ -78,9 +78,9 @@ export async function play(rec, track = rec.soundbite) {
   loading = true;
   emit();
   let src = track.p;
-  if (src.startsWith('deezer:')) {
-    const [, id, i] = src.split(':');
-    src = await deezerPreview(id, +i).catch(() => null);
+  if (src.startsWith('deezer:') || src.startsWith('deezertrack:')) {
+    const [kind, id, i] = src.split(':');
+    src = await (kind === 'deezer' ? deezerPreview(id, +i) : jsonp(`https://api.deezer.com/track/${id}?output=jsonp`).then((t) => t?.preview || null)).catch(() => null);
     if (!src) { current = null; loading = false; emit(); return false; }
     if (current?.track !== track) return true;
   }
@@ -115,7 +115,8 @@ export function mountPlayerBar(el, go) {
   const bar = $('.pb-progress span');
   $('.pb-toggle').onclick = () => (audio.paused ? audio.play() : audio.pause());
   $('.pb-close').onclick = stop;
-  $('.pb-cover').onclick = () => current && go(`#/record/${current.rec.id}`);
+  // Previews of records that aren't on the shelf (Discover) open where they came from.
+  $('.pb-cover').onclick = () => current && (current.rec.external ? window.open(current.rec.external, '_blank', 'noopener') : go(`#/record/${current.rec.id}`));
   let shownRec = null, shownTrack = null;
   onAudio((s) => {
     el.classList.toggle('show', !!s.rec);

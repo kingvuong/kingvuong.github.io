@@ -7,7 +7,9 @@ An interactive browser for my vinyl collection, live at https://kingvuong.github
 - **Artists** and **Genres**: bios, related artists already on the shelf, ones that aren't yet, genre families and tags.
 - **Connections**: a map of artists or albums linked by shared genres and Deezer's related artists.
 - **Stats**: how the collection grew, genres, release years, cubby contents, mainstream vs deep cuts, countries, labels, covers by colour.
-- **Edit**: add, move, fix or remove records from the site; changes are saved to this repository.
+- **Discover**: something from the shelf to put on now (surprise me, more like what you've opened lately, or dusty corners, by mood and length), new and upcoming releases from artists on the shelf, and artists to check out next with a preview.
+- **Edit**: add (scan the barcode with the phone camera, search, or type it), move, fix or remove records from the site. With a GitHub token connected, each change saves to this repository on its own and is live about a minute later.
+- **On a phone**: add the site to the home screen to open it like an app; the + button adds a record.
 
 There is no build step. It's plain HTML, CSS and JavaScript (three.js for the shelf, d3 for charts, both in `assets/vendor/`).
 
@@ -20,6 +22,7 @@ There is no build step. It's plain HTML, CSS and JavaScript (three.js for the sh
 | `assets/thumbs/` | Small webp copies, made automatically. |
 | `data/enriched.json` | Album info looked up automatically: year, genres, tracks with 30-second previews, label, length, popularity, Wikipedia summaries, cover colours, date added. Don't edit by hand. |
 | `data/overrides.json` | Fixes for wrong matches (see below). |
+| `data/discover.json` | New releases from shelf artists and artists to check out, for Discover. Made weekly by `scripts/discover.mjs` (the "Find new music" GitHub Action); don't edit by hand. |
 | `scripts/` | The scripts that make thumbnails and look up album info. |
 | `.github/workflows/enrich.yml` | Runs those scripts whenever the collection changes on main. |
 | `.github/workflows/deploy.yml` | Publishes the site whenever main changes, and after new album info is committed. Needs **Settings → Pages → Source: GitHub Actions**. |
@@ -28,7 +31,7 @@ Cubbies are numbered like `assets/img/legend.png`: 1-4 across the top row, 5-8 a
 
 ## Adding a record
 
-**From the site:** open **Edit**, connect a GitHub token once (the page walks through it), then **Add a record**. Search fills in the name and cover. Pick a cubby and save.
+**From the site:** open **Edit**, connect a GitHub token once (the page walks through it), then **Scan a barcode** or **Add by name**. The barcode is looked up on MusicBrainz, Apple Music and Deezer, which fills in the name and cover and warns if you already own it. Pick a cubby and it saves on its own (turn that off on the Edit page to save by hand).
 
 **By hand:** add a row to `_data/collection.csv`, put the cover in `assets/img/`, push. Either way, the "Fill in album info" GitHub Action looks the new record up a few minutes later and commits the results.
 

@@ -1,7 +1,8 @@
 import { loadCollection, loadAlbumInfo, buildModel, fold2, locationLabel, parseCSV, toCSV, artURL } from './data.js';
-import { mountPlayerBar, onAudio } from './audio.js';
+import { mountPlayerBar, onAudio, onProgress, state as audioState } from './audio.js';
 import { esc, coverImg, toast, icon, transition, loadD3, setAmbient } from './ui.js';
-import { pendingOps, onOpsChange, saveOps, hasToken, undoOp } from './github.js';
+import { markSeen } from './seen.js';
+import { pendingOps, onOpsChange, saveOps, hasToken, undoOp, autoSaveOn, applyOps as applyOpsLocal } from './github.js';
 
 const app = {
   model: null,
@@ -20,6 +21,7 @@ const views = {
   connections: () => import('./views/connections.js'),
   stats: () => import('./views/stats.js'),
   edit: () => import('./views/edit.js'),
+  discover: () => import('./views/discover.js'),
 };
 const needsD3 = new Set(['stats', 'connections']);
 
@@ -49,6 +51,13 @@ async function route(force = false) {
     const pool = app.model.records;
     const rec = pool[Math.floor(Math.random() * pool.length)];
     location.replace(/^[1-8]$/.test(rec.location) ? `#/shelf/${rec.location}/${rec.id}` : `#/record/${rec.id}`);
+    return;
+  }
+  if (r.name === 'add') {
+    // Home-screen shortcut and the + button: the Edit page with Add open.
+    location.replace('#/edit');
+    const { openAdd } = await import('./views/edit.js');
+    openAdd(app, { scan: r.params.has('scan') });
     return;
   }
   if (r.name === 'record') {
@@ -170,6 +179,7 @@ async function openDrawer(id) {
   } else render();
   panel.focus({ preventScroll: true });
   document.title = `${rec.album} · ${rec.artist}`;
+  markSeen(rec.id);
 }
 
 function closeDrawer(navigate = true) {
@@ -273,40 +283,107 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
 });
 
-// ------------------------------------------------------------------ unsaved edits bar
+// ------------------------------------------------------------------ saving edits
+// With a token connected and auto-save on (the default), every add, move or
+// edit is committed a moment after it's made; the deploy workflow then puts it
+// on the live site. Without one, changes wait here until saved by hand.
 const pendingBar = document.getElementById('pendingBar');
+let saving = false;
+let saveTimer = 0;
+let saveError = '';
+const autoSaving = () => hasToken() && autoSaveOn();
+
 function renderPending() {
   const ops = pendingOps();
-  pendingBar.hidden = !ops.length;
-  document.body.classList.toggle('has-pending', !!ops.length);
-  if (!ops.length) return;
-  pendingBar.innerHTML = `<span class="pb-count"><b>${ops.length}</b> unsaved change${ops.length > 1 ? 's' : ''}</span>
+  const show = ops.length || saving;
+  pendingBar.hidden = !show;
+  document.body.classList.toggle('has-pending', !!show);
+  document.body.classList.toggle('editor', hasToken());
+  pendingBar.classList.toggle('auto', autoSaving() && !saveError);
+  if (!show) return;
+  if (autoSaving() && !saveError) {
+    pendingBar.innerHTML = `<span class="pb-count"><span class="spin" aria-hidden="true"></span>Saving ${ops.length > 1 ? `${ops.length} changes` : 'your change'}…</span>
+      ${saving ? '' : `<button class="btn ghost small" data-undo>${icon('undo-2', 15)}Undo</button>`}`;
+    return;
+  }
+  pendingBar.innerHTML = `<span class="pb-count">${saveError ? `<span class="warn">${esc(saveError)}</span>` : `<b>${ops.length}</b> unsaved change${ops.length > 1 ? 's' : ''}`}</span>
     <button class="btn ghost small" data-undo>${icon('undo-2', 15)}Undo</button>
     <a class="btn ghost small" href="#/edit">Review</a>
-    <button class="btn small primary" data-save>${hasToken() ? 'Save to GitHub' : 'Connect GitHub to save'}</button>`;
+    <button class="btn small primary" data-save>${hasToken() ? (saveError ? 'Try again' : 'Save to GitHub') : 'Connect GitHub to save'}</button>`;
 }
+
+async function saveNow() {
+  if (saving || !hasToken() || !pendingOps().length) return;
+  clearTimeout(saveTimer);
+  saving = true;
+  saveError = '';
+  renderPending();
+  try {
+    const res = await saveOps(parseCSV, toCSV, () => {});
+    saving = false;
+    if (res) {
+      toast(`Saved. It'll be live on the site in about a minute.`, 5000);
+      watchLive(res.csv);
+      const p = parseCSV(res.csv);
+      const enriched = await loadAlbumInfo();
+      app.model = buildModel(applyPending(p.rows), enriched, p.head);
+      app.version++;
+      route(true);
+    }
+  } catch (err) {
+    saving = false;
+    saveError = navigator.onLine === false ? "You're offline. Changes will save when you're back." : `Couldn't save: ${err.message}`;
+  }
+  renderPending();
+  if (pendingOps().length && autoSaving() && !saveError) scheduleSave();
+}
+const applyPending = (rows) => applyOpsLocal(rows, pendingOps());
+function scheduleSave(ms = 1500) {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, ms);
+}
+window.addEventListener('online', () => { if (saveError && autoSaving()) { saveError = ''; saveNow(); } });
+
+// Tell the person when the deployed site has caught up with what they saved.
+let liveWatch = 0;
+function watchLive(csv) {
+  const want = csv.replace(/^\uFEFF/, '').trim();
+  const started = Date.now();
+  const id = ++liveWatch;
+  const check = async () => {
+    if (id !== liveWatch || Date.now() - started > 6 * 60e3) return;
+    try {
+      const live = await fetch(`/_data/collection.csv?live=${Date.now()}`, { cache: 'no-store' }).then((r) => r.text());
+      if (live.replace(/^\uFEFF/, '').trim() === want) { toast('Your change is live on the site.', 4000); return; }
+    } catch { /* keep trying */ }
+    setTimeout(check, 15000);
+  };
+  setTimeout(check, 30000);
+}
+
 pendingBar.addEventListener('click', async (e) => {
-  if (e.target.closest('[data-undo]')) { undoOp(); return; }
+  if (e.target.closest('[data-undo]')) { clearTimeout(saveTimer); undoOp(); return; }
   if (!e.target.closest('[data-save]')) return;
   if (!hasToken()) return app.go('#/edit');
-  const btn = e.target.closest('[data-save]');
-  btn.disabled = true;
-  try {
-    const res = await saveOps(parseCSV, toCSV, (s) => (btn.textContent = s + '…'));
-    toast('Saved. The live site updates in about a minute, and album info for new records fills in a few minutes after that.', 7000);
-    if (res) { const p = parseCSV(res.csv); const enriched = await loadAlbumInfo(); app.model = buildModel(p.rows, enriched, p.head); app.version++; route(true); }
-  } catch (err) {
-    toast(`Couldn't save: ${err.message}`, 8000);
-    btn.disabled = false;
-    renderPending();
-  }
+  saveError = '';
+  saveNow();
 });
-onOpsChange(async () => { renderPending(); await app.reload(); });
+onOpsChange(async (ops) => {
+  if (ops.length && autoSaving() && !saving) scheduleSave();
+  renderPending();
+  if (!saving) await app.reload();
+});
+app.saveNow = saveNow;
 
 // ------------------------------------------------------------------ start
 mountPlayerBar(document.getElementById('playerBar'), app.go);
 // Whatever is playing tints the page, unless a record is open in front of it.
-onAudio((s) => { if (s.rec && s.playing && !drawer.classList.contains('open')) setAmbient(s.rec); });
+// A soundbite listened to for a while counts as interest (flipping past one doesn't).
+let lastHeard = null;
+onProgress((p, t) => { const s = audioState(); if (t > 12 && s.rec && s.rec.id !== lastHeard) { lastHeard = s.rec.id; markSeen(s.rec.id); } });
+onAudio((s) => {
+  if (s.rec && s.playing && !drawer.classList.contains('open')) setAmbient(s.rec);
+});
 window.addEventListener('hashchange', () => route());
 (async () => {
   try {
