@@ -66,6 +66,10 @@ const owns = (artist, title) => (ownedBy.get(artist) || []).some((a) => similari
 // every year) would drown out everyone else.
 const SKIP_ARTIST = /^(various( artists)?|soundtrack|original soundtrack)$/i;
 const tooBig = (a) => (a?.deezer?.albums || 0) > 400;
+// Composers (Vivaldi, Beethoven): anything "new" is a re-recording or a reissue.
+const longGone = (a) => a?.mb?.type === 'Person' && a.mb.end && a.mb.end < '1950';
+/** Singles that are another take of an old song rather than new music. */
+const VARIANT = /\b(alternate|version|live|demo|remix|edit|mix|acoustic|session|remaster(ed)?|rough)\b/i;
 
 /** Edition notes that make the same record look new: deluxe, anniversary, live at... */
 const REISSUE = /\b(deluxe|anniversary|remaster(ed)?|expanded|edition|reissue|instrumentals?|a cappella|acapella|sped up|slowed)\b/i;
@@ -117,7 +121,7 @@ async function findNews() {
   const news = [];
   const artists = Object.entries(db.artists || {}).filter(([name]) => ownedBy.has(name));
   for (const [i, [name, a]] of artists.entries()) {
-    if (SKIP_ARTIST.test(name) || tooBig(a)) continue;
+    if (SKIP_ARTIST.test(name) || tooBig(a) || longGone(a)) continue;
     const dz = a.deezer?.id ? await deezerReleases(name, a.deezer.id) : [];
     const mb = a.mb?.id ? await mbReleases(name, a.mb.id) : [];
     // One entry per record: Deezer's (it has a cover and a link to listen),
@@ -137,7 +141,7 @@ async function findNews() {
     }
     for (const x of byTitle.values()) {
       x.upcoming = x.date > today;
-      if (REISSUE.test(x.title) && !x.upcoming) x.reissue = true;
+      if (!x.upcoming && (REISSUE.test(x.title) || (x.type !== 'album' && VARIANT.test(x.title)))) x.reissue = true;
       news.push(x);
     }
     if ((i + 1) % 20 === 0) log(`  news: ${i + 1} of ${artists.length} artists`);

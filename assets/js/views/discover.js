@@ -18,8 +18,8 @@ const LENGTHS = [
   { id: 'long', label: 'A long one', ok: (s) => s && s > 70 * 60 },
 ];
 const NEWS_FILTERS = [
-  { id: 'all', label: 'Everything', ok: (x) => !x.reissue },
   { id: 'albums', label: 'Albums & EPs', ok: (x) => !x.reissue && (x.type === 'album' || x.type === 'ep') },
+  { id: 'all', label: 'With singles', ok: (x) => !x.reissue },
   { id: 'soon', label: 'Coming soon', ok: (x) => x.upcoming },
 ];
 
@@ -63,7 +63,7 @@ async function loadDiscover() {
 
 export function mount(el, app) {
   const m = app.model;
-  const state = { mode: 'surprise', length: 'any', family: 'all', news: 'all', newsAll: false, picks: [] };
+  const state = { mode: 'surprise', length: 'any', family: 'all', news: 'albums', newsAll: false, picks: [] };
   // One copy of each album (duplicates share a key) that's actually on the shelf.
   const shelf = m.records.filter((r, i, all) => all.findIndex((x) => x.key === r.key) === i);
   const families = FAMILIES.filter((f) => shelf.some((r) => r.family === f.id));
