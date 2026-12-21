@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-19",
- "since": "2025-12-19",
+ "generated": "2026-12-21",
+ "since": "2025-12-21",
  "news": [
   {
    "artist": "Beabadobee",
@@ -322,16 +322,6 @@
    "upcoming": false
   },
   {
-   "artist": "The Weeknd",
-   "title": "Hong Kong",
-   "type": "single",
-   "date": "2026-10-31",
-   "cover": "https://coverartarchive.org/release-group/b109222a-f012-426f-8d2e-7b31e2f35ce6/front-250",
-   "url": "https://musicbrainz.org/release-group/b109222a-f012-426f-8d2e-7b31e2f35ce6",
-   "mb": "b109222a-f012-426f-8d2e-7b31e2f35ce6",
-   "upcoming": false
-  },
-  {
    "artist": "Mae",
    "title": "messy comme lola",
    "type": "single",
@@ -542,7 +532,6 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/b8031dfb33743c4d2724e21d3023ba4d/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/1030492132",
    "deezer": 1030492132,
-   "mb": "25b19d3b-fc81-4391-b91a-8a58c975c688",
    "upcoming": false
   },
   {
@@ -1021,16 +1010,6 @@
    "url": "https://www.deezer.com/album/1052875262",
    "deezer": 1052875262,
    "mb": "39029ddb-c3dd-4228-8d1a-6081266febaf",
-   "upcoming": false
-  },
-  {
-   "artist": "The Tallest Man on Earth",
-   "title": "Deliver Me from Trying",
-   "type": "single",
-   "date": "2026-08-11",
-   "cover": "https://coverartarchive.org/release-group/8f3452a6-4713-4568-ae97-712949dfa15b/front-250",
-   "url": "https://musicbrainz.org/release-group/8f3452a6-4713-4568-ae97-712949dfa15b",
-   "mb": "8f3452a6-4713-4568-ae97-712949dfa15b",
    "upcoming": false
   },
   {
@@ -1562,7 +1541,6 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/1521ff423a8472845f1d957005020ddc/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/973164131",
    "deezer": 973164131,
-   "mb": "a09ff5d9-48c9-4d73-82db-95206a3ab093",
    "upcoming": false
   },
   {
@@ -2583,7 +2561,6 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/459d182d9ace360f02fe9cadb8a39545/500x500-000000-80-0-0.jpg",
    "url": "https://www.deezer.com/album/903123412",
    "deezer": 903123412,
-   "mb": "c0420634-f27d-4d43-a07d-a8d6dafc83a4",
    "upcoming": false
   },
   {
@@ -2786,17 +2763,6 @@
    "url": "https://musicbrainz.org/release-group/5270e446-ad88-48d3-b0bb-80236a84b1e4",
    "mb": "5270e446-ad88-48d3-b0bb-80236a84b1e4",
    "upcoming": false
-  },
-  {
-   "artist": "Anderson .Paak",
-   "title": "TOO BAD – Alan Walker Remix",
-   "type": "single",
-   "date": "2025-12-20",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/1a6c39be1e727a6fc391b8161d282a0d/500x500-000000-80-0-0.jpg",
-   "url": "https://www.deezer.com/album/879960152",
-   "deezer": 879960152,
-   "upcoming": false,
-   "reissue": true
   }
  ],
  "recs": [
@@ -2805,7 +2771,7 @@
    "deezer": 393596,
    "url": "https://www.deezer.com/artist/393596",
    "picture": "https://cdn-images.dzcdn.net/images/artist/3619274990a560b75a71e68b11249945/500x500-000000-80-0-0.jpg",
-   "fans": 64928,
+   "fans": 64953,
    "because": [
     "Angel Olsen",
     "Arcade Fire",
@@ -2816,10 +2782,10 @@
    ],
    "score": 13.4,
    "start": {
-    "title": "Remind Me Tomorrow",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/36c31d3fb48ae8eb169924925c53ed99/500x500-000000-80-0-0.jpg",
-    "url": "https://www.deezer.com/album/81605582",
-    "deezer": 81605582
+    "title": "Are We There",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/b67de2d74bc0d16ebea93f33633b36ba/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/7779881",
+    "deezer": 7779881
    },
    "tracks": [
     {
@@ -2844,7 +2810,7 @@
    "deezer": 9829340,
    "url": "https://www.deezer.com/artist/9829340",
    "picture": "https://cdn-images.dzcdn.net/images/artist/78df44195e9c4927ee83caa0eb2adb18/500x500-000000-80-0-0.jpg",
-   "fans": 75211,
+   "fans": 75252,
    "because": [
     "Angel Olsen",
     "Black Country, New Road",
@@ -2883,7 +2849,7 @@
    "deezer": 1578,
    "url": "https://www.deezer.com/artist/1578",
    "picture": "https://cdn-images.dzcdn.net/images/artist/d68e8921c189fb0b7d724552eaa215a3/500x500-000000-80-0-0.jpg",
-   "fans": 342068,
+   "fans": 342116,
    "because": [
     "Arcade Fire",
     "Bright Eyes",
@@ -2906,14 +2872,14 @@
      "album": "I Need My Girl"
     },
     {
-     "id": 1095168972,
-     "t": "Pink Rabbits",
+     "id": 1095168862,
+     "t": "I Should Live in Salt",
      "album": "Trouble Will Find Me"
     },
     {
-     "id": 66539282,
-     "t": "Fake Empire",
-     "album": "Boxer"
+     "id": 1095168882,
+     "t": "Don't Swallow the Cap",
+     "album": "Trouble Will Find Me"
     }
    ]
   },
@@ -2922,7 +2888,7 @@
    "deezer": 632926,
    "url": "https://www.deezer.com/artist/632926",
    "picture": "https://cdn-images.dzcdn.net/images/artist/d868d87e47d0597e6ba36d49eadec848/500x500-000000-80-0-0.jpg",
-   "fans": 1298172,
+   "fans": 1298480,
    "because": [
     "Anderson .Paak",
     "Brockhampton",
@@ -2961,7 +2927,7 @@
    "deezer": 887535,
    "url": "https://www.deezer.com/artist/887535",
    "picture": "https://cdn-images.dzcdn.net/images/artist/6332ef7b8f1f939b5acf23e5d4967d1a/500x500-000000-80-0-0.jpg",
-   "fans": 130576,
+   "fans": 130609,
    "because": [
     "Arcade Fire",
     "Bright Eyes",
@@ -2979,19 +2945,19 @@
    },
    "tracks": [
     {
-     "id": 86836347,
-     "t": "Piazza, New York Catcher",
-     "album": "Dear Catastrophe Waitress"
-    },
-    {
-     "id": 105281636,
-     "t": "Another Sunny Day",
-     "album": "The Life Pursuit"
-    },
-    {
      "id": 2639784,
      "t": "The Boy with the Arab Strap",
      "album": "The Boy With The Arab Strap"
+    },
+    {
+     "id": 86836345,
+     "t": "If She Wants Me",
+     "album": "Dear Catastrophe Waitress"
+    },
+    {
+     "id": 86836347,
+     "t": "Piazza, New York Catcher",
+     "album": "Dear Catastrophe Waitress"
     }
    ]
   },
@@ -3000,7 +2966,7 @@
    "deezer": 743,
    "url": "https://www.deezer.com/artist/743",
    "picture": "https://cdn-images.dzcdn.net/images/artist/e1fe5cc77138cba2bff3a26efeb8f5c6/500x500-000000-80-0-0.jpg",
-   "fans": 1514400,
+   "fans": 1514612,
    "because": [
     "Arcade Fire",
     "Gorillaz",
@@ -3028,9 +2994,9 @@
      "album": "Blur: The Best Of"
     },
     {
-     "id": 44134601,
-     "t": "Girls & Boys",
-     "album": "Parklife"
+     "id": 44133761,
+     "t": "Beetlebum",
+     "album": "Blur"
     }
    ]
   },
@@ -3039,7 +3005,7 @@
    "deezer": 467549,
    "url": "https://www.deezer.com/artist/467549",
    "picture": "https://cdn-images.dzcdn.net/images/artist/23ee42155c415d44c7ad0d97ff6b9628/500x500-000000-80-0-0.jpg",
-   "fans": 33551,
+   "fans": 33566,
    "because": [
     "Angel Olsen",
     "Beach House",
@@ -3050,10 +3016,10 @@
    ],
    "score": 7.9,
    "start": {
-    "title": "Set My Heart On Fire Immediately",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/54700ef348afad721deb62655c65e953/500x500-000000-80-0-0.jpg",
-    "url": "https://www.deezer.com/album/147133422",
-    "deezer": 147133422
+    "title": "No Shape",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/2bf24a7a677f80e53bb730587b59507e/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/40698361",
+    "deezer": 40698361
    },
    "tracks": [
     {
@@ -3078,7 +3044,7 @@
    "deezer": 5515551,
    "url": "https://www.deezer.com/artist/5515551",
    "picture": "https://cdn-images.dzcdn.net/images/artist/a51fe56bcc6ffd85ac0ffd8585b966d4/500x500-000000-80-0-0.jpg",
-   "fans": 70090,
+   "fans": 70185,
    "because": [
     "Anderson .Paak",
     "Brockhampton",
@@ -3096,18 +3062,18 @@
    },
    "tracks": [
     {
+     "id": 1387594902,
+     "t": "Headshots (4r da Locals)",
+     "album": "Headshots (4r Da Locals)"
+    },
+    {
+     "id": 74791100,
+     "t": "West Savannah (feat. SZA)",
+     "album": "Cilvia Demo"
+    },
+    {
      "id": 3990948881,
      "t": "BOY IN RED",
-     "album": "IT'S BEEN AWFUL"
-    },
-    {
-     "id": 797676502,
-     "t": "Wat's Wrong (feat. Zacari & Kendrick Lamar)",
-     "album": "The Sun's Tirade"
-    },
-    {
-     "id": 3990948871,
-     "t": "SAME SH!T",
      "album": "IT'S BEEN AWFUL"
     }
    ]
@@ -3117,7 +3083,7 @@
    "deezer": 652,
    "url": "https://www.deezer.com/artist/652",
    "picture": "https://cdn-images.dzcdn.net/images/artist/521844a11b4e92f9ace7a6374c68ae7e/500x500-000000-80-0-0.jpg",
-   "fans": 1114127,
+   "fans": 1114295,
    "because": [
     "Jeff Buckley",
     "Queens of the Stone Age",
@@ -3139,13 +3105,13 @@
      "album": "Death to the Pixies"
     },
     {
-     "id": 945389,
-     "t": "Here Comes Your Man",
+     "id": 945411,
+     "t": "Hey",
      "album": "Doolittle"
     },
     {
-     "id": 945411,
-     "t": "Hey",
+     "id": 945389,
+     "t": "Here Comes Your Man",
      "album": "Doolittle"
     }
    ]
@@ -3155,7 +3121,7 @@
    "deezer": 2066,
    "url": "https://www.deezer.com/artist/2066",
    "picture": "https://cdn-images.dzcdn.net/images/artist/e563281b9b2f526f1b19052571ddf033/500x500-000000-80-0-0.jpg",
-   "fans": 40106,
+   "fans": 40121,
    "because": [
     "Arcade Fire",
     "Bright Eyes",
@@ -3178,14 +3144,14 @@
      "album": "Evil Urges"
     },
     {
+     "id": 136606414,
+     "t": "Xmas Curtain",
+     "album": "Does Xmas Fiasco Style"
+    },
+    {
      "id": 98698028,
      "t": "Thin Line",
      "album": "The Waterfall"
-    },
-    {
-     "id": 82153266,
-     "t": "Dondante",
-     "album": "Z"
     }
    ]
   },
@@ -3194,7 +3160,7 @@
    "deezer": 8409650,
    "url": "https://www.deezer.com/artist/8409650",
    "picture": "https://cdn-images.dzcdn.net/images/artist/beda34bc7e3dc93afb1d1fa38f42dbd7/500x500-000000-80-0-0.jpg",
-   "fans": 186284,
+   "fans": 186348,
    "because": [
     "Brockhampton",
     "Earl Sweatshirt",
@@ -3222,9 +3188,9 @@
      "album": "Enemy (from the series Arcane League of Legends)"
     },
     {
-     "id": 1993227347,
-     "t": "Dance Now",
-     "album": "The Forever Story (Extended Version)"
+     "id": 3419710861,
+     "t": "Bodies",
+     "album": "Bodies"
     }
    ]
   },
@@ -3233,7 +3199,7 @@
    "deezer": 1354368,
    "url": "https://www.deezer.com/artist/1354368",
    "picture": "https://cdn-images.dzcdn.net/images/artist/c90a3a11d8dbc04922c04c70430c92b9/500x500-000000-80-0-0.jpg",
-   "fans": 31978,
+   "fans": 32000,
    "because": [
     "Angel Olsen",
     "Father John Misty",
@@ -3260,8 +3226,8 @@
      "album": "Titanic Rising"
     },
     {
-     "id": 1137130792,
-     "t": "Something to Believe",
+     "id": 1137130812,
+     "t": "Movies",
      "album": "Titanic Rising"
     }
    ]
@@ -3271,7 +3237,7 @@
    "deezer": 1124,
    "url": "https://www.deezer.com/artist/1124",
    "picture": "https://cdn-images.dzcdn.net/images/artist/cfe1f9cfd7256aea60dcdd30f2bb519c/500x500-000000-80-0-0.jpg",
-   "fans": 73111,
+   "fans": 73140,
    "because": [
     "Father John Misty",
     "Sufjan Stevens",
@@ -3308,7 +3274,7 @@
    "deezer": 369,
    "url": "https://www.deezer.com/artist/369",
    "picture": "https://cdn-images.dzcdn.net/images/artist/3422c03685935024ad0db1607b74d18b/500x500-000000-80-0-0.jpg",
-   "fans": 345619,
+   "fans": 345735,
    "because": [
     "Bjork",
     "Gorillaz",
@@ -3324,18 +3290,18 @@
    },
    "tracks": [
     {
-     "id": 41296701,
-     "t": "All I Need (feat. Beth Hirsch)",
+     "id": 41296691,
+     "t": "Sexy Boy",
      "album": "Moon Safari"
+    },
+    {
+     "id": 3354289351,
+     "t": "Playground Love (with Gordon Tracks)",
+     "album": "The Virgin Suicides (Original Motion Picture Score)"
     },
     {
      "id": 41296681,
      "t": "La femme d'argent",
-     "album": "Moon Safari"
-    },
-    {
-     "id": 41296691,
-     "t": "Sexy Boy",
      "album": "Moon Safari"
     }
    ]
@@ -3345,7 +3311,7 @@
    "deezer": 5131091,
    "url": "https://www.deezer.com/artist/5131091",
    "picture": "https://cdn-images.dzcdn.net/images/artist/f0d047c02138800e4921a46f4b72f995/500x500-000000-80-0-0.jpg",
-   "fans": 192687,
+   "fans": 192740,
    "because": [
     "Earl Sweatshirt",
     "Kendrick Lamar",
@@ -3367,14 +3333,14 @@
      "album": "Victory Lap Five"
     },
     {
-     "id": 4429694471,
-     "t": "FLA Flow (feat. 454) [from GTAVI: The Album]",
-     "album": "FLA Flow (feat. 454) [from GTAVI: The Album]"
+     "id": 2817563382,
+     "t": "Dynasties and Dystopia (from the series Arcane League of Legends)",
+     "album": "Arcane League of Legends (Soundtrack from the Animated Series)"
     },
     {
-     "id": 1689904917,
-     "t": "Walkin",
-     "album": "Melt My Eyez See Your Future"
+     "id": 3821412321,
+     "t": "Hive Mind (feat. Denzel Curry)",
+     "album": "Hive Mind (feat. Denzel Curry)"
     }
    ]
   },
@@ -3383,7 +3349,7 @@
    "deezer": 74444,
    "url": "https://www.deezer.com/artist/74444",
    "picture": "https://cdn-images.dzcdn.net/images/artist/1b4c457f1b2e33767dc0236c2226034e/500x500-000000-80-0-0.jpg",
-   "fans": 167018,
+   "fans": 167051,
    "because": [
     "Bon Iver",
     "Father John Misty",
@@ -3420,7 +3386,7 @@
    "deezer": 10758284,
    "url": "https://www.deezer.com/artist/10758284",
    "picture": "https://cdn-images.dzcdn.net/images/artist/dc3e32af95b0f509e4f62fd486418296/500x500-000000-80-0-0.jpg",
-   "fans": 17577,
+   "fans": 17595,
    "because": [
     "Japanese Breakfast",
     "Jay Som",
@@ -3440,14 +3406,14 @@
      "album": "circle the drain"
     },
     {
-     "id": 439775752,
-     "t": "Your Dog",
-     "album": "Clean"
+     "id": 1794104407,
+     "t": "Shotgun",
+     "album": "Sometimes, Forever"
     },
     {
-     "id": 4277417542,
-     "t": "Rings Of Saturn",
-     "album": "Rings Of Saturn"
+     "id": 3050737571,
+     "t": "Abigail",
+     "album": "Evergreen"
     }
    ]
   },
@@ -3456,7 +3422,7 @@
    "deezer": 1508,
    "url": "https://www.deezer.com/artist/1508",
    "picture": "https://cdn-images.dzcdn.net/images/artist/6160a2c4f8bb045d0fd6c129da26e4b9/500x500-000000-80-0-0.jpg",
-   "fans": 62109,
+   "fans": 62128,
    "because": [
     "Arcade Fire",
     "Melody's Echo Chamber",
@@ -3494,7 +3460,7 @@
    "deezer": 1280,
    "url": "https://www.deezer.com/artist/1280",
    "picture": "https://cdn-images.dzcdn.net/images/artist/352c1cf54a8f00fa3239460cc78010b4/500x500-000000-80-0-0.jpg",
-   "fans": 48396,
+   "fans": 48413,
    "because": [
     "Arcade Fire",
     "Courtney Barnett",
@@ -3511,19 +3477,19 @@
    },
    "tracks": [
     {
-     "id": 990803122,
-     "t": "Do You",
-     "album": "They Want My Soul"
-    },
-    {
      "id": 2000251427,
      "t": "Christmas Time (Is Here Again)",
      "album": "Christmas Time (Is Here Again)"
     },
     {
-     "id": 738616002,
-     "t": "The Way We Get By",
-     "album": "Kill the Moonlight"
+     "id": 990803122,
+     "t": "Do You",
+     "album": "They Want My Soul"
+    },
+    {
+     "id": 138547229,
+     "t": "I Turn My Camera On",
+     "album": "Gimme Fiction (Deluxe Edition)"
     }
    ]
   },
@@ -3532,7 +3498,7 @@
    "deezer": 5518845,
    "url": "https://www.deezer.com/artist/5518845",
    "picture": "https://cdn-images.dzcdn.net/images/artist/aed982a42899c6a7e38ccb773da3bc4b/500x500-000000-80-0-0.jpg",
-   "fans": 9801,
+   "fans": 9811,
    "because": [
     "Japanese Breakfast",
     "Jay Som",
@@ -3540,10 +3506,10 @@
    ],
    "score": 5.7,
    "start": {
-    "title": "Inner World Peace",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/7ad3bcaf35a6ee7e670bef5187a19798/500x500-000000-80-0-0.jpg",
-    "url": "https://www.deezer.com/album/333860167",
-    "deezer": 333860167
+    "title": "Next Thing",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/30e3b2a71d829f704584eabdc119d994/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/12601178",
+    "deezer": 12601178
    },
    "tracks": [
     {
@@ -3552,14 +3518,14 @@
      "album": "Next Thing"
     },
     {
+     "id": 3274226981,
+     "t": "Margareta",
+     "album": "Different Talking"
+    },
+    {
      "id": 120749310,
      "t": "Sappho",
      "album": "Next Thing"
-    },
-    {
-     "id": 2999917381,
-     "t": "magic 8 ball",
-     "album": "magic 8 ball"
     }
    ]
   },
@@ -3568,7 +3534,7 @@
    "deezer": 13372,
    "url": "https://www.deezer.com/artist/13372",
    "picture": "https://cdn-images.dzcdn.net/images/artist/218a49283a2a9afe69965cd036dba66c/500x500-000000-80-0-0.jpg",
-   "fans": 468477,
+   "fans": 468529,
    "because": [
     "Arcade Fire",
     "Bloc Party",
@@ -3585,18 +3551,18 @@
    },
    "tracks": [
     {
-     "id": 1232931732,
-     "t": "Mountain at My Gates",
-     "album": "What Went Down"
-    },
-    {
      "id": 1230076612,
      "t": "My Number",
      "album": "Holy Fire"
     },
     {
-     "id": 1232931722,
-     "t": "What Went Down",
+     "id": 1232931742,
+     "t": "Birch Tree",
+     "album": "What Went Down"
+    },
+    {
+     "id": 1232931732,
+     "t": "Mountain at My Gates",
      "album": "What Went Down"
     }
    ]
@@ -3606,7 +3572,7 @@
    "deezer": 391228,
    "url": "https://www.deezer.com/artist/391228",
    "picture": "https://cdn-images.dzcdn.net/images/artist/a921aaa8a2304741c004695439c35ebd/500x500-000000-80-0-0.jpg",
-   "fans": 56857,
+   "fans": 56878,
    "because": [
     "Arcade Fire",
     "Bloc Party",
@@ -3616,10 +3582,10 @@
    ],
    "score": 5.6,
    "start": {
-    "title": "From a Hole in the Floor to a Fountain of Youth",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/cc95bf13a00da31c5b26f4ba2435987e/500x500-000000-80-0-0.jpg",
-    "url": "https://www.deezer.com/album/972807451",
-    "deezer": 972807451
+    "title": "Singles",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/45ef0abf9266ad8d9213838cab2ffdc9/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/7503842",
+    "deezer": 7503842
    },
    "tracks": [
     {
@@ -3628,14 +3594,14 @@
      "album": "Last Christmas"
     },
     {
-     "id": 1633146092,
-     "t": "King of Sweden",
-     "album": "King of Sweden"
-    },
-    {
      "id": 75749474,
      "t": "Seasons (Waiting on You)",
      "album": "Singles"
+    },
+    {
+     "id": 1633146092,
+     "t": "King of Sweden",
+     "album": "King of Sweden"
     }
    ]
   },
@@ -3644,7 +3610,7 @@
    "deezer": 4955521,
    "url": "https://www.deezer.com/artist/4955521",
    "picture": "https://cdn-images.dzcdn.net/images/artist/7105dfc132fcb26a9dbf2ad2f45e76b9/500x500-000000-80-0-0.jpg",
-   "fans": 17093,
+   "fans": 17100,
    "because": [
     "Flume",
     "Odesza",
@@ -3652,26 +3618,26 @@
    ],
    "score": 5.6,
    "start": {
-    "title": "Dancing On Your Grave (Louis The Child Remix)",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/19acff34dd18fab40d4565df8fae5580/500x500-000000-80-0-0.jpg",
-    "url": "https://www.deezer.com/album/1155668791",
-    "deezer": 1155668791
+    "title": "Love Is Alive",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/eb9a82288cbc250ea3b610384fd029f4/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/15731932",
+    "deezer": 15731932
    },
    "tracks": [
-    {
-     "id": 4439892251,
-     "t": "Dancing On Your Grave (Louis The Child Remix)",
-     "album": "Dancing On Your Grave (Louis The Child Remix)"
-    },
     {
      "id": 110170472,
      "t": "It's Strange (feat. K.Flay)",
      "album": "It's Strange (feat. K.Flay)"
     },
     {
-     "id": 133102188,
-     "t": "Fire",
-     "album": "Fire"
+     "id": 144938860,
+     "t": "World On Fire (feat. Ashe)",
+     "album": "Love Is Alive"
+    },
+    {
+     "id": 457299912,
+     "t": "Diddy Bop",
+     "album": "Fifty Shades Freed (Original Motion Picture Soundtrack)"
     }
    ]
   },
@@ -3680,7 +3646,7 @@
    "deezer": 51878942,
    "url": "https://www.deezer.com/artist/51878942",
    "picture": "https://cdn-images.dzcdn.net/images/artist/87a7375b884ee1b9514427124517e8a7/500x500-000000-80-0-0.jpg",
-   "fans": 2723,
+   "fans": 2728,
    "because": [
     "Japanese Breakfast",
     "Jay Som",
@@ -3688,10 +3654,10 @@
    ],
    "score": 5.5,
    "start": {
-    "title": "Squeeze",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/eeb95d20811ca9c5a3fb952189162cf5/500x500-000000-80-0-0.jpg",
-    "url": "https://www.deezer.com/album/264111892",
-    "deezer": 264111892
+    "title": "Slugger",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/0b977873a3aed66a6b25b50deb4b1b20/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/635393101",
+    "deezer": 635393101
    },
    "tracks": [
     {
@@ -3716,7 +3682,7 @@
    "deezer": 1023,
    "url": "https://www.deezer.com/artist/1023",
    "picture": "https://cdn-images.dzcdn.net/images/artist/c5a2c8ade7878bfc9c2790b5a9a618d4/500x500-000000-80-0-0.jpg",
-   "fans": 117949,
+   "fans": 118005,
    "because": [
     "Fiona Apple",
     "Jeff Buckley",
@@ -3736,8 +3702,8 @@
      "album": "Figure 8"
     },
     {
-     "id": 30507171,
-     "t": "Between the Bars",
+     "id": 30507251,
+     "t": "Say Yes",
      "album": "Either/Or"
     },
     {
@@ -3752,7 +3718,7 @@
    "deezer": 6043160,
    "url": "https://www.deezer.com/artist/6043160",
    "picture": "https://cdn-images.dzcdn.net/images/artist/9d0d52af2e1e4ec56b67b495b87fc4c0/500x500-000000-80-0-0.jpg",
-   "fans": 540435,
+   "fans": 540588,
    "because": [
     "Childish Gambino",
     "FKA Twigs",
@@ -3778,9 +3744,9 @@
      "album": "Is It a Crime"
     },
     {
-     "id": 2153937637,
-     "t": "Moonlight",
-     "album": "Moonlight"
+     "id": 2609095072,
+     "t": "Igual Que Un Ángel",
+     "album": "ORQUÍDEAS"
     }
    ]
   },
@@ -3789,7 +3755,7 @@
    "deezer": 127257,
    "url": "https://www.deezer.com/artist/127257",
    "picture": "https://cdn-images.dzcdn.net/images/artist/37890ef63913bf23bd5fa6913c272f9a/500x500-000000-80-0-0.jpg",
-   "fans": 9277,
+   "fans": 9285,
    "because": [
     "Japanese Breakfast",
     "Jay Som",
@@ -3814,9 +3780,9 @@
      "album": "Swimmer"
     },
     {
-     "id": 3588863501,
-     "t": "Let's Make A Mistake Tonight",
-     "album": "Pollen"
+     "id": 3580373811,
+     "t": "Need Your Love",
+     "album": "Swimmer"
     }
    ]
   },
@@ -3825,7 +3791,7 @@
    "deezer": 493,
    "url": "https://www.deezer.com/artist/493",
    "picture": "https://cdn-images.dzcdn.net/images/artist/86732eeaa43262de069adc6edf22ea3b/500x500-000000-80-0-0.jpg",
-   "fans": 1043983,
+   "fans": 1044173,
    "because": [
     "Bjork",
     "Daft Punk",
@@ -3846,14 +3812,14 @@
      "album": "Play & Play: B Sides"
     },
     {
+     "id": 1857696737,
+     "t": "Why Does My Heart Feel So Bad?",
+     "album": "Play & Play: B Sides"
+    },
+    {
      "id": 1362338442,
      "t": "Extreme Ways",
      "album": "The Bourne Supremacy (Original Motion Picture Soundtrack)"
-    },
-    {
-     "id": 1857696887,
-     "t": "Flower",
-     "album": "Play & Play: B Sides"
     }
    ]
   },
@@ -3862,7 +3828,7 @@
    "deezer": 230,
    "url": "https://www.deezer.com/artist/230",
    "picture": "https://cdn-images.dzcdn.net/images/artist/bb76c2ee3b068726ab4c37b0aabdb57a/500x500-000000-80-0-0.jpg",
-   "fans": 4578563,
+   "fans": 4579184,
    "because": [
     "Kendrick Lamar",
     "Kid Cudi",
@@ -3878,14 +3844,14 @@
    },
    "tracks": [
     {
-     "id": 130412300,
-     "t": "Heartless",
-     "album": "808s & Heartbreak"
-    },
-    {
      "id": 630827302,
      "t": "Flashing Lights",
      "album": "Graduation"
+    },
+    {
+     "id": 1184309,
+     "t": "Gold Digger",
+     "album": "Late Registration"
     },
     {
      "id": 630827242,
@@ -3899,7 +3865,7 @@
    "deezer": 668525,
    "url": "https://www.deezer.com/artist/668525",
    "picture": "https://cdn-images.dzcdn.net/images/artist/235a55f69a2e3aaa05fecf25eee90e0b/500x500-000000-80-0-0.jpg",
-   "fans": 81154,
+   "fans": 81175,
    "because": [
     "Anderson .Paak",
     "Childish Gambino",
@@ -3921,13 +3887,13 @@
      "album": "Hive Mind"
     },
     {
-     "id": 102659150,
-     "t": "Palace/Curse (feat. Tyler, The Creator & Steve Lacy)",
+     "id": 102659140,
+     "t": "Girl (feat. KAYTRANADA)",
      "album": "Ego Death"
     },
     {
-     "id": 102659140,
-     "t": "Girl (feat. KAYTRANADA)",
+     "id": 102659150,
+     "t": "Palace/Curse (feat. Tyler, The Creator & Steve Lacy)",
      "album": "Ego Death"
     }
    ]
@@ -3937,7 +3903,7 @@
    "deezer": 211392,
    "url": "https://www.deezer.com/artist/211392",
    "picture": "https://cdn-images.dzcdn.net/images/artist/25fdaeb23f0a53885081b12b697faa0b/500x500-000000-80-0-0.jpg",
-   "fans": 90194,
+   "fans": 90227,
    "because": [
     "Angel Olsen",
     "Father John Misty",
@@ -3953,19 +3919,19 @@
    },
    "tracks": [
     {
-     "id": 3837055861,
-     "t": "Only The Strong",
-     "album": "Song For Our Daughter"
-    },
-    {
      "id": 5522771,
      "t": "Goodbye England (Covered In Snow)",
      "album": "I Speak Because I Can"
     },
     {
-     "id": 3837055821,
-     "t": "Held Down",
+     "id": 3837055861,
+     "t": "Only The Strong",
      "album": "Song For Our Daughter"
+    },
+    {
+     "id": 3356833,
+     "t": "Your Only Doll (Dora)",
+     "album": "Alas I Cannot Swim"
     }
    ]
   },
@@ -3974,7 +3940,7 @@
    "deezer": 69868312,
    "url": "https://www.deezer.com/artist/69868312",
    "picture": "https://cdn-images.dzcdn.net/images/artist/e2c6164d42e4d99b1eb927162db1845f/500x500-000000-80-0-0.jpg",
-   "fans": 17203,
+   "fans": 17221,
    "because": [
     "Beabadobee",
     "Mitski",
@@ -3994,14 +3960,14 @@
      "album": "MOSS"
     },
     {
+     "id": 729002302,
+     "t": "To Love a Boy",
+     "album": "To Love a Boy / Stay Open"
+    },
+    {
      "id": 3484490301,
      "t": "Luna Moth",
      "album": "MOSS"
-    },
-    {
-     "id": 3484495421,
-     "t": "Missing Out",
-     "album": "Missing Out"
     }
    ]
   },
@@ -4010,7 +3976,7 @@
    "deezer": 997,
    "url": "https://www.deezer.com/artist/997",
    "picture": "https://cdn-images.dzcdn.net/images/artist/8301a6a09a24f4bb35950c59717defa0/500x500-000000-80-0-0.jpg",
-   "fans": 2503178,
+   "fans": 2504049,
    "because": [
     "Beatles",
     "Pink Floyd",
@@ -4027,19 +3993,19 @@
    },
    "tracks": [
     {
+     "id": 461043312,
+     "t": "\"Heroes\"",
+     "album": "\"Heroes\" (2017 Remaster)"
+    },
+    {
      "id": 107471926,
      "t": "Starman",
      "album": "The Rise and Fall of Ziggy Stardust and the Spiders from Mars (2012 Remaster)"
     },
     {
-     "id": 107465566,
-     "t": "Space Oddity",
-     "album": "David Bowie (aka Space Oddity) (2015 Remaster)"
-    },
-    {
-     "id": 461043312,
-     "t": "\"Heroes\"",
-     "album": "\"Heroes\" (2017 Remaster)"
+     "id": 565656032,
+     "t": "Let's Dance",
+     "album": "Loving the Alien (1983 - 1988)"
     }
    ]
   },
@@ -4048,7 +4014,7 @@
    "deezer": 1306,
    "url": "https://www.deezer.com/artist/1306",
    "picture": "https://cdn-images.dzcdn.net/images/artist/5d3703e81301662626cc06a8b2843c78/500x500-000000-80-0-0.jpg",
-   "fans": 110423,
+   "fans": 110513,
    "because": [
     "Beach House",
     "Cocteau Twins",
@@ -4064,19 +4030,19 @@
    },
    "tracks": [
     {
-     "id": 3360825,
-     "t": "Blue Light",
-     "album": "So Tonight That I Might See"
-    },
-    {
      "id": 3130620,
      "t": "Flowers In December",
      "album": "Among My Swan"
     },
     {
-     "id": 3130619,
-     "t": "Disappear",
+     "id": 3130630,
+     "t": "Look On Down From The Bridge",
      "album": "Among My Swan"
+    },
+    {
+     "id": 3360825,
+     "t": "Blue Light",
+     "album": "So Tonight That I Might See"
     }
    ]
   },
@@ -4085,7 +4051,7 @@
    "deezer": 11,
    "url": "https://www.deezer.com/artist/11",
    "picture": "https://cdn-images.dzcdn.net/images/artist/cac467bef484959b4ad503c4cb7ef83d/500x500-000000-80-0-0.jpg",
-   "fans": 7153610,
+   "fans": 7154830,
    "because": [
     "Beatles",
     "Lynyrd Skynyrd",
@@ -4095,21 +4061,21 @@
    ],
    "score": 5,
    "start": {
-    "title": "Big Hits (High Tide and Green Grass)",
-    "cover": "https://cdn-images.dzcdn.net/images/cover/3aed94e2a791cd0f1a3ec5c306f65e9e/500x500-000000-80-0-0.jpg",
-    "url": "https://www.deezer.com/album/721846",
-    "deezer": 721846
+    "title": "Beggars Banquet",
+    "cover": "https://cdn-images.dzcdn.net/images/cover/007ca308040f3efeff845f2fb4e87a2a/500x500-000000-80-0-0.jpg",
+    "url": "https://www.deezer.com/album/912322",
+    "deezer": 912322
    },
    "tracks": [
+    {
+     "id": 9956063,
+     "t": "Sympathy For The Devil",
+     "album": "Beggars Banquet"
+    },
     {
      "id": 7818900,
      "t": "Paint It, Black",
      "album": "Big Hits (High Tide and Green Grass)"
-    },
-    {
-     "id": 9914834,
-     "t": "Gimme Shelter",
-     "album": "Let It Bleed"
     },
     {
      "id": 4125592,
@@ -4123,7 +4089,7 @@
    "deezer": 1297,
    "url": "https://www.deezer.com/artist/1297",
    "picture": "https://cdn-images.dzcdn.net/images/artist/458e4ee61a7fc57a79ac2b9b20c47bd9/500x500-000000-80-0-0.jpg",
-   "fans": 1519079,
+   "fans": 1519273,
    "because": [
     "Cocteau Twins",
     "Jeff Buckley",
@@ -4139,19 +4105,19 @@
    },
    "tracks": [
     {
-     "id": 13786025,
-     "t": "Back to the Old House",
-     "album": "Louder Than Bombs"
-    },
-    {
-     "id": 5093617,
-     "t": "There Is a Light That Never Goes Out",
-     "album": "The Sound of the Smiths (Deluxe; 2008 Remaster)"
-    },
-    {
      "id": 5093609,
      "t": "How Soon Is Now?",
      "album": "The Sound of the Smiths (Deluxe; 2008 Remaster)"
+    },
+    {
+     "id": 5093604,
+     "t": "This Charming Man",
+     "album": "The Sound of the Smiths (Deluxe; 2008 Remaster)"
+    },
+    {
+     "id": 416477062,
+     "t": "Bigmouth Strikes Again",
+     "album": "The Queen Is Dead (Deluxe Edition)"
     }
    ]
   }
