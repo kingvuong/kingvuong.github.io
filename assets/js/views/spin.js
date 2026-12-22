@@ -2,7 +2,7 @@
 // roughly which track the needle is on, and when it's time to flip.
 import { sidesOf, trackAt, trackStart } from '../sides.js';
 import { fmtDuration, locationLabel, shelfPosition } from '../data.js';
-import { esc, coverImg, icon, tintStyle, setAmbient, toast } from '../ui.js';
+import { esc, coverImg, icon, toast } from '../ui.js';
 import { spinning, setSpinning, elapsed, pauseSpin, resumeSpin, cueSpin } from '../spinning.js';
 import { canLog, logPlay, plays, removePlay } from '../diary.js';
 import { stop } from '../audio.js';
@@ -20,7 +20,6 @@ export function mount(el, app, r) {
       <a class="btn primary" href="#/discover">Help me pick one</a></div>`;
     return () => {};
   }
-  setAmbient(rec);
   stop(); // the real thing is about to play
   if (!s || s.id !== rec.id) {
     s = { id: rec.id, key: rec.key, side: 0, start: Date.now(), paused: 0, playId: null };
@@ -35,7 +34,7 @@ export function mount(el, app, r) {
   const side = () => plan.sides[Math.min(s.side, plan.sides.length - 1)];
   const pos = /^[1-8]$/.test(rec.location) ? shelfPosition(m, rec) : null;
 
-  el.innerHTML = `<div class="spin-page" style="${tintStyle(rec)}">
+  el.innerHTML = `<div class="spin-page">
     <div class="spin-deck">
       <div class="spin-platter" data-platter><div class="spin-disc">${coverImg(rec, { size: 'md', lazy: false, alt: '' })}</div></div>
       <a class="spin-sleeve" href="#/record/${esc(rec.id)}" aria-label="Open ${esc(rec.album)}">${coverImg(rec, { size: 'lg', lazy: false })}</a>

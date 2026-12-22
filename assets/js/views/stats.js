@@ -2,8 +2,8 @@
 import { FAMILIES, FAMILY, fmtDuration, artURL, CUBBIES } from '../data.js';
 import { esc, coverImg, plural } from '../ui.js';
 
-const ACCENT = '#dcdcdc'; // one-series charts are plain; colour is kept for genre families
-const SURFACE = '#131313'; // panel colour, for the gap ring around dots
+const ACCENT = 'var(--link)'; // one-series charts use the site's blue; other colours mean genre families
+const SURFACE = 'var(--pop)'; // panel colour, for the gap ring around dots
 const COUNTRY = new Intl.DisplayNames(['en'], { type: 'region' });
 
 export function mount(el, app) {
@@ -97,7 +97,7 @@ export function mount(el, app) {
     svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(4)).join('line').attr('x1', ml).attr('x2', w - 10).attr('y1', y).attr('y2', y);
     svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${h - mb})`).call(d3.axisBottom(x).ticks(6).tickSizeOuter(0));
     svg.append('g').selectAll('text').data(y.ticks(4)).join('text').attr('x', ml - 6).attr('y', y).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => d);
-    svg.append('path').datum(days).attr('fill', 'rgb(255 255 255 / 0.1)').attr('d', d3.area().curve(d3.curveStepAfter).x((d) => x(d.date)).y0(h - mb).y1((d) => y(d.total)));
+    svg.append('path').datum(days).attr('fill', 'var(--glass)').attr('d', d3.area().curve(d3.curveStepAfter).x((d) => x(d.date)).y0(h - mb).y1((d) => y(d.total)));
     svg.append('path').datum(days).attr('fill', 'none').attr('stroke', ACCENT).attr('stroke-width', 2).attr('d', d3.line().curve(d3.curveStepAfter).x((d) => x(d.date)).y((d) => y(d.total)));
     // Label the biggest days, skipping any that would sit on top of another label
     const big = [];
@@ -109,7 +109,7 @@ export function mount(el, app) {
     svg.append('g').selectAll('text').data(big).join('text')
       .attr('x', (d) => x(d.date) + (x(d.date) - ml < 30 ? 10 : 0)).attr('y', (d) => y(d.total) - (x(d.date) - ml < 30 ? 0 : 10)).attr('dy', (d) => (x(d.date) - ml < 30 ? '0.35em' : 0))
       .attr('text-anchor', (d) => (x(d.date) - ml < 30 ? 'start' : 'middle')).text((d) => `+${d.recs.length}`);
-    const cross = svg.append('line').attr('stroke', 'rgb(255 255 255 / 0.3)').attr('y1', 10).attr('y2', h - mb).style('display', 'none');
+    const cross = svg.append('line').attr('stroke', 'var(--line-3)').attr('y1', 10).attr('y2', h - mb).style('display', 'none');
     svg.append('rect').attr('x', ml).attr('y', 0).attr('width', w - ml).attr('height', h).attr('fill', 'transparent')
       .on('mousemove', (e) => {
         const [mx] = d3.pointer(e);

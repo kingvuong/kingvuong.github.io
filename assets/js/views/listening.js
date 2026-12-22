@@ -85,7 +85,7 @@ export function mount(el, app, r) {
         ${tile('Biggest day', biggest ? plural(biggest[1], 'play') : '–', biggest ? fmtDay(Date.parse(`${biggest[0]}T12:00`)) : '')}
         ${tile('Of the shelf', `${Math.round((keys.filter((k) => everPlayed.has(k)).length / keys.length) * 100)}<small>%</small>`, `${unplayed.length} not played yet`)}
       </div>
-      <section class="panel heat-panel"><h2>${year === 'all' ? 'The last year' : year}</h2><p class="sub">Each square is a day. Brighter means more records.</p>${heatmap(year === 'all' ? null : +year, year === 'all' ? summarise(all, m).days : S.days)}</section>
+      <section class="panel heat-panel"><h2>${year === 'all' ? 'The last year' : year}</h2><p class="sub">Each square is a day. Stronger colour means more records.</p>${heatmap(year === 'all' ? null : +year, year === 'all' ? summarise(all, m).days : S.days)}</section>
       <div class="panels">
         <section class="panel"><h2>Most played</h2><ol class="rank">${S.records.slice(0, 8).map((x) => `<li><a href="#/record/${esc(x.rec.id)}">${coverImg(x.rec, { size: 'sm', alt: '' })}<div><b>${esc(x.rec.album)}</b><span>${esc(x.rec.artist)}</span></div><em>${x.n}</em></a></li>`).join('') || '<li class="note">None in this year.</li>'}</ol></section>
         <section class="panel"><h2>Artists and genres</h2>${bars(S.artists.map(([n, v]) => ({ href: `#/artist/${m.artistByName.get(n).id}`, label: esc(n), v })))}
