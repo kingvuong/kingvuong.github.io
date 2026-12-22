@@ -8,9 +8,15 @@ An interactive browser for my vinyl collection, live at https://kingvuong.github
 - **Connections**: a map of artists or albums linked by shared genres and Deezer's related artists.
 - **Stats**: how the collection grew, genres, release years, cubby contents, mainstream vs deep cuts, countries, labels, covers by colour.
 - **Discover**: something from the shelf to put on now (surprise me, more like what you've opened lately, or dusty corners, by mood and length), new and upcoming releases from artists on the shelf, and artists to check out next with a preview.
+- **Put it on**: a turntable page for the record you're playing: the sides, a timer, when to flip. The play is logged.
+- **Listening**: plays by day, most played, records not played yet, stylus hours. Kept in the browser unless "Share across my devices" is on, which saves it to `data/diary.json` in this public repository.
+- **Wishlist**: records to look for. Bookmark one on Discover or type it in; "Got it" moves it to the shelf.
 - **Discogs** (with a Discogs token connected): compare the site with your Discogs collection, link each record to the pressing you own, add what's missing on either side, wantlist, live collection value and marketplace prices on record pages.
-- **Edit**: add (scan the barcode or a photo of the cover with the phone camera, search, or type it), move, fix or remove records from the site. With a GitHub token connected, each change saves to this repository on its own and is live about a minute later.
-- **On a phone**: add the site to the home screen to open it like an app; the + button adds a record.
+- **Edit**: add (scan the barcode or a photo of the cover with the phone camera, search, or type it), move (one, or several at once), fix or remove records from the site, put a record in an exact spot, and **Tidy up** records with something missing. With a GitHub token connected, each change saves to this repository on its own and is live about a minute later.
+- **On a phone**: add the site to the home screen to open it like an app; the + button adds a record. The site also opens offline.
+- **Sharing**: each record has a link (`/r/<id>/`) that previews with its cover.
+
+The look: square like a sleeve, round like a record. Every page is painted in a flat colour from the last cover opened (`tintOf` in `assets/js/ui.js`), and only things that spin or play are round. The type is Mona Sans.
 
 There is no build step. It's plain HTML, CSS and JavaScript (three.js for the shelf, d3 for charts, both in `assets/vendor/`).
 
@@ -24,6 +30,8 @@ There is no build step. It's plain HTML, CSS and JavaScript (three.js for the sh
 | `data/enriched.json` | Album info looked up automatically: year, genres, tracks with 30-second previews, label, length, popularity, Wikipedia summaries, cover colours, date added. Don't edit by hand. |
 | `data/overrides.json` | Fixes for wrong matches (see below). |
 | `data/discover.json` | New releases from shelf artists and artists to check out, for Discover. Made weekly by `scripts/discover.mjs` (the "Find new music" GitHub Action); don't edit by hand. |
+| `data/diary.json` | Plays, favourites, wishlist and stylus, only if sharing is turned on. |
+| `sw.js` | Keeps a copy of the site for offline use. `scripts/stamp.mjs` fills in its file list on deploy. |
 | `scripts/` | The scripts that make thumbnails and look up album info. |
 | `.github/workflows/enrich.yml` | Runs those scripts whenever the collection changes on main. |
 | `.github/workflows/deploy.yml` | Publishes the site whenever main changes, and after new album info is committed. Needs **Settings → Pages → Source: GitHub Actions**. |
@@ -59,6 +67,7 @@ Numbers and ids pin the match; `false` means "this source has no match, stop loo
 npm install          # only needed for the scripts
 npx http-server .    # then open http://localhost:8080
 node scripts/images.mjs    # thumbnails + cover colours
+npm test             # checks on the collection file and the listening log
 node scripts/enrich.mjs    # album info (takes ~30 min the first time, seconds after)
 ```
 

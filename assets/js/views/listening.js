@@ -2,7 +2,7 @@
 import { FAMILY, fmtDuration } from '../data.js';
 import { esc, coverImg, icon, plural, toast, recordCard, wirePlayButtons, familyDot } from '../ui.js';
 import {
-  plays, playCounts, removePlay, canLog, stylus, setStylus, syncOn, setSync, syncStatus, syncNow, onDiary, exportDiary, importDiary, favCount,
+  plays, playCounts, logPlay, removePlay, canLog, stylus, setStylus, syncOn, setSync, syncStatus, syncNow, onDiary, exportDiary, importDiary, favCount,
 } from '../diary.js';
 import { spinning } from '../spinning.js';
 
@@ -153,7 +153,12 @@ export function mount(el, app, r) {
     try {
       if (q('[data-year]')) { year = q('[data-year]').dataset.year; logSize = 12; history.replaceState(history.state, '', `#/listening${year === 'all' ? '' : `?year=${year}`}`); render(); }
       else if (q('[data-more-log]')) { logSize += 40; render(); }
-      else if (q('[data-unplay]')) removePlay(q('[data-unplay]').dataset.unplay);
+      else if (q('[data-unplay]')) {
+        const p = plays().find((x) => x.id === q('[data-unplay]').dataset.unplay);
+        if (!p) return;
+        removePlay(p.id);
+        toast('Play removed.', 5000, { label: 'Undo', run: () => logPlay(p.k, p.at) });
+      }
       else if (q('[data-stylus-edit]')) { editStylus = true; render(); }
       else if (q('[data-stylus-cancel]')) { editStylus = false; render(); }
       else if (q('[data-stylus-new]')) { const st = stylus(); setStylus({ name: st.name, life: st.life, since: Date.now(), before: 0 }); toast('Counting from zero.'); }

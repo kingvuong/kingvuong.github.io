@@ -198,6 +198,7 @@ async function openDrawer(id) {
   const rec = app.model.byId.get(id);
   if (!rec) { toast('That record is not in the collection any more.'); return closeDrawer(); }
   const { renderRecord } = await import('./views/record.js');
+  moreSheet.hidden = true;
   const wasOpen = drawer.classList.contains('open');
   if (!wasOpen) lastFocus = document.activeElement;
   const from = lastCover && lastCover.isConnected && !panel.contains(lastCover) && lastCover.getBoundingClientRect().width > 0 ? lastCover : null;
@@ -462,7 +463,7 @@ onProgress((p, t) => { const s = audioState(); if (t > 12 && s.rec && s.rec.id !
 onAudio((s) => {
   if (s.rec && s.playing && !drawer.classList.contains('open')) setAmbient(s.rec);
 });
-window.addEventListener('hashchange', () => route());
+window.addEventListener('hashchange', () => { if (app.model) route(); }); // until then the first route() below will do
 (async () => {
   try {
     [app.model] = await Promise.all([loadCollection(), loadShared()]);

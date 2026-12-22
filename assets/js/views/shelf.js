@@ -94,10 +94,10 @@ export async function createShelf(root, app) {
   const setWash = (rec) => {
     const t = tintOf(rec || ambientRecord());
     wallWant.set(t.raise);
-    rugWant.set(t.vivid).multiplyScalar(0.55);
+    rugWant.set(t.vivid).multiplyScalar(0.8);
     invalidate();
   };
-  { const t = tintOf(ambientRecord()); wallWant.set(t.raise); rugWant.set(t.vivid).multiplyScalar(0.55); }
+  { const t = tintOf(ambientRecord()); wallWant.set(t.raise); rugWant.set(t.vivid).multiplyScalar(0.8); }
   paint.wall.copy(wallWant); paint.rug.copy(rugWant);
   scene.background.copy(paint.wall).multiplyScalar(0.5);
   scene.fog.color.copy(scene.background);

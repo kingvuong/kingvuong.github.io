@@ -151,6 +151,7 @@ export function tintOf(rec) {
   // The accent is the cover's colour furthest from the main one; failing that, the same hue, light.
   const other = C ? lively.filter((x) => hueGap(x[2], H) > 40).sort((x, y) => hueGap(y[2], H) - hueGap(x[2], H))[0] : lively[0];
   const t = {
+    lively: C > 0.08,
     paper: lchToHex(L1, colour, H), strip: lchToHex(L2, colour * 0.85, H), raise: lchToHex(L3, colour, H),
     vivid: other ? lchToHex(0.86, Math.max(0.1, Math.min(0.17, other[1] * 1.2)), other[2]) : lchToHex(0.9, Math.min(0.12, C), H),
   };
@@ -176,11 +177,11 @@ export function setAmbient(rec) {
   if (rec?.tracks && !rec.external) { try { localStorage.setItem('rc.tint', JSON.stringify({ id: rec.id, vars })); } catch { /* only a nicety */ } }
 }
 export const ambientRecord = () => ambientRec;
-/** At the start: the colour from last time, or the newest record's. */
+/** At the start: the colour from last time, or that of the newest record with a colourful cover. */
 export function firstAmbient(model) {
   let id = null;
   try { id = JSON.parse(localStorage.getItem('rc.tint') || 'null')?.id; } catch { /* start fresh */ }
-  if (!ambientRec) setAmbient(model.byId.get(id) || model.records.filter((r) => r.added && r.colors).sort((a, b) => b.added.localeCompare(a.added))[0] || null);
+  if (!ambientRec) setAmbient(model.byId.get(id) || model.records.filter((r) => r.added && tintOf(r).lively).sort((a, b) => b.added.localeCompare(a.added))[0] || null);
 }
 
 // ------------------------------------------------------------------ d3, only for the pages that chart things
@@ -200,12 +201,15 @@ export function loadD3() {
 // ------------------------------------------------------------------ view transitions
 export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// The browser skips the animation if, say, the phone is turned mid-way. The update still happens.
+const quiet = (t) => { t.ready.catch(() => {}); return { updateCallbackDone: t.updateCallbackDone, finished: t.finished.catch(() => {}) }; };
+
 /** Runs a DOM update as a view transition where the browser supports it. */
 export function transition(update, { types } = {}) {
   if (!document.startViewTransition || reducedMotion() || document.hidden) { const r = update(); return { finished: Promise.resolve(r), updateCallbackDone: Promise.resolve(r) }; }
   try {
-    return types ? document.startViewTransition({ update, types }) : document.startViewTransition(update);
+    return quiet(types ? document.startViewTransition({ update, types }) : document.startViewTransition(update));
   } catch {
-    return document.startViewTransition(update);
+    return quiet(document.startViewTransition(update));
   }
 }
