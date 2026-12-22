@@ -1,25 +1,13 @@
-deezer  ✓ Cameron Winter — Live At Carnegie Hall
-  mb 503, waiting 5s
-  mb 503, waiting 10s
-itunes  · Cameron Winter — Live At Carnegie Hall
-  mb 503, waiting 15s
-  mb 503, waiting 5s
-mb      ✓ Cameron Winter — Live At Carnegie Hall
 dzArtist · Beethoven
 mbArtist · Carly Rae Jepsen
 dzArtist · Miley Cyrus
 mbArtist · Neon Genesis Evangelion
-  wiki 500, waiting 5s
-dzArtist ✓ Cameron Winter
 dzArtist · Shaq
-  mb 503, waiting 5s
+mbArtist · Soft Glas
 wkArtist · Cheech and Chong
 wkArtist · Childish Gambino
 wkArtist · Chrome Sparks
 wkArtist · Earl Sweatshirt
-  wiki 500, waiting 5s
-mbArtist ✓ Cameron Winter
-mbArtist · Soft Glas
 wkArtist · I the Mighty
 wkArtist · Kero Kero Bonito
 wkArtist · Madvillain
@@ -28,7 +16,6 @@ wkArtist · Neon Genesis Evangelion
 wkArtist · No Vacation
 wkArtist · NxWorries
 wkArtist · Portrayal of Guilt
-wkArtist ✓ Cameron Winter
 wkArtist · Shaq
 wkArtist · Soft Glas
 wkArtist · Spellling
@@ -64,7 +51,6 @@ wiki    · Odesza — Light EP
 wiki    · Pearl — Pearl (Original Motion Picture Soundtrack)
 wiki    · Portrayal of Guilt — Suffering is a Gift
 wiki    · Portrayal of Guilt — The End of Man Will Bring Peace to this Earth
-wiki    ✓ Cameron Winter — Live At Carnegie Hall
 wiki    · Shaq — Strait Playin
 wiki    · Soft Glas — How Strange
 wiki    · St. Vincent — St. Vincent
