@@ -1,9 +1,10 @@
 // The record detail drawer: everything known about one album.
-import { FAMILY, fmtDuration, fmtTrackTime, locationLabel, shelfPosition, artURL } from '../data.js';
-import { esc, coverImg, playButton, wirePlayButtons, familyDot, icon, tintStyle, toast, share } from '../ui.js';
+import { FAMILY, fmtDuration, fmtTrackTime, locationLabel, shelfPosition, artURL, CUBBIES } from '../data.js';
+import { esc, coverImg, playButton, wirePlayButtons, familyDot, icon, toast, share } from '../ui.js';
 import { canLog, isFav, setFav, logPlay, removePlay, playCounts, onDiary } from '../diary.js';
 import { onAudio, onProgress, state as audioState } from '../audio.js';
 import { openEditor } from './edit.js';
+import { pushOp, hasToken } from '../github.js';
 import { hasDiscogs } from '../discogs.js';
 
 const ordinal = (n) => `${n}${['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) || n % 10 > 3 ? 0 : n % 10]}`;
@@ -24,7 +25,6 @@ export function renderRecord(panel, app, rec) {
     rec.year && ['Released', rec.released?.length >= 10 ? new Date(rec.released + 'T12:00').toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : rec.year],
     rec.type && ['Type', [rec.type, ...rec.secondary].join(' · ')],
     (rec.row.Label || rec.label) && ['Label', rec.row.Label || rec.label, `#/records?q=${encodeURIComponent(rec.row.Label || rec.label)}`],
-    rec.durationSec && ['Length', `${fmtDuration(rec.durationSec)}${rec.trackCount ? ` · ${rec.trackCount} tracks` : ''}`],
     rec.fans != null && ['Deezer fans', rec.fans.toLocaleString()],
     rec.added && ['Added', new Date(rec.added + 'T12:00').toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })],
   ].filter(Boolean);
@@ -36,6 +36,10 @@ export function renderRecord(panel, app, rec) {
     rec.row.Barcode && ['Barcode', rec.row.Barcode],
   ].filter(Boolean);
   if (pressing.length) facts.push(...pressing);
+  const stats = [rec.year && [rec.year, 'released'], rec.durationSec && [fmtDuration(rec.durationSec), 'length'], rec.trackCount && [rec.trackCount, 'tracks']].filter(Boolean);
+  // The records standing either side of it (or next in the list being browsed).
+  const near = list.slice(Math.max(0, Math.min(i - 2, list.length - 5))).slice(0, 5);
+  const inCubby = (c) => m.records.filter((r) => r.location === c).length;
   const links = [
     ['Spotify', rec.links.spotify], ['Apple Music', rec.links.apple], ['Deezer', rec.links.deezer],
     ['Wikipedia', rec.links.wikipedia], ['MusicBrainz', rec.links.musicbrainz],
@@ -45,11 +49,15 @@ export function renderRecord(panel, app, rec) {
   const sb = rec.soundbite;
 
   panel.innerHTML = `
-  <div class="rd" style="${tintStyle(rec)}">
-    <div class="rd-art"><div class="rd-sleeve">
+  <div class="rd">
+    <div class="rd-art"><div class="rd-stage"><div class="rd-sleeve">
       <div class="rd-disc" style="--label:url('${artURL(rec.small || rec.thumb || rec.art)}')"></div>
       ${coverImg(rec, { size: 'lg', cls: 'rd-cover', lazy: false })}
-    </div></div>
+    </div>
+    <div class="rd-under">
+      <div class="rd-near">${near.map((r) => `<a ${r === rec ? 'aria-current="true"' : 'data-step'} href="#/record/${r.id}" title="${esc(`${r.album} by ${r.artist}`)}">${coverImg(r, { size: 'sm' })}</a>`).join('')}</div>
+      <button class="btn" data-slide>Slide the record in</button>
+    </div></div></div>
     <div class="rd-main">
     <div class="rd-bar">
       <button class="icon-btn" data-close aria-label="Close" title="Close (Esc)">${icon('x', 18)}</button>
@@ -62,9 +70,9 @@ export function renderRecord(panel, app, rec) {
     </div>
     <div class="rd-hero">
       <div class="rd-head">
-        <div class="kicker">${icon('map-pin', 14)}${esc(where)}</div>
         <h2 class="rd-title">${esc(rec.album)}</h2>
-        <div class="rd-artist"><a href="#/artist/${artist.id}">${esc(rec.artist)}</a>${rec.year ? ` · ${rec.year}` : ''}</div>
+        <div class="rd-artist"><a href="#/artist/${artist.id}">${esc(rec.artist)}</a></div>
+        ${stats.length ? `<dl class="rd-stats">${stats.map(([v, k]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
         <div class="chips">
           <a class="chip" href="#/records?family=${rec.family}">${familyDot(rec.family)}${esc(FAMILY[rec.family].name)}</a>
           ${rec.tags.slice(0, 4).map((t) => genreId(t) ? `<a class="chip" href="#/genre/${genreId(t)}">${esc(t)}</a>` : `<span class="chip">${esc(t)}</span>`).join('')}
@@ -82,11 +90,6 @@ export function renderRecord(panel, app, rec) {
       </div>
     </div>
 
-    ${facts.length ? `<dl class="facts">${facts.map(([k, v, to]) => `<div><dt>${k}</dt><dd>${to ? `<a href="${esc(to)}">${esc(v)}</a>` : esc(v)}</dd></div>`).join('')}</dl>` : ''}
-    ${hasDiscogs() ? '<section class="rd-sec dg-rd" data-dg-rd><h3>On Discogs</h3><div data-dg-body><span class="spin" aria-hidden="true"></span></div></section>' : ''}
-
-    ${rec.wiki ? `<section class="rd-sec"><h3>About the record</h3><p class="prose">${esc(rec.wiki.extract)}</p><a class="more" href="${esc(rec.wiki.url)}" target="_blank" rel="noopener">Read more on Wikipedia${icon('arrow-up-right', 14)}</a></section>` : ''}
-
     ${rec.tracks.length ? `<section class="rd-sec" id="rd-tracks"><h3>Tracklist</h3>
       <ol class="tracks">${rec.tracks.map((t) => `<li>
         ${discs > 1 && t.n === 1 ? `<div class="disc-h">Disc ${t.d}</div>` : ''}
@@ -94,6 +97,17 @@ export function renderRecord(panel, app, rec) {
         <span class="tt">${esc(t.t)}${sb === t ? '<span class="badge">soundbite</span>' : ''}</span>
         <span class="td">${fmtTrackTime(t.ms)}</span></li>`).join('')}</ol>
       <p class="note">30-second previews from ${rec.matched.itunes && !String(sb?.p).startsWith('deezer') ? 'Apple Music' : 'Deezer'}.</p></section>` : ''}
+
+    <section class="rd-sec"><h3>Where it lives</h3><p class="note" style="margin:0">${esc(where)}</p>
+      <div class="where">${CUBBIES.map((c) => {
+        const attrs = `style="--n:${Math.min(100, inCubby(c) * 2)}%" ${c === rec.location ? 'aria-current="true"' : ''}`;
+        return hasToken() ? `<button type="button" data-to="${c}" aria-label="Move to cubby ${c}" title="Move to cubby ${c}" ${attrs}>${c}</button>` : `<a href="#/shelf/${c}" aria-label="Cubby ${c}, ${inCubby(c) || 'no'} records" title="Open cubby ${c}" ${attrs}>${c}</a>`;
+      }).join('')}</div></section>
+
+    ${facts.length ? `<dl class="facts">${facts.map(([k, v, to]) => `<div><dt>${k}</dt><dd>${to ? `<a href="${esc(to)}">${esc(v)}</a>` : esc(v)}</dd></div>`).join('')}</dl>` : ''}
+    ${hasDiscogs() ? '<section class="rd-sec dg-rd" data-dg-rd><h3>On Discogs</h3><div data-dg-body><span class="spin" aria-hidden="true"></span></div></section>' : ''}
+
+    ${rec.wiki ? `<section class="rd-sec"><h3>About the record</h3><p class="prose">${esc(rec.wiki.extract)}</p><a class="more" href="${esc(rec.wiki.url)}" target="_blank" rel="noopener">Read more on Wikipedia${icon('arrow-up-right', 14)}</a></section>` : ''}
 
     ${rec.tags.length > 4 ? `<section class="rd-sec"><h3>Tagged</h3><div class="chips">${rec.tags.slice(4, 16).map((t) => genreId(t) ? `<a class="chip ghost" href="#/genre/${genreId(t)}">${esc(t)}</a>` : `<span class="chip ghost">${esc(t)}</span>`).join('')}</div></section>` : ''}
 
@@ -164,7 +178,20 @@ export function renderRecord(panel, app, rec) {
 
   // Slide the record out of the sleeve once the cover has loaded
   const sleeve = panel.querySelector('.rd-sleeve');
-  requestAnimationFrame(() => setTimeout(() => sleeve.classList.add('out'), 120));
+  const slide = panel.querySelector('[data-slide]');
+  const setOut = (out) => { sleeve.classList.toggle('out', out); slide.textContent = out ? 'Slide the record in' : 'Slide the record out'; };
+  requestAnimationFrame(() => setTimeout(() => setOut(true), 120));
+  slide.onclick = () => setOut(!sleeve.classList.contains('out'));
+
+  panel.querySelector('.where').addEventListener('click', (e) => {
+    const to = e.target.closest('[data-to]')?.dataset.to;
+    if (!to || to === rec.location) return;
+    // Undo is a move back to the same spot, since the first move may already be saved by then.
+    const cubby = m.records.filter((r) => r.location === rec.location), left = cubby[cubby.indexOf(rec) - 1];
+    const back = () => attempt(() => pushOp({ t: 'move', key: rec.key, copy: rec.copy, to: rec.location, ...(shelved && { place: left ? { key: left.key, copy: left.copy } : 'first' }) }));
+    attempt(() => pushOp({ t: 'move', key: rec.key, copy: rec.copy, to }));
+    toast(`Moved ${rec.album} to cubby ${to}.`, 5000, { label: 'Undo', run: back });
+  });
 
   const onKey = (e) => {
     if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || document.querySelector('.modal, .scanner, .search-overlay:not([hidden])')) return;

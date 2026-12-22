@@ -5,7 +5,7 @@
 // the size it appears on screen, so a frame is just a few hundred cheap
 // drawImage calls, and frames are batched to one per display refresh.
 import { FAMILIES, FAMILY, artURL, recordSimilarity, whyLinked } from '../data.js';
-import { esc, coverImg, plural, icon } from '../ui.js';
+import { esc, coverImg, plural, icon, cssVar, darkTheme } from '../ui.js';
 
 const LEDE = (mode) => `Every ${mode === 'albums' ? 'album' : 'artist'} in the collection, linked to the ones it sounds most like. Thick lines are artists Deezer lists as related; thin lines are shared genre tags. Clusters show the corners of your taste.`;
 
@@ -14,7 +14,9 @@ export function mount(el, app, r) {
   const d3 = window.d3;
   let mode = r.params.get('by') === 'albums' ? 'albums' : 'artists';
   const hidden = new Set();
-  const vivid = getComputedStyle(document.documentElement).getPropertyValue('--vivid').trim() || '#8fc6e6';
+  let ink;
+  const readColours = () => { ink = { link: cssVar('--link'), text: cssVar('--text'), dim: cssVar('--text-2'), halo: cssVar('--pop'), line: cssVar('--line-2') }; };
+  readColours();
 
   el.innerHTML = `<div class="page wide">
     <div class="page-head"><h1>Connections</h1>
@@ -164,7 +166,7 @@ export function mount(el, app, r) {
     const nb = neighbours(focus);
     // links: dim ones first in one path per style, then the focused ones on top
     const lw = 1 / Math.sqrt(k);
-    for (const [kind, style, width] of [['genre', 'rgba(255,255,255,0.13)', lw], ['related', 'rgba(143,198,230,0.4)', 2.2 * lw]]) {
+    for (const [kind, style, width] of [['genre', ink.line, lw], ['related', ink.link + '66', 2.2 * lw]]) {
       ctx.globalAlpha = focus ? 0.15 : 1;
       ctx.strokeStyle = style;
       ctx.lineWidth = width;
@@ -174,7 +176,7 @@ export function mount(el, app, r) {
     }
     if (focus) {
       ctx.globalAlpha = 1;
-      ctx.strokeStyle = vivid;
+      ctx.strokeStyle = ink.link;
       for (const l of links) {
         if (l.source !== focus && l.target !== focus) continue;
         ctx.lineWidth = (l.kind === 'related' ? 2.4 : 1.4) * lw;
@@ -188,24 +190,24 @@ export function mount(el, app, r) {
     ctx.globalAlpha = 1;
     if (focus) {
       ctx.lineWidth = 3 / k;
-      ctx.strokeStyle = '#fff';
+      ctx.strokeStyle = ink.link;
       ctx.beginPath();
       if (mode === 'albums') ctx.roundRect(focus.x - focus.r - 2 / k, focus.y - focus.r - 2 / k, focus.r * 2 + 4 / k, focus.r * 2 + 4 / k, focus.r * 0.4);
       else ctx.arc(focus.x, focus.y, focus.r + 2 / k, 0, Math.PI * 2);
       ctx.stroke();
     }
     // labels for bigger artists, or the focus and its neighbours
-    ctx.font = `600 ${12 / k}px "Mona Sans", system-ui, sans-serif`;
+    ctx.font = `600 ${12 / k}px Figtree, system-ui, sans-serif`;
     ctx.textAlign = 'center';
     ctx.lineJoin = 'round';
     ctx.lineWidth = 3.5 / k;
-    ctx.strokeStyle = 'rgba(8,16,22,0.9)';
+    ctx.strokeStyle = ink.halo;
     for (const n of nodes) {
       const show = nb ? nb.has(n) : (mode === 'artists' && (n.r > 14 || k > 1.6)) || k > 2.4;
       if (!show) continue;
       const y = n.y + n.r + 14 / k;
       ctx.strokeText(n.label, n.x, y);
-      ctx.fillStyle = n === focus ? '#fff' : 'rgba(255,255,255,0.82)';
+      ctx.fillStyle = n === focus ? ink.text : ink.dim;
       ctx.fillText(n.label, n.x, y);
     }
   }
@@ -288,7 +290,9 @@ export function mount(el, app, r) {
 
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
+  const recolour = () => { readColours(); schedule(); };
+  darkTheme.addEventListener('change', recolour);
   build();
   resize();
-  return () => { sim?.stop(); cancelAnimationFrame(raf); ro.disconnect(); tip.remove(); };
+  return () => { sim?.stop(); cancelAnimationFrame(raf); ro.disconnect(); darkTheme.removeEventListener('change', recolour); tip.remove(); };
 }

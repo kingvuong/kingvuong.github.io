@@ -16,7 +16,7 @@ An interactive browser for my vinyl collection, live at https://kingvuong.github
 - **On a phone**: add the site to the home screen to open it like an app; the + button adds a record. The site also opens offline.
 - **Sharing**: each record has a link (`/r/<id>/`) that previews with its cover.
 
-The look: square like a sleeve, round like a record. Every page is painted in a flat colour from the last cover opened (`tintOf` in `assets/js/ui.js`), and only things that spin or play are round. The type is Mona Sans.
+The look is "Drive": a bright, quiet studio on big screens and the same thing in the dark on phones. One blue, Figtree at medium weight, and covers bring the rest of the colour. Every colour is a variable at the top of `assets/css/app.css`; `STUDIO` in `assets/js/views/shelf.js` has the matching 3D materials.
 
 There is no build step. It's plain HTML, CSS and JavaScript (three.js for the shelf, d3 for charts, both in `assets/vendor/`).
 

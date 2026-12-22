@@ -1,7 +1,7 @@
 // Artist index and artist pages.
 import { FAMILY, fold2, artURL } from '../data.js';
 import { playAll } from '../audio.js';
-import { esc, recordCard, wirePlayButtons, familyDot, debounce, plural, h, icon, setAmbient } from '../ui.js';
+import { esc, recordCard, wirePlayButtons, familyDot, debounce, plural, h, icon } from '../ui.js';
 
 const flag = (cc) => (cc && /^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(...[...cc].map((c) => 0x1f1a5 + c.charCodeAt(0))) : '');
 const initials = (n) => n.replace(/^the /i, '').split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
@@ -66,8 +66,6 @@ function mountArtist(el, app, id) {
   const life = a.begin ? `${a.kind === 'Person' ? 'Born' : 'Formed'} ${a.begin.slice(0, 4)}${a.beginArea ? ` in ${a.beginArea}` : ''}${a.end ? `, ended ${a.end.slice(0, 4)}` : ''}` : '';
   const span = a.years.length ? (Math.min(...a.years) === Math.max(...a.years) ? `${a.years[0]}` : `${Math.min(...a.years)}–${Math.max(...a.years)}`) : '';
 
-  const top = topRecord(a);
-  setAmbient(top);
   el.innerHTML = `<div class="page wide">
     <div class="artist-hero">
       ${avatar(a, 'ah-img', true)}

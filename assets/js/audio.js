@@ -185,7 +185,6 @@ export function mountPlayerBar(el, go) {
       shownRec = s.rec;
       img.onerror = () => { img.onerror = null; img.src = artURL(s.rec.art); };
       img.src = artURL(s.rec.small || s.rec.thumb || s.rec.art);
-      el.style.setProperty('--pb-glow', s.rec.colors?.accent || 'transparent');
     }
     $('.pb-skip').hidden = !s.queue || s.queue.i >= s.queue.of - 1;
     if (s.track !== shownTrack) {

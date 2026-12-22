@@ -1,6 +1,6 @@
 import { loadCollection, loadAlbumInfo, buildModel, fold2, locationLabel, parseCSV, toCSV, artURL } from './data.js';
-import { mountPlayerBar, onAudio, onProgress, state as audioState } from './audio.js';
-import { esc, coverImg, toast, icon, transition, loadD3, setAmbient, firstAmbient, trapTab } from './ui.js';
+import { mountPlayerBar, onProgress, state as audioState } from './audio.js';
+import { esc, coverImg, toast, icon, transition, loadD3, trapTab } from './ui.js';
 import { loadShared, onDiary, syncNow, wants, plays, addWant, canLog } from './diary.js';
 import { markSeen } from './seen.js';
 import { pendingOps, onOpsChange, saveOps, hasToken, undoOp, autoSaveOn, applyOps as applyOpsLocal } from './github.js';
@@ -204,7 +204,6 @@ async function openDrawer(id) {
   const from = lastCover && lastCover.isConnected && !panel.contains(lastCover) && lastCover.getBoundingClientRect().width > 0 ? lastCover : null;
   lastCover = null;
   const render = () => {
-    setAmbient(rec);
     if (drawerCleanup) drawerCleanup();
     if (from) from.style.viewTransitionName = '';
     drawerCleanup = renderRecord(panel, app, rec);
@@ -456,13 +455,9 @@ app.saveNow = saveNow;
 
 // ------------------------------------------------------------------ start
 mountPlayerBar(document.getElementById('playerBar'), app.go);
-// Whatever is playing tints the page, unless a record is open in front of it.
 // A soundbite listened to for a while counts as interest (flipping past one doesn't).
 let lastHeard = null;
 onProgress((p, t) => { const s = audioState(); if (t > 12 && s.rec && s.rec.id !== lastHeard) { lastHeard = s.rec.id; markSeen(s.rec.id); } });
-onAudio((s) => {
-  if (s.rec && s.playing && !drawer.classList.contains('open')) setAmbient(s.rec);
-});
 window.addEventListener('hashchange', () => { if (app.model) route(); }); // until then the first route() below will do
 (async () => {
   try {
@@ -472,7 +467,6 @@ window.addEventListener('hashchange', () => { if (app.model) route(); }); // unt
     pageEl.innerHTML = `<div class="page"><h1>Couldn't load the collection</h1><p>${esc(e.message)}</p></div>`;
     throw e;
   }
-  firstAmbient(app.model);
   renderPending();
   await route();
   document.body.classList.add('ready');

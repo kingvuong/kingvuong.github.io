@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kevin's Collection</title>
   <meta name="description" content="Kevin's vinyl collection: browse the shelf in 3D, dig through every record, and see what it says about his taste.">
-  <meta name="theme-color" content="#232426">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#f5f5f5">
+  <meta name="theme-color" media="(max-width: 760px), (max-height: 500px) and (pointer: coarse)" content="#17191a">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/assets/icons/icon-180.png">
@@ -15,19 +16,15 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <!-- the import map comes before any script so it applies to all of them -->
   <script type="importmap">{ "imports": { "three": "/assets/vendor/three-shelf.min.js", "barcode": "/assets/vendor/barcode.min.js", "tesseract": "/assets/vendor/tesseract/tesseract.esm.min.js" } }</script>
-  <link rel="preload" href="/assets/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/app.css">
-  <script>try { document.documentElement.style.cssText = JSON.parse(localStorage.getItem('rc.tint')).vars } catch (e) {} // last visit's colour, before the first paint</script>
   <link rel="modulepreload" href="/assets/js/main.js">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="dock">
-      <a class="brand" href="#/" aria-label="Kevin's Collection, home">
-        <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#fff"/><circle cx="16" cy="16" r="11" fill="none" stroke="#000" stroke-opacity=".2"/><circle class="lbl" cx="16" cy="16" r="5.4"/><circle cx="16" cy="16" r="1.4" fill="#111"/></svg>
-        <span>Kevin's Collection</span>
-      </a>
+      <a class="brand" href="#/" aria-label="Kevin's Collection, home">Kevin’s Collection</a>
       <nav class="nav" aria-label="Sections">
         <a href="#/" data-nav="shelf">Shelf</a>
         <a href="#/records" data-nav="records">Records</a>
@@ -48,7 +45,6 @@
       </div>
     </div>
   </header>
-  <div class="ambient" aria-hidden="true"></div>
 
   <!-- phones: sections live in a tab bar at the bottom, in thumb reach -->
   <nav class="tabbar" aria-label="Sections">
