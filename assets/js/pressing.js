@@ -30,11 +30,14 @@ export function pickPressing({ query = '', title = 'Find it on Discogs', photo =
       done = true;
       el.remove();
       document.removeEventListener('keydown', onKey, true);
+      removeEventListener('hashchange', cancel);
       resolve(hit);
     };
     // Capture, so Escape closes only this (it sits on top of another dialog).
     const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); finish(null); } };
     document.addEventListener('keydown', onKey, true);
+    const cancel = () => finish(null);
+    addEventListener('hashchange', cancel); // the back button or gesture
     el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('[data-cancel]')) finish(null); });
 
     // ---- results

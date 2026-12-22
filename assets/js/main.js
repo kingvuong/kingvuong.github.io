@@ -1,6 +1,6 @@
 import { loadCollection, loadAlbumInfo, buildModel, fold2, locationLabel, parseCSV, toCSV, artURL } from './data.js';
 import { mountPlayerBar, onProgress, state as audioState } from './audio.js';
-import { esc, coverImg, toast, icon, transition, loadD3, trapTab } from './ui.js';
+import { esc, coverImg, toast, icon, transition, loadD3, trapTab, initTheme, reducedMotion } from './ui.js';
 import { loadShared, onDiary, syncNow, wants, plays, addWant, canLog } from './diary.js';
 import { markSeen } from './seen.js';
 import { pendingOps, onOpsChange, saveOps, hasToken, undoOp, autoSaveOn, applyOps as applyOpsLocal } from './github.js';
@@ -98,7 +98,10 @@ async function route(force = false) {
   }
   if (r.name === 'add') {
     // Home-screen shortcut and the + button: the Edit page with Add open.
+    // Wait for that step to finish: dialogs close when the page changes.
+    const moved = new Promise((r) => addEventListener('hashchange', r, { once: true }));
     location.replace('#/edit');
+    await moved;
     const { openAdd } = await import('./views/edit.js');
     openAdd(app, { scan: r.params.has('scan') });
     return;
@@ -122,6 +125,8 @@ function setNav(name) {
     const on = a.dataset.nav === section;
     a.classList.toggle('active', on);
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    // where the row of sections doesn't fit, keep the current one in view
+    if (on && a.parentElement.matches('.nav')) a.parentElement.scrollLeft = a.offsetLeft - a.parentElement.offsetLeft - 60;
   });
   document.body.dataset.view = name;
   moreSheet.hidden = true;
@@ -191,8 +196,11 @@ document.addEventListener('pointerdown', (e) => {
   lastCover = a?.querySelector('img') || null;
 }, { capture: true });
 
-/** The page behind an open record can't be clicked, tabbed to or read out. */
-function setBehind(on) { document.querySelectorAll('.topbar, .tabbar, #main').forEach((x) => (x.inert = on)); }
+/** The page behind an open record can't be clicked, tabbed to or read out. The tab bar can: it stays in view on phones. */
+function setBehind(on) {
+  document.querySelectorAll('.topbar, #main').forEach((x) => (x.inert = on));
+  shelf?.cover(on);
+}
 
 async function openDrawer(id) {
   const rec = app.model.byId.get(id);
@@ -339,7 +347,14 @@ app.openSearch = openSearch;
 // "More" sheet on phones (sections that don't fit in the tab bar)
 const moreSheet = document.getElementById('moreSheet');
 document.querySelector('[data-more]')?.addEventListener('click', (e) => { e.stopPropagation(); moreSheet.hidden = !moreSheet.hidden; });
+// A tap anywhere else closes it. The scrim takes that tap, so it can't also land on what's underneath.
 document.addEventListener('click', (e) => { if (!moreSheet.hidden && !moreSheet.contains(e.target)) moreSheet.hidden = true; });
+document.querySelector('[data-more-close]').onclick = () => { moreSheet.hidden = true; };
+// Tapping the tab you're already on goes back to the top of the page.
+document.querySelector('.tabbar').addEventListener('click', (e) => {
+  const a = e.target.closest('a');
+  if (a && a.hash === location.hash) scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+});
 
 document.addEventListener('keydown', (e) => {
   if (document.querySelector('.modal, .scanner')) return; // a dialog on top handles its own keys
@@ -374,10 +389,10 @@ function renderPending() {
       ${saving ? '' : `<button class="btn ghost small" data-undo>${icon('undo-2', 15)}Undo</button>`}`;
     return;
   }
-  pendingBar.innerHTML = `<span class="pb-count">${saveError ? `<span class="warn">${esc(saveError)}</span>` : `<b>${ops.length}</b> unsaved change${ops.length > 1 ? 's' : ''}`}</span>
+  pendingBar.innerHTML = `<span class="pb-count">${saveError ? `<span class="warn">${esc(saveError)}</span>` : `<b>${ops.length}</b> unsaved<span class="wide"> change${ops.length > 1 ? 's' : ''}</span>`}</span>
     <button class="btn ghost small" data-undo>${icon('undo-2', 15)}Undo</button>
     <a class="btn ghost small" href="#/edit">Review</a>
-    <button class="btn small primary" data-save>${hasToken() ? (saveError ? 'Try again' : 'Save to GitHub') : 'Connect GitHub to save'}</button>`;
+    <button class="btn small primary" data-save>${hasToken() ? (saveError ? 'Try again' : 'Save<span class="wide"> to GitHub</span>') : 'Connect GitHub<span class="wide"> to save</span>'}</button>`;
 }
 
 /** Visitors see Listening and Wishlist only when there's something shared in them. */
@@ -454,6 +469,7 @@ onOpsChange(async (ops) => {
 app.saveNow = saveNow;
 
 // ------------------------------------------------------------------ start
+initTheme();
 mountPlayerBar(document.getElementById('playerBar'), app.go);
 // A soundbite listened to for a while counts as interest (flipping past one doesn't).
 let lastHeard = null;

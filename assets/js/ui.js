@@ -105,8 +105,39 @@ export function debounce(fn, ms) {
 
 export function plural(n, one, many = one + 's') { return `${n} ${n === 1 ? one : many}`; }
 
-/** Phones get the dark theme (the same test as in app.css). For what CSS can't reach: canvases and 3D. (The tests load this file without a browser.) */
-export const darkTheme = globalThis.matchMedia?.('(max-width: 760px), (max-height: 500px) and (pointer: coarse)');
+// ------------------------------------------------------------------ light and dark
+// The theme is <html data-theme>, set by a line in index.html before the first
+// paint. Until someone picks one, phones are dark and bigger screens light.
+// (The tests load this file without a browser.)
+const root = globalThis.document?.documentElement;
+/** For what CSS can't reach (canvases and 3D). Fires 'change', like a media query. */
+export const darkTheme = new EventTarget();
+Object.defineProperty(darkTheme, 'matches', { get: () => root?.dataset.theme === 'dark' });
+const savedTheme = () => { try { const t = localStorage.getItem('rc.theme'); return t === 'light' || t === 'dark' ? t : null; } catch { return null; } };
+
+function applyTheme() {
+  const t = savedTheme() || (globalThis.phoneScreen?.matches ? 'dark' : 'light');
+  const changed = root.dataset.theme !== t;
+  root.dataset.theme = t;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', cssVar('--bg'));
+  document.querySelectorAll('[data-theme-toggle]').forEach((b) => {
+    const label = t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    b.title = label;
+    b.setAttribute('aria-label', label);
+  });
+  if (changed) darkTheme.dispatchEvent(new Event('change'));
+}
+/** Wire up the light and dark button. The choice is kept in this browser. */
+export function initTheme() {
+  applyTheme();
+  document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => {
+    const to = darkTheme.matches ? 'light' : 'dark';
+    try { localStorage.setItem('rc.theme', to); applyTheme(); }
+    catch { toast("This browser is blocking storage, so the theme can't be changed."); }
+  }));
+  globalThis.phoneScreen?.addEventListener('change', applyTheme); // a phone turned sideways, a window made narrow
+  addEventListener('storage', (e) => { if (e.key === 'rc.theme') applyTheme(); }); // changed in another tab
+}
 /** The value of one of app.css's colours, e.g. cssVar('--text'). */
 export const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
