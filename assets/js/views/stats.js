@@ -2,8 +2,8 @@
 import { FAMILIES, FAMILY, fmtDuration, artURL, CUBBIES } from '../data.js';
 import { esc, coverImg, plural } from '../ui.js';
 
-const ACCENT = '#8fc6e6';
-const SURFACE = '#0e1820'; // panel colour, for the gap ring around dots
+const ACCENT = '#dcdcdc'; // one-series charts are plain; colour is kept for genre families
+const SURFACE = '#131313'; // panel colour, for the gap ring around dots
 const COUNTRY = new Intl.DisplayNames(['en'], { type: 'region' });
 
 export function mount(el, app) {
@@ -27,7 +27,7 @@ export function mount(el, app) {
   const coverage = Math.round((uniq.filter((x) => x.matched.itunes || x.matched.deezer || x.matched.mb).length / uniq.length) * 100);
 
   el.innerHTML = `<div class="page wide">
-    <div class="page-head"><div class="kicker">What the shelf says</div><h1>Stats & taste</h1>
+    <div class="page-head"><h1>Stats & taste</h1>
       <p class="lede">${insight()}</p></div>
     <div class="tiles">
       ${tile('Records', R.length, `${plural(m.artists.length, 'artist')}`)}
@@ -97,7 +97,7 @@ export function mount(el, app) {
     svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(4)).join('line').attr('x1', ml).attr('x2', w - 10).attr('y1', y).attr('y2', y);
     svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${h - mb})`).call(d3.axisBottom(x).ticks(6).tickSizeOuter(0));
     svg.append('g').selectAll('text').data(y.ticks(4)).join('text').attr('x', ml - 6).attr('y', y).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => d);
-    svg.append('path').datum(days).attr('fill', 'rgb(143 198 230 / 0.14)').attr('d', d3.area().curve(d3.curveStepAfter).x((d) => x(d.date)).y0(h - mb).y1((d) => y(d.total)));
+    svg.append('path').datum(days).attr('fill', 'rgb(255 255 255 / 0.1)').attr('d', d3.area().curve(d3.curveStepAfter).x((d) => x(d.date)).y0(h - mb).y1((d) => y(d.total)));
     svg.append('path').datum(days).attr('fill', 'none').attr('stroke', ACCENT).attr('stroke-width', 2).attr('d', d3.line().curve(d3.curveStepAfter).x((d) => x(d.date)).y((d) => y(d.total)));
     // Label the biggest days, skipping any that would sit on top of another label
     const big = [];

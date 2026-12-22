@@ -235,7 +235,7 @@ export function buildModel(rows, enriched = {}, head = ['Artist', 'Album', 'Loca
       itunesId: it?.id || null,
       deezerId: dz?.id || null,
       matched: { itunes: !!it, deezer: !!dz, mb: !!mb, wiki: !!wiki },
-      search: fold(`${r.Artist} ${r.Album} ${tags.slice(0, 6).map(([t]) => t).join(' ')} ${year || ''} ${dz?.label || ''}`),
+      search: fold(`${r.Artist} ${r.Album} ${tags.slice(0, 6).map(([t]) => t).join(' ')} ${year || ''} ${dz?.label || ''} ${r.Label || ''} ${artistInfo.mb?.area || ''}`),
     };
   });
 

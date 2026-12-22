@@ -37,8 +37,10 @@ jobs:
           ref: main # the latest main, including any album info just committed
       - name: Version the files so browsers never mix old and new ones
         run: node scripts/stamp.mjs
+      - name: A page per record, so shared links show the cover
+        run: node scripts/share-pages.mjs
       - name: Leave out files the site doesn't need
-        run: rm -rf node_modules scripts package.json package-lock.json data/enrich-log.txt .github
+        run: rm -rf node_modules scripts test package.json package-lock.json data/enrich-log.txt .github
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

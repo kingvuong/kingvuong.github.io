@@ -1,0 +1,22 @@
+name: Checks
+
+# The tests, on every pull request and every push to main.
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ['assets/js/**', 'scripts/**', 'test/**', 'sw.js', 'index.html', 'package.json', '.github/workflows/checks.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test

@@ -17,7 +17,7 @@ export function mount(el, app, r) {
   const vivid = getComputedStyle(document.documentElement).getPropertyValue('--vivid').trim() || '#8fc6e6';
 
   el.innerHTML = `<div class="page wide">
-    <div class="page-head"><div class="kicker">${icon('waypoints', 14)}How it all links up</div><h1>Connections</h1>
+    <div class="page-head"><h1>Connections</h1>
       <p class="lede">${LEDE(mode)}</p></div>
     <div class="toolbar">
       <div class="seg" role="group" aria-label="Show"><button data-mode="artists">Artists</button><button data-mode="albums">Albums</button></div>
@@ -195,7 +195,7 @@ export function mount(el, app, r) {
       ctx.stroke();
     }
     // labels for bigger artists, or the focus and its neighbours
-    ctx.font = `600 ${12 / k}px "Plus Jakarta Sans", system-ui, sans-serif`;
+    ctx.font = `600 ${12 / k}px "Mona Sans", system-ui, sans-serif`;
     ctx.textAlign = 'center';
     ctx.lineJoin = 'round';
     ctx.lineWidth = 3.5 / k;
@@ -279,7 +279,7 @@ export function mount(el, app, r) {
     const b = e.target.closest('[data-mode]');
     if (b && b.dataset.mode !== mode) {
       mode = b.dataset.mode;
-      history.replaceState(null, '', `#/connections${mode === 'albums' ? '?by=albums' : ''}`);
+      history.replaceState(history.state, '', `#/connections${mode === 'albums' ? '?by=albums' : ''}`);
       build();
     }
     const f = e.target.closest('[data-fam]');

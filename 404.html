@@ -3,5 +3,6 @@
 <script>
   // Old links (/collection/, /random/) and anything else land on the app.
   var p = location.pathname.replace(/\/+$/, '');
-  location.replace(p === '/random' ? '/#/random' : p === '/collection' ? '/#/records' : '/');
+  var rec = p.match(/^\/r\/([a-z0-9-]+)$/); // a record added a moment ago, before its share page exists
+  location.replace(rec ? '/#/record/' + rec[1] : p === '/random' ? '/#/random' : p === '/collection' ? '/#/records' : '/');
 </script></head><body></body></html>

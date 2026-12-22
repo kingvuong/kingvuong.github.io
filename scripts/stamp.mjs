@@ -3,7 +3,7 @@
 // never mixes files from an old deploy with files from a new one (GitHub Pages
 // lets browsers keep each file for 10 minutes). Script modules import each
 // other by relative path, so those are versioned through the page's import map.
-import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 const root = process.argv[2] || '.';
@@ -30,4 +30,16 @@ html = html.replace(mapMatch[0], `<script type="importmap">${JSON.stringify(map)
 let n = 0;
 html = html.replace(/(href|src)="(\/assets\/(?:css|js)\/[^"?]+\.(?:css|js))"/g, (_, attr, u) => { n++; return `${attr}="${stamp(u)}"`; });
 writeFileSync(file, html);
+
+// The offline worker keeps the page, its code and the data. The barcode and
+// cover-reading files are large, so those are only kept once they've been used.
+const sw = join(root, 'sw.js');
+const keep = [
+  '/', '/manifest.webmanifest', '/assets/favicon.svg', '/_data/collection.csv', '/data/site.json', '/data/discover.json', '/data/diary.json',
+  ...Object.values(map.imports).filter((u) => !/barcode\.min|tesseract/.test(u)),
+  ...[...html.matchAll(/href="(\/assets\/css\/[^"]+)"/g)].map((m) => m[1]),
+  ...walk(join(root, 'assets/fonts')).filter((p) => p.endsWith('.woff2')).map(url),
+  '/assets/vendor/d3.min.js',
+].filter((u) => existsSync(join(root, u.split('?')[0])));
+writeFileSync(sw, readFileSync(sw, 'utf8').replace("const VERSION = 'dev';", `const VERSION = '${v}';`).replace('const FILES = [];', `const FILES = ${JSON.stringify(keep)};`));
 console.log(`Versioned ${Object.keys(map.imports).length} modules and ${n} links as v=${v}`);

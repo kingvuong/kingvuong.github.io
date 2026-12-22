@@ -4,9 +4,10 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three';
 import { SEVEN_INCH_CUBBIES, FAMILY, fmtDuration, artURL } from '../data.js';
-import { esc, playButton, wirePlayButtons, toast, icon, tintStyle, tintOf, setAmbient } from '../ui.js';
+import { esc, playButton, wirePlayButtons, toast, icon, tintStyle, tintOf, setAmbient, ambientRecord } from '../ui.js';
 import { play, stop, onAudio, onProgress, state as audioState } from '../audio.js';
-import { pushOp, pendingOps, hasToken, autoSaveOn } from '../github.js';
+import { pushOp, hasToken, autoSaveOn } from '../github.js';
+import { spinning } from '../spinning.js';
 
 // ---- real-world sizes in centimetres (KALLAX 147 x 77 x 39, underframe adds 17)
 const W = 147, H = 77, D = 39, T = 3.9, t = 1.6, CUBE = 33.5, LEGS = 17;
@@ -33,7 +34,7 @@ export async function createShelf(root, app) {
     return { show() {}, hide() {}, setModel() {} };
   }
   // spines are drawn with the site's typeface, so make sure it has arrived (but don't wait long)
-  await Promise.race([document.fonts?.load('600 17px "Plus Jakarta Sans"'), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
+  await Promise.race([document.fonts?.load('700 condensed 19px "Mona Sans"'), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
   root.innerHTML = '';
   root.appendChild(canvas);
   const ui = document.createElement('div');
@@ -56,8 +57,8 @@ export async function createShelf(root, app) {
   renderer.shadowMap.needsUpdate = true;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#081016');
-  scene.fog = new THREE.Fog('#081016', 420, 950);
+  scene.background = new THREE.Color('#232426');
+  scene.fog = new THREE.Fog('#232426', 420, 950);
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.35;
@@ -66,14 +67,14 @@ export async function createShelf(root, app) {
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
   // ------------------------------------------------------------ room
-  const wall = buildRoom(scene, maxAniso);
+  const room = buildRoom(scene, maxAniso);
   const shelfGroup = buildKallax(maxAniso);
   scene.add(shelfGroup);
   const lampLight = buildLamp(scene);
   const turntable = buildTurntable(scene);
 
   // lights
-  scene.add(new THREE.HemisphereLight('#d6e6f2', '#0b1218', 0.6));
+  scene.add(new THREE.HemisphereLight('#ffffff', '#1a1a1a', 0.7));
   const key = new THREE.DirectionalLight('#f4f8ff', 2.3);
   key.position.set(-120, 260, 220);
   key.castShadow = true;
@@ -82,24 +83,25 @@ export async function createShelf(root, app) {
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.6;
   scene.add(key);
-  const fill = new THREE.DirectionalLight('#8fc6e6', 0.45);
+  const fill = new THREE.DirectionalLight('#ffffff', 0.45);
   fill.position.set(200, 80, 160);
   scene.add(fill);
 
-  // The afterglow, in 3D: a soft glow on the wall behind the shelf, in the colour
-  // of whichever record is out. It's part of the wall itself (an emissive map), so
-  // there's no extra layer to draw or to flicker against the picture disc.
-  const glow = wall.material;
-  const washTarget = new THREE.Color();
-  const hslColor = (css, target, scale = 1) => {
-    const m = /hsl\((\d+) (\d+)% (\d+)%\)/.exec(css);
-    if (m) target.setHSL(+m[1] / 360, +m[2] / 100, +m[3] / 100, THREE.SRGBColorSpace);
-    else target.set(css);
-    return target.multiplyScalar(scale);
+  // The wall is painted in the colour of whichever record is out, like the rest
+  // of the site, and the rug in its accent. Both ease from one to the next.
+  const paint = { wall: room.wall.material.color, rug: room.rug.material.color };
+  const wallWant = new THREE.Color(), rugWant = new THREE.Color();
+  const setWash = (rec) => {
+    const t = tintOf(rec || ambientRecord());
+    wallWant.set(t.raise);
+    rugWant.set(t.vivid).multiplyScalar(0.55);
+    invalidate();
   };
-  const setWash = (rec) => { hslColor(tintOf(rec).vivid, washTarget, 0.3); invalidate(); };
-  hslColor(tintOf(null).vivid, glow.emissive, 0.3);
-  washTarget.copy(glow.emissive);
+  { const t = tintOf(ambientRecord()); wallWant.set(t.raise); rugWant.set(t.vivid).multiplyScalar(0.55); }
+  paint.wall.copy(wallWant); paint.rug.copy(rugWant);
+  scene.background.copy(paint.wall).multiplyScalar(0.5);
+  scene.fog.color.copy(scene.background);
+  const far = (a, b) => Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b);
 
   // ------------------------------------------------------------ records
   // Covers are decoded off the main thread (ImageBitmap) so flipping never stutters
@@ -304,14 +306,13 @@ export async function createShelf(root, app) {
   // ------------------------------------------------------------ HTML overlay
   // Soundbites play as records come out, unless that's been switched off.
   let autoplay = localStorage.getItem('rc.autoplay') !== '0';
-  const shelvedCount = model.records.filter((r) => /^[1-8]$/.test(r.location)).length;
   ui.innerHTML = `
     <div class="shelf-intro" data-intro>
-      <div class="kicker">${icon('library-big', 14)}IKEA Kallax · ${shelvedCount} records</div>
+      <div class="kicker">${icon('library-big', 14)}IKEA Kallax · <span data-shelved></span>&nbsp;records</div>
       <h1>The shelf</h1>
       <p>Pick a cubby to flip through it, one record at a time.</p>
     </div>
-    <div class="shelf-hint" data-hint><span>Click a cubby</span><span>Drag to look around</span></div>
+    <div class="shelf-hint" data-hint><span>${matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click'} a cubby</span><span>Drag to look around</span></div>
     <a class="btn small shelf-back" href="#/" data-back hidden>${icon('arrow-left', 16)}Whole shelf</a>
     <label class="switch shelf-auto" data-auto-wrap hidden><input type="checkbox" data-auto ${autoplay ? 'checked' : ''}> Play as I flip</label>
     <div class="flip-dock" data-dock>
@@ -430,7 +431,7 @@ export async function createShelf(root, app) {
     if (!list.length) {
       toast(`Cubby ${loc} is empty.`);
       if (view.mode !== 'overview') setOverview();
-      history.replaceState(null, '', '#/');
+      history.replaceState(history.state, '', '#/');
       return;
     }
     const idx = recId ? list.findIndex((it) => it.rec.id === recId) : -1;
@@ -469,7 +470,7 @@ export async function createShelf(root, app) {
     clearTimeout(urlTimer);
     setWash(it.rec);
     urlTimer = setTimeout(() => {
-      if (visible && view.mode === 'flip') history.replaceState(null, '', `#/shelf/${view.cubby}/${it.rec.id}`);
+      if (visible && view.mode === 'flip') history.replaceState(history.state, '', `#/shelf/${view.cubby}/${it.rec.id}`);
       setAmbient(it.rec); // the rest of the site picks up the colour too, once flipping pauses
     }, 250);
     document.title = `${it.rec.album} · Shelf`;
@@ -639,7 +640,7 @@ export async function createShelf(root, app) {
   }
 
   const onKey = (e) => {
-    if (!visible || document.body.classList.contains('drawer-open')) return;
+    if (!visible || document.querySelector('.drawer.open, .modal, .scanner, .search-overlay:not([hidden])')) return;
     if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) && document.activeElement.type !== 'range' && document.activeElement.type !== 'checkbox') return;
     if (view.mode !== 'flip') return;
     const list = byCubby.get(view.cubby);
@@ -769,10 +770,12 @@ export async function createShelf(root, app) {
     // turntable spins with the preview
     if (audioState().playing) { turntable.platter.rotation.y -= dt * 3.49; moving = true; } // 33⅓ rpm
 
-    // wall glow fades toward the current record's colour
-    const wc = glow.emissive;
-    if (Math.abs(wc.r - washTarget.r) + Math.abs(wc.g - washTarget.g) + Math.abs(wc.b - washTarget.b) > 0.004) {
-      wc.lerp(washTarget, 1 - Math.exp(-3 * dt));
+    // the wall and rug ease to the current record's colours
+    if (far(paint.wall, wallWant) + far(paint.rug, rugWant) > 0.004) {
+      const k = 1 - Math.exp(-4 * dt);
+      paint.wall.lerp(wallWant, k); paint.rug.lerp(rugWant, k);
+      scene.background.copy(paint.wall).multiplyScalar(0.5);
+      scene.fog.color.copy(scene.background);
       moving = true;
     }
 
@@ -824,6 +827,7 @@ export async function createShelf(root, app) {
   }
 
   function updateLabels() {
+    $('[data-shelved]').textContent = items.length;
     for (const n of ['1', '2', '3', '4', '5', '6', '7', '8']) {
       const k = byCubby.get(n)?.length || 0;
       labelEls[n].innerHTML = `<b>${n}</b> · ${k || 'empty'}`;
@@ -833,13 +837,15 @@ export async function createShelf(root, app) {
   let turntableRec;
   function turntableLabel(s = audioState()) {
     if (s.playing) invalidate(); // keep the platter turning
-    if (s.rec === turntableRec) return;
-    turntableRec = s.rec;
+    // Between soundbites, the platter holds whatever is on the real turntable.
+    const on = s.rec || model.byId.get(spinning()?.id) || null;
+    if (on === turntableRec) return;
+    turntableRec = on;
     const m = turntable.label.material;
-    if (s.rec) { m.map = recSmall(s.rec); m.color.set('#fff'); }
-    else { m.map = null; m.color.set('#b8432f'); }
+    if (on) { m.map = recSmall(on); m.color.set('#fff'); }
+    else { m.map = null; m.color.set('#dddddd'); }
     m.needsUpdate = true;
-    turntable.record.visible = !!s.rec;
+    turntable.record.visible = !!on;
     shadowsDirty = true;
     invalidate();
   }
@@ -865,6 +871,7 @@ export async function createShelf(root, app) {
       } else if (view.mode !== 'overview') setOverview();
       else overviewCamera();
       flipClass();
+      turntableLabel();
       invalidate();
     },
     hide() {
@@ -932,10 +939,10 @@ function buildRoom(scene, aniso) {
       while (x < w) {
         const len = 300 + r() * 400;
         const l = 11 + r() * 4;
-        g.fillStyle = `hsl(205 20% ${l}%)`;
+        g.fillStyle = `hsl(0 0% ${l}%)`;
         g.fillRect(x, (i * h) / rows, len, h / rows);
         for (let k = 0; k < 12; k++) {
-          g.strokeStyle = `rgba(160,190,210,${0.03 + r() * 0.05})`;
+          g.strokeStyle = `rgba(190,190,190,${0.03 + r() * 0.05})`;
           g.lineWidth = 1;
           const yy = (i * h) / rows + r() * (h / rows);
           g.beginPath(); g.moveTo(x, yy); g.bezierCurveTo(x + len / 3, yy + r() * 6 - 3, x + (2 * len) / 3, yy + r() * 6 - 3, x + len, yy); g.stroke();
@@ -956,7 +963,7 @@ function buildRoom(scene, aniso) {
 
   // rug in front of the shelf
   const rugTex = canvasTexture(256, 256, (g, w, h) => {
-    g.fillStyle = '#26343e'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#d8d8d8'; g.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 4) for (let x = 0; x < w; x += 4) {
       g.fillStyle = (x + y) % 8 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.06)';
       g.fillRect(x, y, 3, 3);
@@ -971,31 +978,18 @@ function buildRoom(scene, aniso) {
   // wall
   const wallTex = canvasTexture(256, 256, (g, w, h) => {
     const r = rand(11);
-    g.fillStyle = '#0f1a22'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 3000; i++) { g.fillStyle = `rgba(0,0,0,${r() * 0.06})`; g.fillRect(r() * w, r() * h, 2, 2); }
   }, aniso, [8, 4]);
-  // a soft round glow behind the shelf, tinted at run time through the emissive colour
-  const glowTex = canvasTexture(256, 256, (g, w, h) => {
-    g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
-    const grd = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
-    grd.addColorStop(0, '#fff');
-    grd.addColorStop(0.35, 'rgb(170,170,170)');
-    grd.addColorStop(1, '#000');
-    g.fillStyle = grd; g.fillRect(0, 0, w, h);
-  });
-  // place it over a 520 x 330 area centred just above the middle of the shelf (the wall is 900 x 400)
-  const gw = 520, gh = 330, gy = LEGS + H * 0.62;
-  glowTex.repeat.set(900 / gw, 400 / gh);
-  glowTex.offset.set(-((450 - gw / 2) / 900) * (900 / gw), -((gy - gh / 2) / 400) * (400 / gh));
-  const wall = new THREE.Mesh(new THREE.PlaneGeometry(900, 400), new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.95, emissiveMap: glowTex, emissive: '#000000' }));
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(900, 400), new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.95 }));
   wall.position.set(0, 200, WALL_Z);
   wall.receiveShadow = true;
   scene.add(wall);
-  const skirting = new THREE.Mesh(new THREE.BoxGeometry(900, 8, 1.2), new THREE.MeshStandardMaterial({ color: '#22323d', roughness: 0.6 }));
+  const skirting = new THREE.Mesh(new THREE.BoxGeometry(900, 8, 1.2), new THREE.MeshStandardMaterial({ color: '#ece9e4', roughness: 0.6 }));
   skirting.position.set(0, 4, WALL_Z + 0.6);
   skirting.receiveShadow = true;
   scene.add(skirting);
-  return wall;
+  return { wall, rug };
 }
 
 function buildKallax(aniso) {
@@ -1032,7 +1026,7 @@ function buildKallax(aniso) {
     const c = cubbyOf(n);
     const tx = canvasTexture(64, 64, (ctx) => {
       ctx.fillStyle = 'rgba(70,50,30,0.55)';
-      ctx.font = '700 40px "Plus Jakarta Sans", sans-serif';
+      ctx.font = '700 40px "Mona Sans", sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(String(n), 32, 34);
     });
@@ -1065,13 +1059,13 @@ function buildLamp(scene) {
 
 function buildTurntable(scene) {
   const g = new THREE.Group();
-  const plinth = new THREE.Mesh(new THREE.BoxGeometry(45, 9, 36), new THREE.MeshStandardMaterial({ color: '#2a2522', roughness: 0.4, metalness: 0.1 }));
+  const plinth = new THREE.Mesh(new THREE.BoxGeometry(45, 9, 36), new THREE.MeshStandardMaterial({ color: '#1b1b1b', roughness: 0.4, metalness: 0.1 }));
   plinth.position.y = 4.5;
   const platter = new THREE.Group();
   const plate = new THREE.Mesh(new THREE.CylinderGeometry(15, 15, 1.6, 64), new THREE.MeshStandardMaterial({ color: '#bfbfbf', metalness: 0.8, roughness: 0.3 }));
   const record = new THREE.Mesh(new THREE.CylinderGeometry(15, 15, 0.2, 64), new THREE.MeshStandardMaterial({ color: '#0d0d0d', roughness: 0.3, map: grooveTexture() }));
   record.position.y = 0.9;
-  const label = new THREE.Mesh(new THREE.CircleGeometry(5, 40), new THREE.MeshStandardMaterial({ color: '#b8432f', roughness: 0.6 }));
+  const label = new THREE.Mesh(new THREE.CircleGeometry(5, 40), new THREE.MeshStandardMaterial({ color: '#dddddd', roughness: 0.6 }));
   label.rotation.x = -Math.PI / 2;
   label.position.y = 1.05;
   const spindle = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 2, 12), new THREE.MeshStandardMaterial({ color: '#ddd', metalness: 0.9, roughness: 0.2 }));
@@ -1122,16 +1116,16 @@ function makeSpineAtlas(records) {
     g.fillRect(x, y + SH - 46, SW, 46);
     g.globalAlpha = 1;
     const lum = luminance(bg);
-    g.fillStyle = lum > 0.45 ? '#081016' : '#ffffff';
+    g.fillStyle = lum > 0.45 ? '#111111' : '#ffffff';
     g.save();
     g.translate(x + SW / 2, y + 10);
     g.rotate(Math.PI / 2);
     g.textBaseline = 'middle';
-    g.font = '700 17px "Plus Jakarta Sans", sans-serif';
+    g.font = '800 condensed 20px "Mona Sans", sans-serif';
     const artist = rec.artist.toUpperCase();
     g.fillText(artist, 0, 0, 200);
     const aw = Math.min(200, g.measureText(artist).width);
-    g.font = '500 16px "Plus Jakarta Sans", sans-serif';
+    g.font = '500 condensed 19px "Mona Sans", sans-serif';
     g.fillText(rec.album, aw + 12, 0, SH - aw - 80);
     g.restore();
     slots.set(rec.id, {
