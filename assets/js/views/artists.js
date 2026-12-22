@@ -1,6 +1,7 @@
 // Artist index and artist pages.
 import { FAMILY, fold2, artURL } from '../data.js';
-import { esc, recordCard, wirePlayButtons, familyDot, debounce, plural, h, icon, glowOf, setAmbient } from '../ui.js';
+import { playAll } from '../audio.js';
+import { esc, recordCard, wirePlayButtons, familyDot, debounce, plural, h, icon, setAmbient } from '../ui.js';
 
 const flag = (cc) => (cc && /^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(...[...cc].map((c) => 0x1f1a5 + c.charCodeAt(0))) : '');
 const initials = (n) => n.replace(/^the /i, '').split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
@@ -9,7 +10,7 @@ const avatar = (a, cls = '', large = false) => a.picture
   ? `<img class="${cls}" src="${esc(large ? a.pictureLarge || a.picture : a.picture)}" alt="" width="${large ? 560 : 264}" height="${large ? 560 : 264}" ${large ? '' : 'loading="lazy"'} decoding="async" data-alt="${esc(artURL(large ? topRecord(a).cover : topRecord(a).thumb))}" onerror="this.onerror=null;this.src=this.dataset.alt">`
   : `<span class="${cls} avatar-fallback" style="--c:${FAMILY[a.family].color}">${esc(initials(a.name))}</span>`;
 const topRecord = (a) => a.records.slice().sort((x, y) => (y.fans || 0) - (x.fans || 0))[0];
-const artistCard = (a, sub = true) => `<a class="artist-card" href="#/artist/${a.id}" style="--c:${glowOf(topRecord(a))}">
+const artistCard = (a, sub = true) => `<a class="artist-card" href="#/artist/${a.id}">
   ${avatar(a, 'ac-img')}
   <div class="ac-name">${esc(a.name)}</div>
   ${sub ? `<div class="ac-sub">${familyDot(a.family)} ${plural(a.records.length, 'record')}${a.country ? ` · ${flag(a.country)}` : ''}</div>` : ''}</a>`;
@@ -21,7 +22,7 @@ export function mount(el, app, r) {
 function mountIndex(el, app, r) {
   const m = app.model;
   el.innerHTML = `<div class="page wide">
-    <div class="page-head"><div class="kicker">Who's on the shelf</div><h1>Artists</h1><p class="lede"><b>${m.artists.length} artists</b> across ${m.records.length} records.</p></div>
+    <div class="page-head"><h1>Artists</h1><p class="lede"><b>${m.artists.length} artists</b> across ${m.records.length} records.</p></div>
     <div class="toolbar">
       <label class="search-field-inline"><span class="sr-only">Filter artists</span>${icon('search', 16)}<input type="search" data-q placeholder="Filter artists or genres…" autocomplete="off"></label>
       <label class="select-pill"><span>Sort</span><select data-sort aria-label="Sort">
@@ -50,7 +51,7 @@ function mountIndex(el, app, r) {
     list.replaceChildren(frag);
   };
   q.addEventListener('input', debounce(render, 90));
-  sortSel.addEventListener('change', () => { history.replaceState(null, '', `#/artists?sort=${sortSel.value}`); render(); });
+  sortSel.addEventListener('change', () => { history.replaceState(history.state, '', `#/artists?sort=${sortSel.value}`); render(); });
   render();
 }
 
@@ -68,7 +69,7 @@ function mountArtist(el, app, id) {
   const top = topRecord(a);
   setAmbient(top);
   el.innerHTML = `<div class="page wide">
-    <div class="artist-hero" style="--glow:${glowOf(top)}">
+    <div class="artist-hero">
       ${avatar(a, 'ah-img', true)}
       <div>
         <div class="kicker">${familyDot(a.family)} ${esc(FAMILY[a.family].name)}${a.country ? ` · ${flag(a.country)} ${esc(a.area || a.country)}` : ''}</div>
@@ -78,7 +79,7 @@ function mountArtist(el, app, id) {
       </div>
     </div>
     ${a.wiki ? `<p class="prose wide-prose">${esc(a.wiki.extract)} <a class="more" href="${esc(a.wiki.url)}" target="_blank" rel="noopener">Wikipedia${icon('arrow-up-right', 14)}</a></p>` : ''}
-    <h2 class="group-h">In the collection <span>${recs.length}</span></h2>
+    <h2 class="group-h">In the collection <span>${recs.length}</span>${recs.filter((x) => x.soundbite).length > 1 ? `<button class="more" data-radio>${icon('radio', 14)}Play them all</button>` : ''}</h2>
     <div class="grid">${recs.map(recordCard).join('')}</div>
     ${owned.length ? `<h2 class="group-h">Related artists you own <span>${owned.length}</span></h2>
       <p class="note">Deezer lists these as related to ${esc(a.name)}.</p>
@@ -90,6 +91,7 @@ function mountArtist(el, app, id) {
     <div class="links">${Object.entries({ Wikipedia: a.links.wikipedia, Deezer: a.links.deezer, MusicBrainz: a.links.musicbrainz }).filter(([, u]) => u).map(([n, u]) => `<a class="btn ghost small" href="${esc(u)}" target="_blank" rel="noopener">${n}${icon('arrow-up-right', 14)}</a>`).join('')}</div>
   </div>`;
   app.browseList = recs.map((x) => x.id);
+  el.querySelector('[data-radio]')?.addEventListener('click', () => playAll(recs));
   document.title = `${a.name} · Kevin's Collection`;
   return wirePlayButtons(el, m);
 }

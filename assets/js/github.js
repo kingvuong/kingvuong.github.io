@@ -49,8 +49,23 @@ function findRow(rows, key, copy = 1) {
   return -1;
 }
 
-/** Insert a row next to its alphabetical neighbours in the same cubby. */
-function insertShelved(rows, row) {
+/**
+ * Put a row on the shelf. at: 'first' (far left), { key, copy } (just right of
+ * that record), or nothing (next to its alphabetical neighbours in the cubby).
+ */
+function insertShelved(rows, row, at) {
+  if (at === 'first') {
+    const i = rows.findIndex((r) => r.Location === row.Location);
+    rows.splice(i < 0 ? rows.length : i, 0, row);
+    return;
+  }
+  if (at?.key) {
+    const i = findRow(rows, at.key, at.copy);
+    if (i >= 0 && rows[i].Location === row.Location) { rows.splice(i + 1, 0, row); return; }
+  }
+  insertByName(rows, row);
+}
+function insertByName(rows, row) {
   const same = rows.map((r, i) => [r, i]).filter(([r]) => r.Location === row.Location);
   if (!same.length) { rows.push(row); return; }
   let at = same[0][1];
@@ -75,7 +90,7 @@ export function applyOps(rows, ops) {
       else if (op.t === 'move') {
         const [row] = rows.splice(i, 1);
         row.Location = op.to;
-        insertShelved(rows, row);
+        insertShelved(rows, row, op.place);
       } else if (op.t === 'edit') {
         const row = { ...rows[i], ...op.row, ...preview };
         if (row.Location !== rows[i].Location) { rows.splice(i, 1); insertShelved(rows, row); }
@@ -87,7 +102,7 @@ export function applyOps(rows, ops) {
 }
 
 // ------------------------------------------------------------------ API
-async function api(path, opts = {}) {
+export async function api(path, opts = {}) {
   const res = await fetch(`https://api.github.com/repos/${REPO.owner}/${REPO.repo}${path}`, {
     ...opts,
     headers: {
@@ -171,7 +186,7 @@ export async function saveOps(parseCSV, toCSV, onStep = () => {}) {
 export function describeOps(ops) {
   const lines = ops.map((o) =>
     o.t === 'add' ? `Add ${o.row.Artist} — ${o.row.Album} (cubby ${o.row.Location})`
-      : o.t === 'move' ? `Move ${o.key} to cubby ${o.to}`
+      : o.t === 'move' ? `Move ${o.key} ${o.place && o.within ? 'within' : 'to'} cubby ${o.to}`
       : o.t === 'delete' ? `Remove ${o.key}`
       : o.t === 'edit' && Object.keys(o.row || {}).every((k) => PRESSING_COLS.includes(k)) ? `Add pressing details to ${o.key}`
       : `Edit ${o.key}`);

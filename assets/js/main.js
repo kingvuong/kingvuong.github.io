@@ -1,12 +1,15 @@
 import { loadCollection, loadAlbumInfo, buildModel, fold2, locationLabel, parseCSV, toCSV, artURL } from './data.js';
 import { mountPlayerBar, onAudio, onProgress, state as audioState } from './audio.js';
-import { esc, coverImg, toast, icon, transition, loadD3, setAmbient } from './ui.js';
+import { esc, coverImg, toast, icon, transition, loadD3, setAmbient, firstAmbient, trapTab } from './ui.js';
+import { loadShared, onDiary, syncNow, wants, plays, addWant, canLog } from './diary.js';
 import { markSeen } from './seen.js';
 import { pendingOps, onOpsChange, saveOps, hasToken, undoOp, autoSaveOn, applyOps as applyOpsLocal } from './github.js';
 
 const app = {
   model: null,
   go: (hash) => { if (location.hash !== hash) location.hash = hash; else route(); },
+  /** Go somewhere without adding a step to the back button (next record, previous record). */
+  swap: (hash) => { swapping = true; location.replace(hash); },
   reload: async () => { app.model = await loadCollection(); app.version++; route(true); },
   version: 0,
 };
@@ -23,6 +26,10 @@ const views = {
   edit: () => import('./views/edit.js'),
   discover: () => import('./views/discover.js'),
   discogs: () => import('./views/discogs.js'),
+  spin: () => import('./views/spin.js'),
+  listening: () => import('./views/listening.js'),
+  wishlist: () => import('./views/wishlist.js'),
+  tidy: () => import('./views/tidy.js'),
 };
 const needsD3 = new Set(['stats', 'connections']);
 
@@ -34,10 +41,45 @@ let pageCleanup = null;
 let lastBase = null;       // the route behind the record drawer
 let pageKey = '';
 
-function parseHash() {
-  const raw = location.hash.replace(/^#\/?/, '');
+// ------------------------------------------------------------------ history
+// Every history entry gets a number (n), so going back can restore the scroll
+// position, and a depth (d): how many record pages are stacked on the page
+// behind them. Closing a record steps back over exactly those. x marks a record
+// opened straight from a link, with no page of ours underneath to go back to.
+history.scrollRestoration = 'manual';
+const scrolls = new Map();
+let entry = { n: 0, d: 0, x: true, base: '' };
+let entryCount = Date.now();
+let swapping = false;
+addEventListener('scroll', () => { if (!pageEl.hidden) scrolls.set(entry.n, scrollY); }, { passive: true });
+
+/** Note where we are. Returns the scroll position to restore, or null for a new entry. */
+function noteEntry(r) {
+  const st = history.state;
+  if (st?.n && 'd' in st) {
+    entry = st;
+    return scrolls.get(st.n) ?? 0;
+  }
+  const isRecord = r.name === 'record';
+  const next = {
+    n: ++entryCount,
+    d: !isRecord ? 0 : swapping ? entry.d : entry.d + 1,
+    x: isRecord && (!lastBase || (entry.d > 0 && entry.x) || (swapping && entry.x)),
+    base: isRecord ? (lastBase ? baseHash(lastBase) : '') : '',
+  };
+  swapping = false;
+  if (isRecord) scrolls.set(next.n, scrollY);
+  entry = next;
+  history.replaceState(next, '');
+  return null;
+}
+const baseHash = (r) => { const qs = r.params.toString(); return `#/${r.parts.map(encodeURIComponent).join('/')}${qs ? '?' + qs : ''}`; };
+const safeDecode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
+
+function parseHash(hash = location.hash) {
+  const raw = hash.replace(/^#\/?/, '');
   const [path, qs] = raw.split('?');
-  const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
+  const parts = path.split('/').filter(Boolean).map(safeDecode);
   return { name: parts[0] || 'shelf', parts, params: new URLSearchParams(qs || '') };
 }
 
@@ -61,18 +103,21 @@ async function route(force = false) {
     openAdd(app, { scan: r.params.has('scan') });
     return;
   }
+  const back = force === true ? scrollY : noteEntry(r);
   if (r.name === 'record') {
-    if (!lastBase) await showBase({ name: 'records', parts: ['records'], params: new URLSearchParams() }, force);
-    else if (force) await showBase(lastBase, true);
+    // Coming back to a record whose page underneath has since changed: put that page back too.
+    const under = entry.base && (!lastBase || entry.base !== baseHash(lastBase)) ? parseHash(entry.base) : null;
+    if (!lastBase || under) { lastBase = under || { name: 'records', parts: ['records'], params: new URLSearchParams() }; await showBase(lastBase, force, back); }
+    else if (force) await showBase(lastBase, true, back);
     return openDrawer(r.parts[1]);
   }
   closeDrawer(false);
   lastBase = r;
-  await showBase(r, force);
+  await showBase(r, force, back);
 }
 
 function setNav(name) {
-  const section = name === 'artist' ? 'artists' : name === 'genre' ? 'genres' : name;
+  const section = name === 'artist' ? 'artists' : name === 'genre' ? 'genres' : name === 'spin' ? 'listening' : name === 'tidy' ? 'edit' : name;
   document.querySelectorAll('[data-nav]').forEach((a) => {
     const on = a.dataset.nav === section;
     a.classList.toggle('active', on);
@@ -82,7 +127,7 @@ function setNav(name) {
   moreSheet.hidden = true;
 }
 
-async function showBase(r, force) {
+async function showBase(r, force, scroll = null) {
   if (r.name === 'shelf') {
     if (!shelf) {
       setNav('shelf');
@@ -121,7 +166,6 @@ async function showBase(r, force) {
     pageCleanup.update(r);
     return;
   }
-  const fromShelf = pageEl.hidden;
   await transition(async () => {
     setNav(r.name);
     shelf?.hide();
@@ -131,7 +175,7 @@ async function showBase(r, force) {
     pageEl.innerHTML = '';
     pageKey = key;
     pageCleanup = (await mod.mount(pageEl, app, r)) || null;
-    if (!r.params.toString() || fromShelf) window.scrollTo(0, 0);
+    window.scrollTo(0, scroll || 0);
   }).updateCallbackDone;
 }
 
@@ -147,10 +191,14 @@ document.addEventListener('pointerdown', (e) => {
   lastCover = a?.querySelector('img') || null;
 }, { capture: true });
 
+/** The page behind an open record can't be clicked, tabbed to or read out. */
+function setBehind(on) { document.querySelectorAll('.topbar, .tabbar, #main').forEach((x) => (x.inert = on)); }
+
 async function openDrawer(id) {
   const rec = app.model.byId.get(id);
   if (!rec) { toast('That record is not in the collection any more.'); return closeDrawer(); }
   const { renderRecord } = await import('./views/record.js');
+  moreSheet.hidden = true;
   const wasOpen = drawer.classList.contains('open');
   if (!wasOpen) lastFocus = document.activeElement;
   const from = lastCover && lastCover.isConnected && !panel.contains(lastCover) && lastCover.getBoundingClientRect().width > 0 ? lastCover : null;
@@ -162,6 +210,7 @@ async function openDrawer(id) {
     drawerCleanup = renderRecord(panel, app, rec);
     drawer.classList.add('open');
     drawer.setAttribute('aria-hidden', 'false');
+    setBehind(true);
     document.body.classList.add('drawer-open');
     panel.scrollTop = 0;
     const hero = panel.querySelector('.rd-cover');
@@ -187,17 +236,22 @@ function closeDrawer(navigate = true) {
   if (!drawer.classList.contains('open')) return;
   drawer.classList.remove('open');
   drawer.setAttribute('aria-hidden', 'true');
+  setBehind(false);
   document.body.classList.remove('drawer-open');
   if (drawerCleanup) { drawerCleanup(); drawerCleanup = null; }
   if (navigate && lastBase) {
-    const qs = lastBase.params.toString();
-    history.pushState(null, '', `#/${lastBase.parts.map(encodeURIComponent).join('/')}${qs ? '?' + qs : ''}`);
     document.title = "Kevin's Collection";
+    if (entry.d > 0 && !entry.x) history.go(-entry.d); // back to the page it was opened from
+    else {
+      entry = { n: ++entryCount, d: 0, x: false, base: '' };
+      history.replaceState(entry, '', baseHash(lastBase));
+    }
   }
   lastFocus?.focus?.({ preventScroll: true });
 }
 app.closeDrawer = closeDrawer;
 drawer.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeDrawer(); });
+drawer.addEventListener('keydown', (e) => trapTab(e, panel));
 
 // ------------------------------------------------------------------ search
 const searchEl = document.getElementById('search');
@@ -213,6 +267,7 @@ function openSearch(q = '') {
   runSearch();
   input.focus();
 }
+searchEl.addEventListener('keydown', (e) => trapTab(e, searchEl));
 function closeSearch() { searchEl.hidden = true; document.body.classList.remove('search-open'); }
 
 function runSearch() {
@@ -237,8 +292,11 @@ function runSearch() {
     ...arts.map((a) => ({ type: 'artist', href: `#/artist/${a.id}`, html: `<span class="sr-icon round">${a.picture ? `<img src="${esc(a.picture)}" alt="" loading="lazy" data-alt="${esc(artURL(a.records[0].small || a.records[0].thumb))}" onerror="this.onerror=null;this.src=this.dataset.alt">` : icon('mic-vocal', 18)}</span><div><b>${esc(a.name)}</b><span>Artist · ${a.records.length} record${a.records.length > 1 ? 's' : ''}</span></div>` })),
     ...gens.map((g) => ({ type: 'genre', href: `#/genre/${g.id}`, html: `<span class="sr-icon">${icon('tags', 18)}</span><div><b>${esc(g.name)}</b><span>Genre · ${g.records.length} records</span></div>` })),
   ];
+  // The wishlist is searched too, so "do I have this, or do I want it?" is one look.
+  const wanted = wants().filter((x) => words.every((w) => fold2(`${x.artist} ${x.album}`).includes(w))).slice(0, 3);
+  items.push(...wanted.map((x) => ({ type: 'want', href: '#/wishlist', html: `<span class="sr-icon">${icon('bookmark', 18)}</span><div><b>${esc(x.album)}</b><span>${esc(x.artist)} · On your wishlist</span></div>` })));
   sel = 0;
-  results.innerHTML = items.length ? items.map(itemHTML).join('') : `<div class="sr-empty">Nothing matches “${esc(input.value)}”.</div>`;
+  results.innerHTML = items.length ? items.map(itemHTML).join('') : `<div class="sr-empty"><p>Not in the collection: “${esc(input.value.trim())}”.</p>${canLog() ? `<button type="button" class="btn small" data-sr-want>${icon('bookmark', 15)}Save to the wishlist</button>` : ''}</div>`;
 }
 const recordItem = (r) => ({ type: 'record', r, href: `#/record/${r.id}`, html: `${coverImg(r, { size: 'sm', lazy: false, alt: '' })}<div><b>${esc(r.album)}</b><span>${esc(r.artist)}${r.year ? ' · ' + r.year : ''} · ${locationLabel(r.location)}</span></div>` });
 const itemHTML = (it, i) => `<a class="sr-item${i === 0 ? ' sel' : ''}" role="option" href="${it.href}" data-i="${i}">${it.html}${it.type === 'record' && /^[1-8]$/.test(it.r.location) ? `<button class="sr-shelf" data-shelf="${it.r.id}" title="Find it on the shelf">${icon('map-pin', 14)}<span>Shelf</span></button>` : ''}</a>`;
@@ -262,6 +320,13 @@ input.addEventListener('keydown', (e) => {
   else if (e.key === 'Escape') closeSearch();
 });
 results.addEventListener('click', (e) => {
+  if (e.target.closest('[data-sr-want]')) {
+    // "artist - album" is split; anything else goes in as typed, to finish on the wishlist page.
+    const [a, ...b] = input.value.trim().split(/\s+[-–—]\s+/);
+    try { addWant(b.length ? { artist: a, album: b.join(' - ') } : { artist: '', album: a }); } catch (err) { return toast(err.message, 6000); }
+    app.go('#/wishlist');
+    return closeSearch();
+  }
   const s = e.target.closest('[data-shelf]');
   const a = e.target.closest('.sr-item');
   if (!a) return;
@@ -278,6 +343,7 @@ document.querySelector('[data-more]')?.addEventListener('click', (e) => { e.stop
 document.addEventListener('click', (e) => { if (!moreSheet.hidden && !moreSheet.contains(e.target)) moreSheet.hidden = true; });
 
 document.addEventListener('keydown', (e) => {
+  if (document.querySelector('.modal, .scanner')) return; // a dialog on top handles its own keys
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
   if ((e.key === '/' && !typing) || (e.key === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); openSearch(); }
   else if (e.key === 'Escape' && !searchEl.hidden) closeSearch();
@@ -300,6 +366,7 @@ function renderPending() {
   pendingBar.hidden = !show;
   document.body.classList.toggle('has-pending', !!show);
   document.body.classList.toggle('editor', hasToken());
+  showDiaryLinks();
   document.body.classList.toggle('discogs', !!localStorage.getItem('rc.discogsToken'));
   pendingBar.classList.toggle('auto', autoSaving() && !saveError);
   if (!show) return;
@@ -314,8 +381,17 @@ function renderPending() {
     <button class="btn small primary" data-save>${hasToken() ? (saveError ? 'Try again' : 'Save to GitHub') : 'Connect GitHub to save'}</button>`;
 }
 
+/** Visitors see Listening and Wishlist only when there's something shared in them. */
+function showDiaryLinks() {
+  document.body.classList.toggle('has-listening', hasToken() || plays().length > 0);
+  document.body.classList.toggle('has-wishlist', hasToken() || wants().length > 0);
+}
+onDiary(showDiaryLinks);
+
+/** Resolves to an error message, or nothing when it worked. */
 async function saveNow() {
-  if (saving || !hasToken() || !pendingOps().length) return;
+  if (saving) return 'Already saving.';
+  if (!hasToken() || !pendingOps().length) return;
   clearTimeout(saveTimer);
   saving = true;
   saveError = '';
@@ -338,6 +414,7 @@ async function saveNow() {
   }
   renderPending();
   if (pendingOps().length && autoSaving() && !saveError) scheduleSave();
+  return saveError;
 }
 const applyPending = (rows) => applyOpsLocal(rows, pendingOps());
 function scheduleSave(ms = 1500) {
@@ -386,16 +463,22 @@ onProgress((p, t) => { const s = audioState(); if (t > 12 && s.rec && s.rec.id !
 onAudio((s) => {
   if (s.rec && s.playing && !drawer.classList.contains('open')) setAmbient(s.rec);
 });
-window.addEventListener('hashchange', () => route());
+window.addEventListener('hashchange', () => { if (app.model) route(); }); // until then the first route() below will do
 (async () => {
   try {
-    app.model = await loadCollection();
+    [app.model] = await Promise.all([loadCollection(), loadShared()]);
   } catch (e) {
     pageEl.hidden = false;
     pageEl.innerHTML = `<div class="page"><h1>Couldn't load the collection</h1><p>${esc(e.message)}</p></div>`;
     throw e;
   }
+  firstAmbient(app.model);
   renderPending();
   await route();
   document.body.classList.add('ready');
+  syncNow();
+  // Offline copy, on the published site only (its files carry a version; local ones don't).
+  if ('serviceWorker' in navigator && new URL(import.meta.url).searchParams.has('v')) {
+    navigator.serviceWorker.register('/sw.js').catch(() => { /* works online either way */ });
+  }
 })();

@@ -62,18 +62,40 @@ function setPlaying(b, on) {
 }
 
 export function recordCard(rec) {
-  return `<a class="card" href="#/record/${esc(rec.id)}" data-id="${esc(rec.id)}" style="--glow:${glowOf(rec)}">
+  return `<a class="card" href="#/record/${esc(rec.id)}" data-id="${esc(rec.id)}">
     <div class="card-art">${coverImg(rec)}${playButton(rec, null, { cls: 'on-art' })}</div>
     <div class="card-title">${esc(rec.album)}</div>
     <div class="card-sub">${esc(rec.artist)}${rec.year ? ` · ${rec.year}` : ''}</div>
   </a>`;
 }
 
-export function toast(msg, ms = 3500) {
-  const el = h(`<div class="toast" role="status">${esc(msg)}</div>`);
+/** A short message. action: { label, run } adds a button (Undo, say). */
+export function toast(msg, ms = 3500, action = null) {
+  document.querySelectorAll('.toast').forEach((t) => t.remove()); // one at a time, never stacked
+  const el = h(`<div class="toast" role="status"><span>${esc(msg)}</span>${action ? `<button type="button">${esc(action.label)}</button>` : ''}</div>`);
+  if (action) el.querySelector('button').onclick = () => { el.remove(); action.run(); };
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('show'));
   setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 400); }, ms);
+}
+
+/** Keep Tab inside an open dialog. Call from its keydown handler. */
+export function trapTab(e, box) {
+  if (e.key !== 'Tab') return;
+  const f = [...box.querySelectorAll('a[href],button,input,select,textarea,summary,iframe,[tabindex="0"]')].filter((x) => !x.disabled && x.getClientRects().length);
+  if (!f.length) return;
+  const at = document.activeElement, first = f[0], last = f[f.length - 1];
+  if (!box.contains(at) || (e.shiftKey ? at === first || at === box : at === last)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+}
+
+/** Share a link with the phone's share sheet, or copy it. */
+export async function share({ title, url }) {
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({ title, url }); } catch { /* closed the sheet */ }
+    return;
+  }
+  try { await navigator.clipboard.writeText(url); toast('Link copied.'); }
+  catch { toast(url, 8000); }
 }
 
 export function debounce(fn, ms) {
@@ -84,85 +106,83 @@ export function debounce(fn, ms) {
 export function plural(n, one, many = one + 's') { return `${n} ${n === 1 ? one : many}`; }
 
 // ------------------------------------------------------------------ colour from the cover
-function hexToHsl(hex) {
+// The page is painted in a flat, deep version of the open record's main colour
+// ("paper"), with a second colour from the same cover for buttons and marks
+// ("vivid"). Worked out in OKLCH, so every cover lands at the same lightness and
+// white text always reads on it.
+function hexToLch(hex) {
   const n = parseInt(hex.slice(1), 16);
-  let r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
-  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2;
-  if (max === min) return [0, 0, l];
-  const d = max - min;
-  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-  const hh = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
-  return [hh * 60, s, l];
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+  return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, Math.hypot(A, B), (Math.atan2(B, A) * 180) / Math.PI];
 }
-const hsl = (h, s, l) => `hsl(${Math.round(h)} ${Math.round(s * 100)}% ${Math.round(l * 100)}%)`;
-
-/** Soft colour for glows behind a cover: the cover's own colour, kept dark enough to sit on black. */
-export function glowOf(rec) {
-  const c = rec.colors;
-  if (!c?.accent) return 'hsl(0 0% 40%)';
-  const [h, s, l] = hexToHsl(c.accent);
-  return hsl(h, Math.min(0.9, s * 1.1), Math.min(0.55, Math.max(0.3, l)));
-}
-
-/**
- * Colours for a record, taken from its cover: `vivid` for buttons and
- * highlights (always readable on the dark page), and three deep tones for the
- * glow behind it.
- */
-const DEFAULT_TINT = { vivid: '#8fc6e6', deep: ['#22465c', '#35576b', '#16303f'] };
-const tintCache = new WeakMap();
-export function tintOf(rec) {
-  if (!rec) return DEFAULT_TINT;
-  let t = tintCache.get(rec);
-  if (t) return t;
-  const c = rec.colors;
-  const pal = (c?.palette || []).map(([hex]) => hex);
-  const base = c?.accent || pal[0];
-  if (!base) t = DEFAULT_TINT;
-  else {
-    const [h, s] = hexToHsl(base);
-    const grey = s < 0.14;
-    const vivid = grey ? hsl(h, Math.min(s, 0.12), 0.8) : hsl(h, Math.max(0.5, Math.min(0.85, s * 1.15)), 0.72);
-    const deep = (pal.length ? pal : [base]).concat(base, base).slice(0, 3).map((hex) => {
-      const [h2, s2, l2] = hexToHsl(hex);
-      // dark and only moderately saturated, so white text stays readable on top
-      return hsl(h2, Math.min(0.62, s2 * 1.05), Math.max(0.1, Math.min(0.28, l2 * 0.55)));
-    });
-    t = { vivid, deep };
+/** To hex, easing the colourfulness down until the screen can show it. */
+export function lchToHex(L, C, H) {
+  for (let c = C; ; c = Math.max(0, c - 0.005)) {
+    const a = c * Math.cos((H * Math.PI) / 180), b = c * Math.sin((H * Math.PI) / 180);
+    const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+    const rgb = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
+    if (c > 0 && rgb.some((v) => v < -0.002 || v > 1.002)) continue;
+    return '#' + rgb.map((v) => { v = Math.min(1, Math.max(0, v)); return Math.round(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)).toString(16).padStart(2, '0'); }).join('');
   }
-  tintCache.set(rec, t);
+}
+const hueGap = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
+
+const tintCache = new WeakMap();
+/** { paper, strip, raise, vivid }: the page, its darker strips, its lighter blocks, and the accent. */
+export function tintOf(rec) {
+  if (rec && tintCache.has(rec)) return tintCache.get(rec);
+  const c = rec?.colors;
+  const pal = [c?.accent, ...(c?.palette || []).map(([hex]) => hex)].filter((x) => /^#[0-9a-f]{6}$/i.test(x || '')).map(hexToLch);
+  const lively = pal.filter(([, C]) => C > 0.035);
+  // Orange and yellow turn to brown when they are dark enough to read white text on. Those
+  // covers paint the page in their next colour instead and keep the warm one as the accent;
+  // with no other colour to use, the page is near black, as it is for black-and-white covers.
+  // Dull reds go brown too, so reds are kept strong and nudged away from orange.
+  const brown = (h) => h > 50 && h < 112;
+  const page = lively.find(([, , h]) => !brown(h)) || [0, 0, lively[0]?.[2] ?? 250];
+  const C = page[1], H = page[2] > 18 && page[2] <= 50 ? 18 : page[2] >= 112 && page[2] < 128 ? 135 : page[2];
+  const red = C && (H < 40 || H > 345);
+  const colour = Math.min(0.125, Math.max(C * 1.05, red ? 0.1 : C ? 0.05 : 0));
+  const [L1, L2, L3] = C ? [0.36, 0.28, 0.43] : [0.235, 0.18, 0.31];
+  // The accent is the cover's colour furthest from the main one; failing that, the same hue, light.
+  const other = C ? lively.filter((x) => hueGap(x[2], H) > 40).sort((x, y) => hueGap(y[2], H) - hueGap(x[2], H))[0] : lively[0];
+  const t = {
+    lively: C > 0.08,
+    paper: lchToHex(L1, colour, H), strip: lchToHex(L2, colour * 0.85, H), raise: lchToHex(L3, colour, H),
+    vivid: other ? lchToHex(0.86, Math.max(0.1, Math.min(0.17, other[1] * 1.2)), other[2]) : lchToHex(0.9, Math.min(0.12, C), H),
+  };
+  if (rec) tintCache.set(rec, t);
   return t;
 }
-
-/** CSS custom properties for a record's tint, for a style="" attribute. */
-export function tintStyle(rec) {
-  const t = tintOf(rec);
-  return `--vivid:${t.vivid};--deep1:${t.deep[0]};--deep2:${t.deep[1]};--deep3:${t.deep[2]};--glow:${glowOf(rec)}`;
-}
+const tintVars = (t) => `--bg:${t.paper};--pop:${t.strip};--raise:${t.raise};--vivid:${t.vivid}`;
+/** CSS custom properties for a record's colours, for a style="" attribute. */
+export const tintStyle = (rec) => tintVars(tintOf(rec));
 
 /**
- * The afterglow: tint the whole page from a record's cover. The colour stays
- * after the record is closed, until another one takes its place. Two layers
- * cross-fade, so only opacity animates.
+ * Paint the whole page from a record's cover. The colour stays after the record
+ * is closed, and is remembered for the next visit (index.html applies it before
+ * anything is drawn), until another record takes its place.
  */
 let ambientRec;
 export function setAmbient(rec) {
   if (rec === ambientRec) return;
   ambientRec = rec;
-  const t = tintOf(rec);
-  const root = document.documentElement;
-  root.style.setProperty('--vivid', t.vivid);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mix(t.deep[0]));
-  const layers = document.querySelectorAll('.ambient i');
-  if (layers.length < 2) return;
-  const [on, off] = layers[0].classList.contains('on') ? layers : [layers[1], layers[0]];
-  off.style.cssText = `--a1:${t.deep[0]};--a2:${t.deep[1]};--a3:${t.deep[2]}`;
-  off.classList.add('on');
-  on.classList.remove('on');
+  const t = tintOf(rec), vars = tintVars(t);
+  document.documentElement.style.cssText = vars;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.strip);
+  if (rec?.tracks && !rec.external) { try { localStorage.setItem('rc.tint', JSON.stringify({ id: rec.id, vars })); } catch { /* only a nicety */ } }
 }
 export const ambientRecord = () => ambientRec;
-// theme-color for the browser chrome: the page colour, nudged toward the tint
-function mix(c) { return /^hsl/.test(c) ? c.replace(/(\d+)%\)$/, (_, l) => `${Math.round(Math.min(+l, 12))}%)`) : '#081016'; }
+/** At the start: the colour from last time, or that of the newest record with a colourful cover. */
+export function firstAmbient(model) {
+  let id = null;
+  try { id = JSON.parse(localStorage.getItem('rc.tint') || 'null')?.id; } catch { /* start fresh */ }
+  if (!ambientRec) setAmbient(model.byId.get(id) || model.records.filter((r) => r.added && tintOf(r).lively).sort((a, b) => b.added.localeCompare(a.added))[0] || null);
+}
 
 // ------------------------------------------------------------------ d3, only for the pages that chart things
 let d3Promise = null;
@@ -181,12 +201,15 @@ export function loadD3() {
 // ------------------------------------------------------------------ view transitions
 export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// The browser skips the animation if, say, the phone is turned mid-way. The update still happens.
+const quiet = (t) => { t.ready.catch(() => {}); return { updateCallbackDone: t.updateCallbackDone, finished: t.finished.catch(() => {}) }; };
+
 /** Runs a DOM update as a view transition where the browser supports it. */
 export function transition(update, { types } = {}) {
   if (!document.startViewTransition || reducedMotion() || document.hidden) { const r = update(); return { finished: Promise.resolve(r), updateCallbackDone: Promise.resolve(r) }; }
   try {
-    return types ? document.startViewTransition({ update, types }) : document.startViewTransition(update);
+    return quiet(types ? document.startViewTransition({ update, types }) : document.startViewTransition(update));
   } catch {
-    return document.startViewTransition(update);
+    return quiet(document.startViewTransition(update));
   }
 }

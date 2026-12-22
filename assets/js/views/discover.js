@@ -2,9 +2,11 @@
 // artists on it, and who to check out next. The new music comes from
 // data/discover.json, refreshed weekly by scripts/discover.mjs.
 import { FAMILIES, FAMILY, fmtDuration, recordSimilarity, locationLabel, shelfPosition } from '../data.js';
-import { esc, coverImg, playButton, wirePlayButtons, icon, glowOf, plural } from '../ui.js';
+import { esc, coverImg, playButton, wirePlayButtons, icon, plural } from '../ui.js';
 import { play, onAudio, state as audioState } from '../audio.js';
-import { seenMap, recentlySeen } from '../seen.js';
+import { seenMap as openedMap, recentlySeen as recentlyOpened } from '../seen.js';
+import { canLog, playCounts, plays, isWanted, addWant, removeWant, wantId } from '../diary.js';
+import { toast } from '../ui.js';
 
 const MODES = [
   { id: 'surprise', label: 'Surprise me' },
@@ -63,13 +65,26 @@ async function loadDiscover() {
 
 export function mount(el, app) {
   const m = app.model;
+  const mine = canLog();
+  // Real plays count for more than a look at the page: both feed the picks.
+  const seenMap = () => {
+    const out = { ...openedMap() };
+    const c = playCounts();
+    for (const r of m.records) { const x = c.get(r.key); if (x) out[r.id] = Math.max(out[r.id] || 0, x.last); }
+    return out;
+  };
+  const recentlySeen = () => {
+    const recent = plays().slice(0, 6).map((p) => [m.records.find((r) => r.key === p.k)?.id, p.at]).filter(([id]) => id);
+    return recent.length >= 3 ? recent : [...recent, ...recentlyOpened()];
+  };
+  const wantBtn = (artist, album, cover, url) => (mine ? `<button type="button" class="want-btn" data-want data-artist="${esc(artist)}" data-album="${esc(album)}" data-cover="${esc(cover || '')}" data-url="${esc(url || '')}" aria-pressed="${isWanted(artist, album)}" aria-label="Save ${esc(album)} to the wishlist" title="Wishlist">${icon('bookmark', 16)}</button>` : '');
   const state = { mode: 'surprise', length: 'any', family: 'all', news: 'albums', newsAll: false, picks: [] };
   // One copy of each album (duplicates share a key) that's actually on the shelf.
   const shelf = m.records.filter((r, i, all) => all.findIndex((x) => x.key === r.key) === i);
   const families = FAMILIES.filter((f) => shelf.some((r) => r.family === f.id));
 
   el.innerHTML = `<div class="page wide discover">
-    <div class="page-head"><div class="kicker">What next</div><h1>Discover</h1>
+    <div class="page-head"><h1>Discover</h1>
       <p class="lede">Something from the shelf to put on now, what's new from the artists on it, and who to listen to next.</p></div>
 
     <section class="dc-sec">
@@ -129,10 +144,11 @@ export function mount(el, app) {
       return sample(scored, (x) => x.s, 4).map((x) => ({ r: x.r, why: `${fromHistory ? 'Like' : 'Goes with your new'} ${x.seed.album}` }));
     }
     if (state.mode === 'dusty') {
-      const never = pool.filter((r) => !seen[r.id]);
+      const counts = playCounts();
+      const never = pool.filter((r) => (counts.size ? !counts.has(r.key) : !seen[r.id]));
       const list = never.length >= 4 ? sample(never, () => 1, 4)
         : pool.slice().sort((a, b) => (seen[a.id] || 0) - (seen[b.id] || 0)).slice(0, 4);
-      return list.map((r) => ({ r, why: seen[r.id] ? `Last opened ${ago(seen[r.id])}` : 'Not opened here yet' }));
+      return list.map((r) => ({ r, why: counts.get(r.key) ? `Last played ${ago(counts.get(r.key).last)}` : seen[r.id] ? `Last opened ${ago(seen[r.id])}` : mine ? 'Not played yet' : 'Not opened here yet' }));
     }
     return sample(pool, freshness, 4).map((r) => ({ r, why: r.year ? `${r.year}${r.durationSec ? ` · ${fmtDuration(r.durationSec)}` : ''}` : fmtDuration(r.durationSec) }));
   }
@@ -143,13 +159,14 @@ export function mount(el, app) {
     $('[data-picks]').innerHTML = state.picks.length ? state.picks.map(({ r, why }, i) => {
       const onShelf = /^[1-8]$/.test(r.location);
       const pos = onShelf ? shelfPosition(m, r) : null;
-      return `<article class="dc-pick${i === 0 ? ' lead' : ''}" style="--glow:${glowOf(r)}">
+      return `<article class="dc-pick${i === 0 ? ' lead' : ''}">
         <a class="dc-art" href="#/record/${esc(r.id)}">${coverImg(r, { size: i === 0 ? 'lg' : 'md' })}</a>
         <div class="dc-body">
           <a class="dc-title" href="#/record/${esc(r.id)}">${esc(r.album)}</a>
           <div class="dc-artist">${esc(r.artist)}</div>
           <div class="dc-why">${esc(why)}</div>
           <div class="dc-actions">
+            ${mine ? `<a class="btn small primary" href="#/spin/${esc(r.id)}">${icon('disc-3', 15)}Put it on</a>` : ''}
             ${playButton(r, null, { label: 'Soundbite' })}
             ${onShelf ? `<a class="btn ghost small" href="#/shelf/${r.location}/${esc(r.id)}">${icon('map-pin', 15)}Cubby ${r.location}, ${pos.n} of ${pos.of}</a>` : `<span class="note">${esc(locationLabel(r.location))}</span>`}
           </div>
@@ -168,13 +185,24 @@ export function mount(el, app) {
   $('[data-family]').addEventListener('change', (e) => { state.family = e.target.value; renderPicks(); });
   $('[data-length]').addEventListener('change', (e) => { state.length = e.target.value; renderPicks(); });
   $('[data-reroll]').addEventListener('click', () => renderPicks());
+  const onWant = (e) => {
+    const b = e.target.closest('[data-want]');
+    if (!b) return;
+    e.preventDefault();
+    const { artist, album, cover, url } = b.dataset;
+    const on = !isWanted(artist, album);
+    try { on ? addWant({ artist, album, cover, url }) : removeWant(wantId(artist, album)); } catch (err) { return toast(err.message, 6000); }
+    b.setAttribute('aria-pressed', on);
+    if (on) toast(`${album} is on your wishlist.`, 4000, { label: 'Open it', run: () => app.go('#/wishlist') });
+  };
+  el.addEventListener('click', onWant);
   const unwire = wirePlayButtons(el, m);
   renderPicks();
 
   // ---------------------------------------------------------------- new music
   let unsub = () => {};
   loadDiscover().then((data) => { if (el.isConnected) unsub = showNewMusic(data); });
-  return () => { unwire?.(); unsub(); };
+  return () => { unwire?.(); unsub(); el.removeEventListener('click', onWant); };
 
   function showNewMusic(data) {
     const news = (data.news || []);
@@ -197,11 +225,11 @@ export function mount(el, app) {
       const shown = state.newsAll ? list : list.slice(0, 18);
       const soon = news.filter((x) => x.upcoming).length;
       $('[data-news-count]').textContent = `${list.length}${soon && state.news !== 'soon' ? ` · ${soon} coming soon` : ''}`;
-      $('[data-news-grid]').innerHTML = shown.map((x) => `<a class="card dc-new" href="${esc(x.url)}" target="_blank" rel="noopener">
+      $('[data-news-grid]').innerHTML = shown.map((x) => `<div class="dc-cell"><a class="card dc-new" href="${esc(x.url)}" target="_blank" rel="noopener">
           <div class="card-art">${x.cover ? `<img src="${esc(x.cover)}" alt="" loading="lazy" width="250" height="250" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'dc-nocover'}))">` : '<span class="dc-nocover"></span>'}
             <span class="dc-badge${x.upcoming ? ' soon' : ''}">${x.upcoming ? `Out ${fmtDate(x.date)}` : fmtDate(x.date)}</span></div>
           <div class="card-title">${esc(x.title)}</div>
-          <div class="card-sub">${esc(x.artist)} · ${TYPE[x.type] || 'Release'}</div></a>`).join('')
+          <div class="card-sub">${esc(x.artist)} · ${TYPE[x.type] || 'Release'}</div></a>${wantBtn(x.artist, x.title, x.cover, x.url)}</div>`).join('')
         || '<p class="empty">Nothing here right now.</p>';
       $('[data-news-more]').innerHTML = list.length > shown.length ? `<button class="btn ghost" data-news-all>Show all ${list.length}</button>` : '';
     }
@@ -236,7 +264,7 @@ export function mount(el, app) {
           <div class="dc-rbody">
             <a class="dc-name" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>
             <div class="dc-because">Because you have ${why.map(artistLink).join(why.length > 2 ? ', ' : ' and ').replace(/, ([^,]*)$/, ', and $1')}${x.because.length > 3 ? ` and ${x.because.length - 3} more` : ''}</div>
-            ${x.start ? `<a class="dc-start" href="${esc(x.start.url)}" target="_blank" rel="noopener">${x.start.cover ? `<img src="${esc(x.start.cover)}" alt="" loading="lazy" width="44" height="44">` : ''}<span><small>Start with</small>${esc(x.start.title)}</span></a>` : ''}
+            ${x.start ? `<a class="dc-start" href="${esc(x.start.url)}" target="_blank" rel="noopener">${x.start.cover ? `<img src="${esc(x.start.cover)}" alt="" loading="lazy" width="44" height="44">` : ''}<span><small>Start with</small>${esc(x.start.title)}</span></a>${wantBtn(x.name, x.start.title, x.start.cover, x.start.url)}` : ''}
             ${rec.tracks.length ? `<button class="play-btn dc-play" data-dz="${esc(rec.id)}" aria-label="Play ${esc(rec.tracks[0].t)}"><span class="pi">${icon('play', 16, 'i-play')}${icon('pause', 16, 'i-pause')}</span><span class="pl">${esc(rec.tracks[0].t)}</span></button>` : ''}
           </div></article>`;
       }).join('');

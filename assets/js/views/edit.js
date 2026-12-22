@@ -1,15 +1,16 @@
 // Editing the collection from the site: add records, move them between cubbies,
 // fix details, remove them. Changes queue up in this browser and are saved to
 // GitHub in one commit.
-import { CUBBIES, locationLabel, parseCSV, toCSV, artURL, PRESSING, headFor } from '../data.js';
-import { esc, h, toast, coverImg, debounce, icon } from '../ui.js';
+import { CUBBIES, locationLabel, parseCSV, toCSV, PRESSING, headFor } from '../data.js';
+import { esc, h, toast, coverImg, debounce, icon, trapTab } from '../ui.js';
+import { renameKey } from '../diary.js';
 import { fold2 } from '../data.js';
 import { scanBarcode, lookupBarcode, validBarcode } from '../barcode.js';
 import { hasDiscogs, setDiscogsToken, connect as connectDiscogs, me as discogsMe, ATTRIBUTION } from '../discogs.js';
 import { pickPressing } from '../pressing.js';
 import { jsonp } from '../audio.js';
 import {
-  pendingOps, pushOp, clearOps, undoOp, describeOps, getToken, setToken, hasToken, checkToken, saveOps, REPO, autoSaveOn, setAutoSave,
+  pendingOps, pushOp, pushOps, clearOps, undoOp, describeOps, getToken, setToken, hasToken, checkToken, REPO, autoSaveOn, setAutoSave,
 } from '../github.js';
 
 /** What to say after a change: with auto-save on it's already on its way. */
@@ -21,7 +22,7 @@ export function mount(el, app) {
     document.body.classList.toggle('discogs', hasDiscogs());
     const ops = pendingOps();
     el.innerHTML = `<div class="page">
-      <div class="page-head"><div class="kicker">Keep it up to date</div><h1>Edit the collection</h1>
+      <div class="page-head"><h1>Edit the collection</h1>
         <p class="lede">${hasToken() && autoSaveOn()
           ? 'Add records, move them between cubbies, or fix their details. Every change saves on its own and is live on the site about a minute later. Album info, thumbnails and colours for new records fill in a few minutes after that.'
           : 'Add records, move them between cubbies, or fix their details. Changes wait here until you save them to GitHub, which updates the live site in about a minute. Album info, thumbnails and colours for new records fill in on their own a few minutes after that.'}</p></div>
@@ -38,7 +39,9 @@ export function mount(el, app) {
         <section class="panel">
           <h2>Move or fix a record</h2>
           <p class="sub">Open any record and choose “Edit or move”, or use the cubby buttons while flipping through the 3D shelf.</p>
-          <button class="btn" data-find>Find a record</button>
+          <div class="modal-actions start"><button class="btn" data-find>Find a record</button>
+            <a class="btn" href="#/records?select=1">${icon('list-checks', 17)}Move several</a>
+            <a class="btn" href="#/tidy">${icon('wrench', 16)}Tidy up</a></div>
         </section>
       </div>
 
@@ -129,10 +132,9 @@ export function mount(el, app) {
       const b = t.closest('[data-save]');
       const status = el.querySelector('[data-status]');
       b.disabled = true;
-      try {
-        await saveOps(parseCSV, toCSV, (s) => (status.textContent = s + '…'));
-        toast('Saved to GitHub. The live site updates in about a minute.', 6000);
-      } catch (err) { status.textContent = `Couldn't save: ${err.message}`; b.disabled = false; }
+      status.textContent = 'Saving…';
+      const error = await app.saveNow();
+      if (error && b.isConnected) { status.textContent = error; b.disabled = false; }
     }
   });
   el.addEventListener('change', (e) => {
@@ -161,8 +163,13 @@ async function downloadCSV(app) {
 function modal(html) {
   const el = h(`<div class="modal" role="dialog" aria-modal="true"><div class="modal-box">${html}</div></div>`);
   document.body.appendChild(el);
-  const close = () => { el.remove(); document.removeEventListener('keydown', onKey); };
-  const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  const before = document.activeElement;
+  const close = () => { el.remove(); document.removeEventListener('keydown', onKey); if (before?.isConnected) before.focus({ preventScroll: true }); };
+  // Only the dialog on top answers (the scanner and pressing picker open over this one).
+  const onKey = (e) => {
+    if ([...document.querySelectorAll('.modal, .scanner')].pop() !== el) return;
+    if (e.key === 'Escape') close(); else trapTab(e, el);
+  };
   document.addEventListener('keydown', onKey);
   el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('[data-cancel]')) close(); });
   setTimeout(() => el.querySelector('input,button')?.focus(), 30);
@@ -255,9 +262,10 @@ const spotifySearch = (q) => (q ? `https://open.spotify.com/search/${encodeURICo
 
 /**
  * The Add dialog. scan: open the barcode scanner straight away. hit: start
- * from a Discogs release (from the Discogs page). onAdded: called after adding.
+ * from a Discogs release (from the Discogs page). prefill: { artist, album,
+ * cover } from the wishlist. onAdded: called after adding.
  */
-export function openAdd(app, { scan = false, hit: startHit = null, onAdded } = {}) {
+export function openAdd(app, { scan = false, hit: startHit = null, prefill = null, onAdded } = {}) {
   const dg = hasDiscogs();
   const { el, close } = modal(`
     <h2>Add a record</h2>
@@ -413,6 +421,14 @@ export function openAdd(app, { scan = false, hit: startHit = null, onAdded } = {
   });
   if (startHit) showHit(discogsHit(startHit));
   else if (scan) startScan();
+  else if (prefill) {
+    $('[data-artist]').value = prefill.artist;
+    $('[data-album]').value = prefill.album;
+    updateSp();
+    if (prefill.cover) toJpegBase64(prefill.cover).then((b64) => { if (!image && !coverUrl) { image = b64; setPreview(prefill.cover); } }).catch(() => { /* add one by hand */ });
+    const q = $('[data-dgq]') || $('[data-q]');
+    if (q) { q.value = `${prefill.artist} ${prefill.album}`; q.dispatchEvent(new Event('input')); }
+  }
 
   $('[data-ok]').addEventListener('click', () => {
     const Artist = $('[data-artist]').value.trim(), Album = $('[data-album]').value.trim();
@@ -448,7 +464,8 @@ export function openEditor(app, rec) {
     <div class="row"><label class="field"><span>Artist</span><input data-artist value="${esc(rec.artist)}"></label>
       <label class="field"><span>Album</span><input data-album value="${esc(rec.album)}"></label></div>
     <div class="row one"><label class="field"><span>Spotify album link</span><input data-spotify value="${esc(rec.spotify)}" placeholder="https://open.spotify.com/album/…"></label></div>
-    <div style="margin-top:12px"><span class="note">Where it lives (now: ${esc(locationLabel(rec.location))})</span>${cubbyPicker(app, rec.location)}</div>
+    <div style="margin-top:12px"><span class="note">Where it lives (now: ${esc(locationLabel(rec.location))})</span>${cubbyPicker(app, rec.location)}
+      <label class="field" data-place-wrap><span>Spot in the cubby, left to right</span><select data-place></select></label></div>
     <section class="pressing">
       <div class="pressing-head"><div><b>Your copy</b><p class="note">The pressing you own. Scan its barcode to fill this in.</p></div>
         <div class="pressing-btns"><button type="button" class="btn small" data-scan>${icon('scan-barcode', 16)}Scan barcode</button>
@@ -462,7 +479,16 @@ export function openEditor(app, rec) {
   const $ = (s) => el.querySelector(s);
   let image = null;
   coverDrop(el, (b64) => { image = b64; $('[data-preview]').src = `data:image/jpeg;base64,${b64}`; });
-  const getLoc = wireCubbies(el);
+  // Where in the cubby: stay put, by name, far left, or right of a given record.
+  const fillPlaces = (loc) => {
+    const others = app.model.records.filter((r) => r.location === loc && r !== rec);
+    const cubby = /^[1-8]$/.test(loc || '');
+    $('[data-place-wrap]').hidden = !cubby || !others.length;
+    $('[data-place]').innerHTML = `${loc === rec.location ? '<option value="">Leave it where it is</option><option value="name">By artist name</option>' : '<option value="">By artist name</option>'}
+      <option value="first">First on the left</option>${others.map((r) => `<option value="${esc(r.id)}">After ${esc(r.artist)}, ${esc(r.album)}</option>`).join('')}`;
+  };
+  const getLoc = wireCubbies(el, fillPlaces);
+  fillPlaces(rec.location);
 
   // Scan to fill in the pressing details (never changes the name or cover).
   const fill = async (code) => {
@@ -520,10 +546,16 @@ export function openEditor(app, rec) {
     let Art = rec.artPath;
     if (image && !Art) Art = `/assets/img/${safeName(Artist || rec.artist)}${safeName(Album || rec.album)}.jpg`;
     if (image) row.Art = Art;
-    if (!Object.keys(row).length) return close();
+    const spot = $('[data-place-wrap]').hidden ? '' : $('[data-place]').value;
+    const next = app.model.byId.get(spot);
+    const place = spot === 'first' ? 'first' : next ? { key: next.key, copy: next.copy } : undefined;
+    if (!Object.keys(row).length && !spot) return close();
+    const newKey = `${row.Artist || rec.artist} — ${row.Album || rec.album}`;
+    const moveOp = { t: 'move', key: newKey, copy: newKey === rec.key ? rec.copy : 1, to: Location, ...(place ? { place } : {}), within: Location === rec.location };
     try {
-      if (onlyMove) pushOp({ t: 'move', key: rec.key, copy: rec.copy, to: Location });
-      else pushOp({ t: 'edit', key: rec.key, copy: rec.copy, row, image, ...(image ? { row: { ...row, Art } } : {}) });
+      if (onlyMove || !Object.keys(row).length) pushOp(moveOp);
+      else pushOps([{ t: 'edit', key: rec.key, copy: rec.copy, row, image, ...(image ? { row: { ...row, Art } } : {}) }, ...(spot ? [moveOp] : [])]);
+      if (newKey !== rec.key && !app.model.records.some((r) => r !== rec && r.key === rec.key)) renameKey(rec.key, newKey);
     } catch (err) { return toast(err.message, 6000); }
     close();
     // the record's id changes if its name changed; follow it

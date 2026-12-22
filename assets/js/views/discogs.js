@@ -30,14 +30,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function mount(el, app) {
   if (!hasDiscogs()) {
-    el.innerHTML = `<div class="page"><div class="page-head"><div class="kicker">Discogs</div><h1>Connect Discogs first</h1>
+    el.innerHTML = `<div class="page"><div class="page-head"><h1>Connect Discogs first</h1>
       <p class="lede">Add your Discogs token on the Edit page to sync your collection, keep a wantlist and pick exact pressings.</p>
       <a class="btn primary" href="#/edit">Go to the Edit page</a></div></div>`;
     return () => {};
   }
   let alive = true;
   el.innerHTML = `<div class="page dg-page">
-    <div class="page-head"><div class="kicker">${icon('disc-album', 14)}Your Discogs account</div><h1>Discogs</h1>
+    <div class="page-head"><h1>Discogs</h1>
       <p class="lede">Your records here, next to your Discogs collection. Link each record to the pressing you own, add what's missing on either side, and keep a wantlist.</p></div>
     <section class="panel dg-account" data-account><span class="spin" aria-hidden="true"></span> Connecting…</section>
     <section class="panel" data-sync><h2>Your collection on Discogs</h2><div data-sync-out><p class="sub"><span class="spin" aria-hidden="true"></span> Comparing with your Discogs collection…</p></div></section>

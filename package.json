@@ -4,6 +4,7 @@
   "type": "module",
   "description": "Kevin's record collection. The site itself needs no build; these scripts fill in album info.",
   "scripts": {
+    "test": "node --test test/*.test.mjs",
     "images": "node scripts/images.mjs",
     "enrich": "node scripts/enrich.mjs",
     "site-data": "node scripts/site-data.mjs",

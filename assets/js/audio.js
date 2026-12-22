@@ -8,6 +8,8 @@ audio.preload = 'none';
 audio.volume = 0.8;
 let current = null; // { rec, track }
 let loading = false;
+// Soundbite radio: a list of records to go through, one soundbite each.
+let queue = null; // { recs, i }
 
 // Two kinds of listener: state (start, stop, switch track) and progress (4x a
 // second while playing). Buttons only need the first.
@@ -18,7 +20,7 @@ export const onProgress = (fn) => (progressListeners.add(fn), () => progressList
 let lastKey = '';
 function emit(force = false) {
   const s = state();
-  const key = `${s.rec?.id}|${s.track?.n}|${s.track?.d}|${s.playing}|${s.loading}`;
+  const key = `${s.rec?.id}|${s.track?.n}|${s.track?.d}|${s.playing}|${s.loading}|${s.queue?.i}|${s.queue?.of}`;
   if (!force && key === lastKey) return;
   lastKey = key;
   listeners.forEach((fn) => fn(s));
@@ -29,13 +31,17 @@ export const state = () => ({
   track: current?.track || null,
   playing: !!current && !audio.paused,
   loading: !!current && loading,
+  queue: queue && { i: queue.i, of: queue.recs.length },
   progress: audio.duration ? audio.currentTime / audio.duration : 0,
 });
 
 audio.addEventListener('playing', () => { loading = false; emit(); });
 audio.addEventListener('waiting', () => { loading = true; emit(); });
 ['play', 'pause'].forEach((ev) => audio.addEventListener(ev, () => emit()));
-audio.addEventListener('ended', () => { current = null; loading = false; emit(); });
+audio.addEventListener('ended', () => {
+  if (queue && queue.i < queue.recs.length - 1) return skip(1);
+  current = null; queue = null; loading = false; emit();
+});
 audio.addEventListener('timeupdate', () => {
   const d = audio.duration || 0, t = audio.currentTime;
   const p = d ? t / d : 0;
@@ -68,8 +74,38 @@ async function freshPreview(rec, track) {
   return t?.previewUrl || null;
 }
 
+/** Play the soundbites of several records, one after the other. */
+export function playAll(recs) {
+  const list = recs.filter((r) => r.soundbite?.p);
+  if (!list.length) return false;
+  queue = { recs: list, i: 0 };
+  start(list[0], list[0].soundbite, () => skip(1));
+  return true;
+}
+/** Next (1) or previous (-1) soundbite in the list. */
+export function skip(step) {
+  if (!queue) return;
+  const i = queue.i + step;
+  if (i < 0 || i >= queue.recs.length) { if (step > 0) stop(); return; }
+  queue.i = i;
+  const rec = queue.recs[i];
+  // One that won't load is passed over in the same direction.
+  start(rec, rec.soundbite, () => skip(step));
+}
+
+/** Play or pause one track. Playing something outside the radio's list ends the radio. */
 export async function play(rec, track = rec.soundbite) {
   if (!track?.p) return false;
+  if (queue && !(current?.rec === rec && current?.track === track)) {
+    const i = track === rec.soundbite ? queue.recs.indexOf(rec) : -1;
+    if (i >= 0) queue.i = i; else queue = null;
+  }
+  return start(rec, track);
+}
+
+async function start(rec, track, onFail = null) {
+  const mine = queue;
+  const failed = () => { if (onFail && queue === mine && queue) setTimeout(onFail, 0); };
   if (current?.rec === rec && current?.track === track) {
     audio.paused ? audio.play() : audio.pause();
     return true;
@@ -81,8 +117,8 @@ export async function play(rec, track = rec.soundbite) {
   if (src.startsWith('deezer:') || src.startsWith('deezertrack:')) {
     const [kind, id, i] = src.split(':');
     src = await (kind === 'deezer' ? deezerPreview(id, +i) : jsonp(`https://api.deezer.com/track/${id}?output=jsonp`).then((t) => t?.preview || null)).catch(() => null);
-    if (!src) { current = null; loading = false; emit(); return false; }
     if (current?.track !== track) return true;
+    if (!src) { current = null; loading = false; emit(); failed(); return false; }
   }
   audio.src = src;
   try {
@@ -91,14 +127,35 @@ export async function play(rec, track = rec.soundbite) {
     if (e.name === 'NotAllowedError') { loading = false; emit(); return false; }
     const url = await freshPreview(rec, track).catch(() => null);
     if (url && current?.track === track) { track.p = url; audio.src = url; await audio.play().catch(() => {}); }
-    else if (current?.track === track) { current = null; }
+    else if (current?.track === track) { current = null; failed(); }
     loading = false;
   }
   emit();
   return true;
 }
 
-export function stop() { audio.pause(); current = null; loading = false; emit(); }
+// Lock screen and headphone controls.
+if (typeof navigator !== 'undefined' && navigator.mediaSession) {
+  const ms = navigator.mediaSession;
+  const on = (name, fn) => { try { ms.setActionHandler(name, fn); } catch { /* not supported here */ } };
+  on('play', () => current && audio.play());
+  on('pause', () => audio.pause());
+  on('stop', () => stop());
+  let had = null;
+  onAudio((s) => {
+    ms.playbackState = s.playing ? 'playing' : s.rec ? 'paused' : 'none';
+    const key = s.track && `${s.rec.id}|${s.track.d}|${s.track.n}|${!!s.queue}`;
+    if (key === had) return;
+    had = key;
+    if (!s.rec) { ms.metadata = null; return; }
+    const art = artURL(s.rec.cover || s.rec.thumb || s.rec.art);
+    ms.metadata = new MediaMetadata({ title: s.track.t, artist: s.rec.artist, album: s.rec.album, artwork: art ? [{ src: new URL(art, location.href).href }] : [] });
+    on('nexttrack', s.queue ? () => skip(1) : null);
+    on('previoustrack', s.queue ? () => skip(-1) : null);
+  });
+}
+
+export function stop() { queue = null; audio.pause(); current = null; loading = false; emit(); }
 export const isPlaying = (rec, track) => !!current && current.rec === rec && (!track || current.track === track) && !audio.paused;
 
 /** "Now playing" bar fixed at the bottom of the page. */
@@ -108,6 +165,7 @@ export function mountPlayerBar(el, go) {
     <div class="pb-text"><div class="pb-title"></div><div class="pb-sub"></div></div>
     <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <button class="pb-toggle icon-btn" aria-label="Pause">${icon('play', 18, 'i-play')}${icon('pause', 18, 'i-pause')}</button>
+    <button class="pb-skip icon-btn" aria-label="Next record" title="Next record" hidden>${icon('skip-forward', 17)}</button>
     <button class="pb-close icon-btn" aria-label="Stop">${icon('x', 18)}</button>
     <div class="pb-progress"><span></span></div>`;
   const $ = (s) => el.querySelector(s);
@@ -115,6 +173,7 @@ export function mountPlayerBar(el, go) {
   const bar = $('.pb-progress span');
   $('.pb-toggle').onclick = () => (audio.paused ? audio.play() : audio.pause());
   $('.pb-close').onclick = stop;
+  $('.pb-skip').onclick = () => skip(1);
   // Previews of records that aren't on the shelf (Discover) open where they came from.
   $('.pb-cover').onclick = () => current && (current.rec.external ? window.open(current.rec.external, '_blank', 'noopener') : go(`#/record/${current.rec.id}`));
   let shownRec = null, shownTrack = null;
@@ -128,10 +187,11 @@ export function mountPlayerBar(el, go) {
       img.src = artURL(s.rec.small || s.rec.thumb || s.rec.art);
       el.style.setProperty('--pb-glow', s.rec.colors?.accent || 'transparent');
     }
+    $('.pb-skip').hidden = !s.queue || s.queue.i >= s.queue.of - 1;
     if (s.track !== shownTrack) {
       shownTrack = s.track;
       $('.pb-title').textContent = s.track.t;
-      $('.pb-sub').textContent = `${s.rec.artist} · ${s.rec.album}`;
+      $('.pb-sub').textContent = `${s.queue ? `${s.queue.i + 1} of ${s.queue.of} · ` : ''}${s.rec.artist} · ${s.rec.album}`;
       bar.style.transform = 'scaleX(0)';
     }
     $('.pb-toggle').setAttribute('aria-label', s.playing ? 'Pause' : 'Play');

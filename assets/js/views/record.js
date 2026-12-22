@@ -1,6 +1,7 @@
 // The record detail drawer: everything known about one album.
 import { FAMILY, fmtDuration, fmtTrackTime, locationLabel, shelfPosition, artURL } from '../data.js';
-import { esc, coverImg, playButton, wirePlayButtons, familyDot, icon, tintStyle } from '../ui.js';
+import { esc, coverImg, playButton, wirePlayButtons, familyDot, icon, tintStyle, toast, share } from '../ui.js';
+import { canLog, isFav, setFav, logPlay, removePlay, playCounts, onDiary } from '../diary.js';
 import { onAudio, onProgress, state as audioState } from '../audio.js';
 import { openEditor } from './edit.js';
 import { hasDiscogs } from '../discogs.js';
@@ -22,7 +23,7 @@ export function renderRecord(panel, app, rec) {
   const facts = [
     rec.year && ['Released', rec.released?.length >= 10 ? new Date(rec.released + 'T12:00').toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : rec.year],
     rec.type && ['Type', [rec.type, ...rec.secondary].join(' · ')],
-    (rec.row.Label || rec.label) && ['Label', rec.row.Label || rec.label],
+    (rec.row.Label || rec.label) && ['Label', rec.row.Label || rec.label, `#/records?q=${encodeURIComponent(rec.row.Label || rec.label)}`],
     rec.durationSec && ['Length', `${fmtDuration(rec.durationSec)}${rec.trackCount ? ` · ${rec.trackCount} tracks` : ''}`],
     rec.fans != null && ['Deezer fans', rec.fans.toLocaleString()],
     rec.added && ['Added', new Date(rec.added + 'T12:00').toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })],
@@ -45,18 +46,21 @@ export function renderRecord(panel, app, rec) {
 
   panel.innerHTML = `
   <div class="rd" style="${tintStyle(rec)}">
+    <div class="rd-art"><div class="rd-sleeve">
+      <div class="rd-disc" style="--label:url('${artURL(rec.small || rec.thumb || rec.art)}')"></div>
+      ${coverImg(rec, { size: 'lg', cls: 'rd-cover', lazy: false })}
+    </div></div>
+    <div class="rd-main">
     <div class="rd-bar">
       <button class="icon-btn" data-close aria-label="Close" title="Close (Esc)">${icon('x', 18)}</button>
       <div class="rd-nav">
-        ${prev ? `<a class="icon-btn" href="#/record/${prev.id}" aria-label="Previous record" title="Previous (←)">${icon('chevron-left', 18)}</a>` : ''}
-        ${next ? `<a class="icon-btn" href="#/record/${next.id}" aria-label="Next record" title="Next (→)">${icon('chevron-right', 18)}</a>` : ''}
+        ${canLog() ? `<button class="icon-btn" data-fav aria-label="Favourite"></button>` : ''}
+        <button class="icon-btn" data-share aria-label="Share this record" title="Share">${icon('share-2', 17)}</button>
+        ${prev ? `<a class="icon-btn" data-step href="#/record/${prev.id}" aria-label="Previous record" title="Previous (←)">${icon('chevron-left', 18)}</a>` : ''}
+        ${next ? `<a class="icon-btn" data-step href="#/record/${next.id}" aria-label="Next record" title="Next (→)">${icon('chevron-right', 18)}</a>` : ''}
       </div>
     </div>
     <div class="rd-hero">
-      <div class="rd-sleeve">
-        <div class="rd-disc" style="--label:url('${artURL(rec.small || rec.thumb || rec.art)}')"></div>
-        ${coverImg(rec, { size: 'lg', cls: 'rd-cover', lazy: false })}
-      </div>
       <div class="rd-head">
         <div class="kicker">${icon('map-pin', 14)}${esc(where)}</div>
         <h2 class="rd-title">${esc(rec.album)}</h2>
@@ -70,14 +74,15 @@ export function renderRecord(panel, app, rec) {
           <div class="cap-body"><div class="cap-top"><span data-cap-title>${esc(sb.t)}</span><span data-cap-time>Soundbite</span></div><div class="cap-bar"><span data-cap-bar></span></div></div>
         </div>` : ''}
         <div class="rd-actions">
+          ${canLog() ? `<a class="btn primary" href="#/spin/${rec.id}">${icon('disc-3', 17)}Put it on</a>` : ''}
           ${shelved ? `<a class="btn" href="#/shelf/${rec.location}/${rec.id}">${icon('rotate-3d', 16)}Find on shelf</a>` : ''}
-          ${rec.tracks.length ? `<button class="btn" data-jump="tracks">${icon('list', 16)}Tracklist</button>` : ''}
           <button class="btn" data-edit>${icon('pencil', 16)}Edit or move</button>
         </div>
+        <p class="rd-plays" data-plays></p>
       </div>
     </div>
 
-    ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+    ${facts.length ? `<dl class="facts">${facts.map(([k, v, to]) => `<div><dt>${k}</dt><dd>${to ? `<a href="${esc(to)}">${esc(v)}</a>` : esc(v)}</dd></div>`).join('')}</dl>` : ''}
     ${hasDiscogs() ? '<section class="rd-sec dg-rd" data-dg-rd><h3>On Discogs</h3><div data-dg-body><span class="spin" aria-hidden="true"></span></div></section>' : ''}
 
     ${rec.wiki ? `<section class="rd-sec"><h3>About the record</h3><p class="prose">${esc(rec.wiki.extract)}</p><a class="more" href="${esc(rec.wiki.url)}" target="_blank" rel="noopener">Read more on Wikipedia${icon('arrow-up-right', 14)}</a></section>` : ''}
@@ -88,7 +93,7 @@ export function renderRecord(panel, app, rec) {
         <span class="tn">${t.n}</span>${playButton(rec, t, { cls: 'mini' }) || '<span class="play-spacer"></span>'}
         <span class="tt">${esc(t.t)}${sb === t ? '<span class="badge">soundbite</span>' : ''}</span>
         <span class="td">${fmtTrackTime(t.ms)}</span></li>`).join('')}</ol>
-      <p class="note">30-second previews from Apple Music.</p></section>` : ''}
+      <p class="note">30-second previews from ${rec.matched.itunes && !String(sb?.p).startsWith('deezer') ? 'Apple Music' : 'Deezer'}.</p></section>` : ''}
 
     ${rec.tags.length > 4 ? `<section class="rd-sec"><h3>Tagged</h3><div class="chips">${rec.tags.slice(4, 16).map((t) => genreId(t) ? `<a class="chip ghost" href="#/genre/${genreId(t)}">${esc(t)}</a>` : `<span class="chip ghost">${esc(t)}</span>`).join('')}</div></section>` : ''}
 
@@ -105,13 +110,32 @@ export function renderRecord(panel, app, rec) {
 
     ${links.length ? `<div class="links">${links.map(([n, u]) => `<a class="btn ghost small" href="${esc(u)}" target="_blank" rel="noopener">${n}${icon('arrow-up-right', 14)}</a>`).join('')}</div>` : ''}
     ${!rec.matched.itunes && !rec.matched.deezer && !rec.matched.mb ? `<p class="note">No album info found for this record yet. It is looked up automatically after it's added; a bad match can be fixed in data/overrides.json.</p>` : ''}
+    </div>
   </div>`;
 
   const offAudio = wirePlayButtons(panel, m);
   panel.querySelector('[data-edit]').onclick = () => openEditor(app, rec);
   const dgBox = panel.querySelector('[data-dg-rd]');
   if (dgBox) import('./record-discogs.js').then((m) => m.fill(dgBox.querySelector('[data-dg-body]'), app, rec));
-  panel.querySelector('[data-jump]')?.addEventListener('click', () => panel.querySelector('#rd-tracks')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  // Left and right step through the list without piling up in the back button.
+  panel.querySelectorAll('[data-step]').forEach((a) => a.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); app.swap(a.getAttribute('href')); }));
+  panel.querySelector('[data-share]').onclick = () => share({ title: `${rec.album} by ${rec.artist}`, url: `${location.origin}/r/${rec.id}/` });
+  const favBtn = panel.querySelector('[data-fav]'), playsEl = panel.querySelector('[data-plays]');
+  const attempt = (fn) => { try { return fn(); } catch (err) { toast(err.message, 6000); return null; } };
+  const drawDiary = () => {
+    if (favBtn) { const on = isFav(rec.key); favBtn.innerHTML = icon(on ? 'heart-on' : 'heart', 17); favBtn.setAttribute('aria-pressed', on); favBtn.classList.toggle('fav', on); }
+    const c = playCounts().get(rec.key);
+    const when = c && new Date(c.last).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    playsEl.innerHTML = `${c ? `Played ${c.n === 1 ? 'once' : `${c.n} times`}, last on ${when}.` : canLog() ? 'Not played yet.' : ''}${canLog() ? ' <button class="linkish" data-log>Log a play without the timer</button>' : ''}`;
+  };
+  drawDiary();
+  const offDiary = onDiary(drawDiary);
+  if (favBtn) favBtn.onclick = () => attempt(() => setFav(rec.key, !isFav(rec.key)));
+  playsEl.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-log]')) return;
+    const id = attempt(() => logPlay(rec.key));
+    if (id) toast(`Logged a play of ${rec.album}.`, 5000, { label: 'Undo', run: () => removePlay(id) });
+  });
   const embed = panel.querySelector('[data-embed]');
   embed?.querySelector('button').addEventListener('click', () => {
     embed.innerHTML = `<iframe title="Spotify player" src="https://open.spotify.com/embed/album/${embed.dataset.embed}?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
@@ -143,12 +167,12 @@ export function renderRecord(panel, app, rec) {
   requestAnimationFrame(() => setTimeout(() => sleeve.classList.add('out'), 120));
 
   const onKey = (e) => {
-    if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
-    if (e.key === 'ArrowLeft' && prev) app.go(`#/record/${prev.id}`);
-    if (e.key === 'ArrowRight' && next) app.go(`#/record/${next.id}`);
+    if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || document.querySelector('.modal, .scanner, .search-overlay:not([hidden])')) return;
+    if (e.key === 'ArrowLeft' && prev) app.swap(`#/record/${prev.id}`);
+    if (e.key === 'ArrowRight' && next) app.swap(`#/record/${next.id}`);
   };
   document.addEventListener('keydown', onKey);
-  return () => { offAudio(); offCap(); offProg(); document.removeEventListener('keydown', onKey); };
+  return () => { offAudio(); offDiary(); offCap(); offProg(); document.removeEventListener('keydown', onKey); };
 }
 
 // Prev/next follow whatever list the person was browsing (set by the Records page).
