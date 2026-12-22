@@ -105,8 +105,8 @@ export function debounce(fn, ms) {
 
 export function plural(n, one, many = one + 's') { return `${n} ${n === 1 ? one : many}`; }
 
-/** Phones get the dark theme (the same test as in app.css). For what CSS can't reach: canvases and 3D. */
-export const darkTheme = matchMedia('(max-width: 760px), (max-height: 500px) and (pointer: coarse)');
+/** Phones get the dark theme (the same test as in app.css). For what CSS can't reach: canvases and 3D. (The tests load this file without a browser.) */
+export const darkTheme = globalThis.matchMedia?.('(max-width: 760px), (max-height: 500px) and (pointer: coarse)');
 /** The value of one of app.css's colours, e.g. cssVar('--text'). */
 export const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 

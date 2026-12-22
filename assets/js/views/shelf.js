@@ -24,7 +24,7 @@ const WALL_Z = -24;
 // The studio's colours. bg must match --bg in app.css, so the shelf has no edges.
 const STUDIO = {
   light: { bg: '#f5f5f5', lacquer: '#ffffff', frame: '#d9dadd', metal: '#26282b', digit: '#8d9299', shadow: 0.42, ambient: 1.95, key: 1.75 },
-  dark: { bg: '#17191a', lacquer: '#3f4348', frame: '#4d5156', metal: '#0c0d0e', digit: '#9aa0a7', shadow: 0.9, ambient: 1.5, key: 2.2 },
+  dark: { bg: '#17191a', lacquer: '#4a4f55', frame: '#5a5f65', metal: '#0c0d0e', digit: '#9aa0a7', shadow: 0.9, ambient: 1.5, key: 2.2 },
 };
 const BLUE = { light: '#3457dc', dark: '#93a8ff' };
 // A long lens, like a product photograph. Distances are in units of a 38° lens.
@@ -397,8 +397,10 @@ export async function createShelf(root, app) {
     const w = lastW || innerWidth, h = lastH || innerHeight, narrow = w < 760;
     const free = (sel, side) => { const b = $(sel).getBoundingClientRect(); return b.height ? b[side] : null; };
     const top = free('.sh-title', 'bottom') ?? 60;
-    const bottom = narrow ? free('[data-phone]', 'top') ?? h - 160 : h - (document.body.classList.contains('has-player') ? 84 : 0) - 24;
-    const freeW = narrow ? w - 34 : w - (w > 1000 ? 560 : 300);
+    // The cubby panel is beside the shelf, or under it where the window is narrow and tall.
+    const panel = $('.sh-cubby').getBoundingClientRect(), under = !narrow && panel.width > w / 2;
+    const bottom = narrow ? free('[data-phone]', 'top') ?? h - 160 : under ? panel.top - 24 : h - (document.body.classList.contains('has-player') ? 84 : 0) - 24;
+    const freeW = narrow ? w - 34 : under ? w - 80 : w - 2 * (panel.right + 22);
     const tall = LEGS + H + 40, perUnit = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const r = orbit.zoom * Math.max(((W + 14) * h) / (perUnit * freeW), (tall * 1.06 * h) / (perUnit * Math.max(160, bottom - top))) + FRONT;
     want.target.set(0, tall / 2 - 2, 0);
@@ -420,8 +422,15 @@ export async function createShelf(root, app) {
     const size = SEVEN_INCH_CUBBIES.has(view.cubby) ? SEVEN : LP;
     if (narrow) return phoneFlipCamera(p, size);
     shift.want = 0;
-    const dist = (1.8 * size + 44) * LENS;
-    want.target.set(p.x + size * 0.42, p.y + size / 2, p.z - 8);
+    let dist = (1.8 * size + 44) * LENS, right = size * 0.42;
+    const w = lastW || innerWidth, h = lastH || innerHeight, clear = w - 394; // what the card leaves free
+    if (w < 1200) {
+      // Centre the sleeve and its vinyl (1.36 sleeves wide) in the space beside the card.
+      const perUnit = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      dist = Math.max(dist, (1.36 * size * h) / (perUnit * (clear - 40)));
+      right = size * 0.18 + ((394 / 2) * perUnit * dist) / h;
+    }
+    want.target.set(p.x + right, p.y + size / 2, p.z - 8);
     want.pos.set(want.target.x - 12 * LENS, want.target.y + 14 * LENS, want.target.z + dist);
   }
 
