@@ -164,13 +164,14 @@ function modal(html) {
   const el = h(`<div class="modal" role="dialog" aria-modal="true"><div class="modal-box">${html}</div></div>`);
   document.body.appendChild(el);
   const before = document.activeElement;
-  const close = () => { el.remove(); document.removeEventListener('keydown', onKey); if (before?.isConnected) before.focus({ preventScroll: true }); };
+  const close = () => { el.remove(); document.removeEventListener('keydown', onKey); removeEventListener('hashchange', close); if (before?.isConnected) before.focus({ preventScroll: true }); };
   // Only the dialog on top answers (the scanner and pressing picker open over this one).
   const onKey = (e) => {
     if ([...document.querySelectorAll('.modal, .scanner')].pop() !== el) return;
     if (e.key === 'Escape') close(); else trapTab(e, el);
   };
   document.addEventListener('keydown', onKey);
+  addEventListener('hashchange', close); // the back button or gesture
   el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('[data-cancel]')) close(); });
   setTimeout(() => el.querySelector('input,button')?.focus(), 30);
   return { el, close };

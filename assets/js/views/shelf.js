@@ -1,7 +1,7 @@
 // The 3D shelf: an IKEA KALLAX 4x2 on its underframe, with every record standing
 // spine-out in its cubby. Pick a cubby to flip through it; the current record
-// slides out and turns to face you. It stands in a seamless studio, white on
-// big screens and dark on phones, whose background is exactly the page's colour.
+// slides out and turns to face you. It stands in a seamless studio, white or
+// dark with the theme, whose background is exactly the page's colour.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three';
 import { SEVEN_INCH_CUBBIES, FAMILY, fmtDuration, artURL } from '../data.js';
@@ -41,7 +41,7 @@ export async function createShelf(root, app) {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: devicePixelRatio < 1.5, powerPreference: 'high-performance', stencil: false });
   } catch (e) {
     root.innerHTML = `<div class="webgl-missing"><h2>3D isn't available here</h2><p class="lede">This browser couldn't start WebGL. Everything else works: <a href="#/records">browse the records</a>.</p></div>`;
-    return { show() {}, hide() {}, setModel() {} };
+    return { show() {}, hide() {}, cover() {}, setModel() {} };
   }
   // spines are drawn with the site's typeface, so make sure it has arrived (but don't wait long)
   await Promise.race([document.fonts?.load('600 19px Figtree'), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
@@ -96,10 +96,9 @@ export async function createShelf(root, app) {
   // One big soft light, made of a few small ones so shadows have a soft edge.
   const ambient = new THREE.AmbientLight('#ffffff');
   scene.add(ambient);
-  const spots = darkTheme.matches ? [[-190, -40], [70, 60], [-60, 200]] : [[-250, 40], [-40, -160], [40, 150], [190, 0]];
-  const keys = spots.map(([x, z]) => {
+  const SPOTS = { light: [[-250, 40], [-40, -160], [40, 150], [190, 0]], dark: [[-190, -40], [70, 60], [-60, 200]] };
+  const keys = SPOTS.light.map(() => {
     const l = new THREE.DirectionalLight('#ffffff');
-    l.position.set(-90 + x, 360, 330 + z);
     l.castShadow = true;
     l.shadow.mapSize.set(2048, 2048);
     l.shadow.radius = 5;
@@ -119,7 +118,13 @@ export async function createShelf(root, app) {
     mats.floor.opacity = c.shadow;
     mats.mark.color.set(BLUE[darkTheme.matches ? 'dark' : 'light']);
     ambient.intensity = c.ambient;
-    keys.forEach((l) => (l.intensity = c.key / keys.length));
+    const spots = SPOTS[darkTheme.matches ? 'dark' : 'light'];
+    keys.forEach((l, i) => {
+      l.visible = i < spots.length;
+      if (!l.visible) return;
+      l.position.set(-90 + spots[i][0], 360, 330 + spots[i][1]);
+      l.intensity = c.key / spots.length;
+    });
   }
   paintStudio();
   darkTheme.addEventListener('change', () => { paintStudio(); shadowsDirty = true; resize(); });
@@ -156,6 +161,8 @@ export async function createShelf(root, app) {
   let shadowsDirty = true;
   let raf = 0;
   let visible = false;
+  let covered = false; // an open record hides the shelf completely
+  let coverTimer = 0;
   let model = app.model;
   let recGroup = null;
   let recInst = null;      // every record is one instance of a single box mesh
@@ -430,6 +437,14 @@ export async function createShelf(root, app) {
       dist = Math.max(dist, (1.36 * size * h) / (perUnit * (clear - 40)));
       right = size * 0.18 + ((394 / 2) * perUnit * dist) / h;
     }
+    if (h <= 500) {
+      // A phone held sideways: stay between the top bar and the slider.
+      const box = canvas.getBoundingClientRect(), perUnit = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const top = $('[data-back]').getBoundingClientRect().bottom - box.top + 8, bottom = $('[data-controls]').getBoundingClientRect().top - box.top - 8;
+      dist = Math.max((1.36 * size * h) / (perUnit * (clear - 40)), (1.06 * size * h) / (perUnit * Math.max(90, bottom - top)));
+      right = size * 0.18 + ((394 / 2) * perUnit * dist) / h;
+      shift.want = h / 2 - (top + bottom) / 2;
+    }
     want.target.set(p.x + right, p.y + size / 2, p.z - 8);
     want.pos.set(want.target.x - 12 * LENS, want.target.y + 14 * LENS, want.target.z + dist);
   }
@@ -515,7 +530,7 @@ export async function createShelf(root, app) {
     // Browsers throttle rapid history changes, so the address catches up once flipping pauses.
     clearTimeout(urlTimer);
     urlTimer = setTimeout(() => {
-      if (visible && view.mode === 'flip') history.replaceState(history.state, '', `#/shelf/${view.cubby}/${it.rec.id}`);
+      if (visible && view.mode === 'flip' && /^#\/shelf/.test(location.hash)) history.replaceState(history.state, '', `#/shelf/${view.cubby}/${it.rec.id}`);
     }, 250);
     document.title = `${it.rec.album} · Shelf`;
     if (fromUser) autoPlay(it.rec);
@@ -602,6 +617,7 @@ export async function createShelf(root, app) {
   }
 
   canvas.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary) { drag = null; return; } // a second finger: a pinch, not a tap or a swipe
     drag = { x: e.clientX, y: e.clientY, moved: 0, theta: orbit.theta, phi: orbit.phi, index: view.index, id: e.pointerId };
     canvas.setPointerCapture(e.pointerId);
   });
@@ -714,7 +730,7 @@ export async function createShelf(root, app) {
   /** Ask for a frame. The loop sleeps when nothing moves and wakes here. */
   function invalidate() {
     needsRender = true;
-    if (visible && !raf) { clock.getDelta(); renderedLast = false; raf = requestAnimationFrame(animate); }
+    if (visible && !covered && !raf) { clock.getDelta(); renderedLast = false; raf = requestAnimationFrame(animate); }
   }
 
   let lastW = 0, lastH = 0;
@@ -859,7 +875,7 @@ export async function createShelf(root, app) {
 
   // The marked cubby: outlined on the shelf, described in the panel beside it.
   function markCubby(n) {
-    if (view.mode === 'overview') mark.visible = !darkTheme.matches;
+    if (view.mode === 'overview') mark.visible = innerWidth >= 760; // phones have no panel to go with it
     if (view.marked === n) return;
     view.marked = n;
     const c = cubbyOf(n), list = byCubby.get(n) || [];
@@ -936,6 +952,12 @@ export async function createShelf(root, app) {
       clearTimeout(urlTimer);
       cancelAnimationFrame(raf);
       raf = 0;
+    },
+    /** A record page is open on top (or closed again): stop drawing once it has slid in. */
+    cover(on) {
+      clearTimeout(coverTimer);
+      if (on) coverTimer = setTimeout(() => { covered = true; cancelAnimationFrame(raf); raf = 0; }, 700);
+      else { covered = false; invalidate(); }
     },
     setModel(m) {
       const keepId = view.mode === 'flip' ? byCubby.get(view.cubby)?.[view.index]?.rec.id : null;

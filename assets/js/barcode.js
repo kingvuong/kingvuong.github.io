@@ -70,11 +70,14 @@ export function scanBarcode() {
       stream?.getTracks().forEach((t) => t.stop());
       el.remove();
       document.removeEventListener('keydown', onKey, true);
+      removeEventListener('hashchange', cancel);
       resolve(code);
     };
     const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); finish(null); } };
     document.addEventListener('keydown', onKey, true);
-    el.querySelector('[data-cancel]').onclick = () => finish(null);
+    const cancel = () => finish(null);
+    addEventListener('hashchange', cancel); // the back button or gesture
+    el.querySelector('[data-cancel]').onclick = cancel;
 
     // From a photo: works everywhere, including where the live camera is blocked.
     el.querySelector('[data-photo]').addEventListener('change', async (e) => {

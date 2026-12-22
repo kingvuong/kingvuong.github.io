@@ -26,7 +26,7 @@ export function mount(el, app, r) {
       <div class="legend" data-legend></div>
     </div>
     <div class="conn-wrap"><canvas aria-label="Connection map. Use the Artists and Records pages for a text version."></canvas><div class="conn-side" data-side hidden></div></div>
-    <p class="note">Drag to pan, scroll or pinch to zoom, click a circle for details. Circle size is the number of records.</p>
+    <p class="note">Drag to pan, scroll or pinch to zoom, ${matchMedia('(hover: none)').matches ? 'tap' : 'click'} a circle for details. Circle size is the number of records.</p>
   </div>`;
   const canvas = el.querySelector('canvas');
   const side = el.querySelector('[data-side]');

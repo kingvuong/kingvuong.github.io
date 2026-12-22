@@ -6,7 +6,6 @@
   <title>Kevin's Collection</title>
   <meta name="description" content="Kevin's vinyl collection: browse the shelf in 3D, dig through every record, and see what it says about his taste.">
   <meta name="theme-color" content="#f5f5f5">
-  <meta name="theme-color" media="(max-width: 760px), (max-height: 500px) and (pointer: coarse)" content="#17191a">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -14,6 +13,12 @@
   <meta name="apple-mobile-web-app-title" content="Collection">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <!-- light or dark, set before anything is drawn: the saved choice, or dark on phones and light elsewhere (ui.js does the rest) -->
+  <script>
+    window.phoneScreen = matchMedia('(max-width: 760px), (max-height: 500px) and (pointer: coarse)');
+    try { document.documentElement.dataset.theme = localStorage.getItem('rc.theme'); } catch { /* storage is blocked */ }
+    if (!/^(light|dark)$/.test(document.documentElement.dataset.theme)) document.documentElement.dataset.theme = phoneScreen.matches ? 'dark' : 'light';
+  </script>
   <!-- the import map comes before any script so it applies to all of them -->
   <script type="importmap">{ "imports": { "three": "/assets/vendor/three-shelf.min.js", "barcode": "/assets/vendor/barcode.min.js", "tesseract": "/assets/vendor/tesseract/tesseract.esm.min.js" } }</script>
   <link rel="preload" href="/assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,6 +44,7 @@
       <div class="dock-actions">
         <a class="icon-btn add-btn" href="#/add" title="Add a record" aria-label="Add a record"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></a>
         <a class="icon-btn" href="#/random" data-nav="random" title="Pull out a random record" aria-label="Random record"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg></a>
+        <button class="icon-btn" type="button" data-theme-toggle><svg class="ic i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ic i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
         <button class="icon-btn" data-search title="Search (/)" aria-label="Search the collection"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
         <a class="icon-btn discogs-only" href="#/discogs" data-nav="discogs" title="Discogs" aria-label="Discogs"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="17" height="17" x="3" y="3" rx="2" /><circle cx="12" cy="12" r="5" /><path d="M12 12h.01" /></svg></a>
         <a class="icon-btn" href="#/edit" data-nav="edit" id="editLink" title="Add, move or edit records" aria-label="Edit the collection"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></a>
@@ -54,6 +60,7 @@
     <a href="#/discover" data-nav="discover"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg><span>Discover</span></a>
     <button type="button" data-more aria-label="More sections"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg><span>More</span></button>
   </nav>
+  <div class="more-scrim" data-more-close></div>
   <div class="more-sheet" id="moreSheet" hidden>
     <a href="#/add" class="editor-only"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Add a record</a>
     <a href="#/listening" data-nav="listening" class="listening-only"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" /></svg>Listening</a>
@@ -73,7 +80,7 @@
 
   <aside id="drawer" class="drawer" aria-hidden="true">
     <div class="drawer-scrim" data-close></div>
-    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Record details" tabindex="-1"></div>
+    <div class="drawer-panel" role="dialog" aria-label="Record details" tabindex="-1"></div>
   </aside>
 
   <div id="search" class="search-overlay" hidden>
